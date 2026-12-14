@@ -1,0 +1,19 @@
+# Decisioni
+
+| Data | Decisione | Motivazione |
+|---|---|---|
+| 14/12/2026 | Store su GitHub Pages, servizi solo Firebase, automazione su GitHub Actions | Richiesta dell'utente; costi vicini allo zero |
+| 14/12/2026 | Ingresso guidato da GitHub: `pwastore.json` + App GitHub + Release | Nessun "pasticcio" per i progetti candidati; l'App prova la proprietà del repo |
+| 14/12/2026 | Dati del manifest letti automaticamente; `pwastore.json` contiene solo il resto | Un solo file in più per lo sviluppatore |
+| 14/12/2026 | "Installa" apre l'app in una nuova scheda con guida per dispositivo | Una PWA si installa solo dal proprio dominio |
+| 14/12/2026 | Validazione: controlli automatici, poi approvazione umana obbligatoria | Store curato come quello di Apple |
+| 14/12/2026 | Categorie fisse come Apple (principale + secondaria, Giochi con sottocategorie) | Richiesta dell'utente |
+| 14/12/2026 | Store bilingue IT/EN con URL per lingua | Richiesta dell'utente; SEO |
+| 14/12/2026 | Recensioni approvate prima di comparire | Richiesta dell'utente; qualità |
+| 14/12/2026 | Soglia gratuita configurabile + bonus individuali con motivo e scadenza | Richiesta dell'utente; base per i piani futuri |
+| 14/12/2026 | Unico sistema di piani: funzioni e limiti in Firestore, il codice controlla le funzioni | Offerte e promozioni senza sviluppo |
+| 14/12/2026 | Posizionamento boutique: motore di qualità con report dettagliato | Richiesta dell'utente; differenza rispetto alle directory esistenti |
+| 14/12/2026 | Pagine statiche per app e vetrina, rigenerate a ogni approvazione | Lo store deve essere trovato da Google |
+| 14/12/2026 | Vetrine brandizzate con layout e blocchi dello store, per aziende e singoli | Richiesta dell'utente ("la più figa"); coerenza della boutique |
+| 14/12/2026 | Nessun dominio personalizzato per le vetrine | Richiesta dell'utente; resta tutto su GitHub Pages |
+| 14/12/2026 | Le app appartengono all'organizzazione | Le app restano all'azienda se una persona se ne va |
