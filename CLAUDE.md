@@ -3,7 +3,7 @@
 Nome: app + "ah però!", lo stupore davanti a una cosa fatta bene.
 
 Store di Progressive Web App in stile "boutique": in vetrina solo app che superano controlli tecnici automatici molto severi e una revisione umana. Gli sviluppatori ricevono un report dettagliato su cosa migliorare.
-Lingua: rispondere all'utente in **italiano**; codice, commenti e README in inglese; lo store è bilingue IT/EN.
+Lingua: rispondere all'utente in **italiano**; codice e commenti in inglese; README bilingue IT/EN (banner in `docs/assets/banner.svg`, diagrammi Mermaid); lo store è bilingue IT/EN.
 
 **Fase attuale: progettazione funzionale.** Non iniziare a sviluppare finché l'utente non lo chiede.
 

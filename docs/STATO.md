@@ -10,10 +10,10 @@
 - Analizzati gli store di PWA esistenti (PWA Store pwastore.dev, Appscope, OffStore).
 
 ## In corso
-- Creazione del repository GitHub di APPerò.
+- Repository `PZero/APPer-` creato, con README bilingue e banner.
 
 ## Prossimi passi
-1. Scegliere il dominio; collegare il repository GitHub e fare il primo push.
+1. Scegliere il dominio (valutare anche di rinominare il repo senza trattino finale, es. `APPero`).
 2. Chiudere le domande aperte in `docs/DOMANDE-APERTE.md` (soprattutto piano Blaze).
 3. Fase 0 della roadmap (fondamenta), solo quando l'utente decide di iniziare a sviluppare.
 
@@ -21,4 +21,4 @@
 - Monetizzazione: solo prevista nel modello dati.
 
 ## Registro
-- 2026-12-14: nome scelto (APPerò), progettazione funzionale completa, documento di architettura, comandi di sessione.
+- 2026-12-14: nome scelto (APPerò), progettazione funzionale completa, repo con README bilingue, documento di architettura, comandi di sessione.
