@@ -1,6 +1,6 @@
 # Domande aperte
 
-- Nome del progetto e dominio dello store.
+- Dominio dello store (es. estensione .app).
 - Piano Blaze di Firebase da subito o dopo il lancio (serve per Cloud Functions, Storage e stato sui commit in tempo reale).
 - Severità iniziale delle soglie di qualità: alta da subito o crescente con le versioni delle regole.
 - Punteggio di qualità visibile agli utenti o solo badge.

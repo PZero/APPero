@@ -17,3 +17,4 @@
 | 14/12/2026 | Vetrine brandizzate con layout e blocchi dello store, per aziende e singoli | Richiesta dell'utente ("la più figa"); coerenza della boutique |
 | 14/12/2026 | Nessun dominio personalizzato per le vetrine | Richiesta dell'utente; resta tutto su GitHub Pages |
 | 14/12/2026 | Le app appartengono all'organizzazione | Le app restano all'azienda se una persona se ne va |
+| 14/12/2026 | Nome del progetto: APPerò | Gioco di parole app + "ah però!": lo stupore davanti a una cosa fatta bene, coerente con la boutique |

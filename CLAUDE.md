@@ -1,4 +1,6 @@
-# PWA Store boutique (nome da decidere)
+# APPerò
+
+Nome: app + "ah però!", lo stupore davanti a una cosa fatta bene.
 
 Store di Progressive Web App in stile "boutique": in vetrina solo app che superano controlli tecnici automatici molto severi e una revisione umana. Gli sviluppatori ricevono un report dettagliato su cosa migliorare.
 Lingua: rispondere all'utente in **italiano**; codice, commenti e README in inglese; lo store è bilingue IT/EN.
