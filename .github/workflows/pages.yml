@@ -20,7 +20,7 @@ on:
       - '.github/workflows/pages.yml'
   workflow_dispatch:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'   # off the hour: '*/30' runs are often delayed or skipped
 
 permissions:
   contents: read
