@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out the quality engine (this repository, at the called version)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: PZero/APPero
           ref: ${{ github.job_workflow_sha || 'main' }}
@@ -49,11 +49,11 @@ jobs:
             firebase/package.json
 
       - name: Check out your repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: .appero-app
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
