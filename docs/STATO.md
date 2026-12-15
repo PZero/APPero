@@ -10,12 +10,11 @@
 - Analizzati gli store di PWA esistenti (PWA Store pwastore.dev, Appscope, OffStore).
 
 ## In corso
-- Rinomina del repo da `PZero/APPer-` a `PZero/APPero`: da fare a mano su GitHub (Settings > Repository name), il proxy della sessione non permette di cambiare le impostazioni.
+- Repository `PZero/APPero` (rinominato da `APPer-`), con README bilingue e banner.
 
 ## Prossimi passi
-1. Rinominare il repo in `APPero` e aggiornare il remote locale.
-2. Scegliere il dominio e chiudere le altre domande aperte in `docs/DOMANDE-APERTE.md`.
-3. Fase 0 della roadmap (fondamenta), solo quando l'utente decide di iniziare a sviluppare.
+1. Scegliere il dominio e chiudere le altre domande aperte in `docs/DOMANDE-APERTE.md`.
+2. Fase 0 della roadmap (fondamenta), solo quando l'utente decide di iniziare a sviluppare.
 
 ## In pausa
 - Monetizzazione: solo prevista nel modello dati.
@@ -24,5 +23,5 @@
 
 ## Registro
 - 2026-12-14: nome scelto (APPerò), progettazione funzionale completa, repo con README bilingue, documento di architettura, comandi di sessione.
-- 2026-12-15: piano Blaze rimandato a dopo il lancio; rinomina del repo in `APPero` da fare a mano.
+- 2026-12-15: piano Blaze rimandato a dopo il lancio; repo rinominato in `PZero/APPero`.
 - 2026-12-15: soglie severe da subito (test sulle app dell'utente), punteggio visibile a tutti, una sola approvazione.

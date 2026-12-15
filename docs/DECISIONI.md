@@ -24,3 +24,4 @@
 | 15/12/2026 | Punteggio di qualità visibile a tutti | Richiesta dell'utente; trasparenza della boutique |
 | 15/12/2026 | Licenza a pagamento rimandata | Richiesta dell'utente; non serve prima di avere sviluppatori esterni |
 | 15/12/2026 | Una sola approvazione; per ora l'unico admin e revisore è l'utente | Richiesta dell'utente; regola da rivedere quando arriveranno altri revisori |
+| 15/12/2026 | Repository rinominato in `PZero/APPero` | GitHub non accetta la ò; il nome senza trattino finale è più pulito |
