@@ -54,7 +54,8 @@ Valori da usare (copiali così come sono):
 2. Scrivi `pzero.github.io` e conferma. (`localhost` e quelli di Firebase ci sono già.)
 
 ## 5. Crea la chiave per GitHub Actions (account di servizio)
-1. **Impostazioni progetto (ingranaggio) > Account di servizio (Service accounts)**.
+1. In alto a sinistra, accanto a **Panoramica del progetto**, clicca l'**ingranaggio** > **Impostazioni progetto**. In alto c'è una fila di schede (Generali, Cloud Messaging, Integrazioni, **Account di servizio**…): apri **Account di servizio**, sezione **SDK Firebase Admin**.
+   *Se non la trovi*: apri `https://console.cloud.google.com/iam-admin/serviceaccounts?project=appero-store`, clicca l'account `firebase-adminsdk-…@appero-store.iam.gserviceaccount.com` > scheda **Chiavi** > **Aggiungi chiave > Crea nuova chiave > JSON > Crea**. È la stessa chiave.
 2. Clicca **Genera nuova chiave privata** e conferma. Si scarica un file `.json`.
 3. Apri il file con un editor di testo e copia **tutto** il contenuto.
 4. Su GitHub apri il repo > **Settings > Secrets and variables > Actions > New repository secret**.
@@ -62,6 +63,12 @@ Valori da usare (copiali così come sono):
    - Secret: incolla tutto il contenuto del file `.json`.
 5. **Add secret**. Poi cancella il file `.json` dal computer (e dal cestino). Non va mai nel repo né in chat.
 6. Se l'ID progetto non è `appero-store`: **Settings > Secrets and variables > Actions > Variables > New repository variable**, nome `FIREBASE_PROJECT_ID`, valore l'ID reale.
+
+### 5b. Permessi della chiave (una volta sola)
+Per pubblicare regole e indici l'account di servizio ha bisogno di due ruoli in più.
+1. Apri `https://console.cloud.google.com/iam-admin/iam?project=appero-store`.
+2. Nella riga `firebase-adminsdk-…@appero-store.iam.gserviceaccount.com` clicca la **matita** (Modifica entità).
+3. **Aggiungi un altro ruolo**: `Firebase Admin`. Poi ancora: `Service Usage Consumer` (Consumer di Service Usage). **Salva**.
 
 ## 6. Attiva GitHub Pages
 1. Sul repo: **Settings > Pages**.
