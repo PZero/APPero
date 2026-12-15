@@ -1,0 +1,71 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import AppRow from '../../../components/AppRow.astro';
+import Button from '../../../components/Button.astro';
+import EmptyState from '../../../components/EmptyState.astro';
+import Icon from '../../../components/Icon.astro';
+import { getData } from '../../../data/store';
+import { t, plural } from '../../../i18n';
+import { categoryIcon } from '../../../lib/icons';
+import { kitUrl, url } from '../../../lib/routes';
+import type { Lang } from '../../../data/types';
+
+export async function getStaticPaths() {
+  const { categories } = await getData();
+  return ['it', 'en'].flatMap((lang) => categories.map((c) => ({ params: { lang, id: c.id } })));
+}
+const lang = Astro.params.lang as Lang;
+const id = Astro.params.id as string;
+const { apps, categories } = await getData();
+const cat = categories.find((c) => c.id === id)!;
+const parent = cat.parent ? categories.find((c) => c.id === cat.parent) : undefined;
+const subs = categories.filter((c) => c.parent === cat.id);
+const inCat = (appCat: string) => appCat === cat.id || categories.find((c) => c.id === appCat)?.parent === cat.id;
+const list = apps.filter((a) => inCat(a.listing.category));
+const name = cat.name[lang];
+const empty = list.length === 0;
+const subCount = (sid: string) => apps.filter((a) => a.listing.category === sid).length;
+---
+<Layout lang={lang} path={`categories/${id}/`} title={name} description={`${name} · APPerò`} active="categories" noindex={empty}>
+  <div class="container page">
+    <nav class="crumbs meta" aria-label="breadcrumb">
+      <a href={url(lang, 'categories/')}>{t(lang, 'cats.title')}</a>
+      {parent && <><span aria-hidden="true"> › </span><a href={url(lang, `categories/${parent.id}/`)}>{parent.name[lang]}</a></>}
+      <span aria-hidden="true"> › </span><span aria-current="page">{name}</span>
+    </nav>
+    <div class="cat-head">
+      <span class="cat-head__ico" aria-hidden="true"><Icon name={categoryIcon(cat.id)} size={28} stroke={1.75} /></span>
+      <div><h1>{name}</h1>{!empty && <p class="meta">{plural(lang, 'apps', list.length)}</p>}</div>
+    </div>
+    {subs.length > 0 && (
+      <div class="chips subs">
+        <a class="chip" href={url(lang, `categories/${cat.id}/`)} aria-current="page">{t(lang, 'cats.all')}</a>
+        {subs.map((s) => <a class="chip" href={url(lang, `categories/${s.id}/`)}>{s.name[lang]} {subCount(s.id) > 0 && <span class="chip__count">{subCount(s.id)}</span>}</a>)}
+      </div>
+    )}
+    {!empty && <ul role="list" class="rows">{list.map((a) => <AppRow app={a} {lang} category={categories.find((c) => c.id === a.listing.category)} />)}</ul>}
+    {!empty && list.length < 6 && <p class="next"><a class="btn btn--ghost btn--sm" href={url(lang, 'categories/')}>{t(lang, 'notfound.categories')}<Icon name="chevron-right" size={18} /></a></p>}
+    {empty && (
+      <EmptyState variant="category" title={t(lang, 'cats.empty.title', { name })}>
+        <Fragment slot="art"><span class="ghost-squircle"></span><span class="ghost-squircle"></span><span class="ghost-squircle"></span></Fragment>
+        <Fragment slot="body">{t(lang, 'cats.empty.body')}</Fragment>
+        <Fragment slot="actions">
+          <Button href={url(lang)} {lang}>{t(lang, 'cats.empty.primary')}</Button>
+          <Button variant="ghost" href={kitUrl(lang)} {lang}>{t(lang, 'cats.empty.secondary')}</Button>
+        </Fragment>
+      </EmptyState>
+    )}
+  </div>
+</Layout>
+<style>
+  .page { padding-block-start: var(--space-5); }
+  .crumbs { margin-bottom: var(--space-4); }
+  .cat-head { display: flex; align-items: center; gap: var(--space-4); }
+  .cat-head__ico { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; flex: none; border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-accent); }
+  .cat-head .meta { margin-top: var(--space-1); }
+  .subs { margin-block: var(--space-4); }
+  .rows { display: grid; margin-block-start: var(--space-5); }
+  .rows :global(.row:last-child) { border-bottom: 0; }
+  .next { margin-block-start: var(--space-6); margin-inline-start: calc(-1 * var(--space-4)); }
+  @media (min-width: 48rem) { .rows { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); } }
+</style>

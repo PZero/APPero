@@ -1,0 +1,24 @@
+{
+  "name": "@appero/site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "APPerò store: Astro static site (IT/EN), PWA, Firebase Auth islands",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/prebuild.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "data-hash": "node scripts/data-hash.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "astro": "^5.0.0",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^13.5.1",
+    "lucide-static": "^1.92.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  }
+}

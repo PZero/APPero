@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import { t } from '../../i18n';
+import { REPO_URL } from '../../lib/routes';
+import type { Lang } from '../../data/types';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'it' } }, { params: { lang: 'en' } }];
+}
+const lang = Astro.params.lang as Lang;
+const icons = {
+  github: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+  google: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h5.9a5.05 5.05 0 0 1-2.19 3.31v2.75h3.55c2.08-1.91 3.24-4.73 3.24-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.55-2.75c-.98.66-2.24 1.05-3.73 1.05-2.87 0-5.3-1.94-6.17-4.55H2.16v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.83 13.99a6.6 6.6 0 0 1 0-4.18V6.97H2.16a11 11 0 0 0 0 10.06l3.67-3.04Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.65l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.16 6.97l3.67 2.84C6.7 7.32 9.13 5.38 12 5.38Z"/></svg>',
+};
+---
+<Layout lang={lang} path="signin/" title={t(lang, 'signin.title')} description={t(lang, 'meta.signin.desc')} active="me" noindex>
+  <div class="container wrap">
+    <section class="card" aria-labelledby="si-h" data-signin-root>
+      <h1 id="si-h" class="h2">{t(lang, 'signin.title')}</h1>
+      <p class="lead">{t(lang, 'signin.body')}</p>
+      <div class="alert" role="alert" hidden data-error></div>
+      <div class="btns">
+        <Button variant="secondary" fullWidth data-provider="github" {lang}><span set:html={icons.github} /> {t(lang, 'signin.github')}</Button>
+        <Button variant="secondary" fullWidth data-provider="google" {lang}><span set:html={icons.google} /> {t(lang, 'signin.google')}</Button>
+      </div>
+      <p class="caption">{t(lang, 'signin.hint')}</p>
+      <p class="caption"><a href={`${REPO_URL}#privacy`}>{t(lang, 'signin.privacy')}</a></p>
+    </section>
+  </div>
+  <script>import '../../client/signin';</script>
+</Layout>
+<style>
+  .wrap { display: grid; justify-items: center; padding-block: var(--space-6); }
+  .card { inline-size: 100%; max-inline-size: 25rem; display: grid; gap: var(--space-4); }
+  .btns { display: grid; gap: var(--space-3); }
+  .btns :global(.btn) { gap: var(--space-3); }
+  .btns :global(.btn__label) { display: inline-flex; align-items: center; gap: var(--space-3); }
+  @media (min-width: 48rem) { .card { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--color-border); } }
+</style>

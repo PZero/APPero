@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import type { Lang } from '../../data/types';
+import { t } from '../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'it' } }, { params: { lang: 'en' } }];
+}
+const lang = Astro.params.lang as Lang;
+---
+<Layout lang={lang} path="me/" title={t(lang, 'nav.you')} description={t(lang, 'meta.me.desc')} active="me" noindex>
+  <div class="container wrap">
+    <div id="me-root" aria-busy="true">
+      <p class="visually-hidden">{t(lang, 'common.loading')}</p>
+      <div class="sk">
+        <div class="skeleton skeleton--avatar" style="--sk-size:64px"></div>
+        <div><div class="skeleton skeleton--text"></div><div class="skeleton skeleton--text skeleton--w60"></div></div>
+      </div>
+      <div class="skeleton skeleton--text" style="margin-top:2rem"></div>
+      <div class="skeleton skeleton--text skeleton--w80"></div>
+      <div class="skeleton skeleton--text skeleton--w60"></div>
+    </div>
+  </div>
+  <script>import '../../client/me';</script>
+</Layout>
+<style>
+  .wrap { padding-block: var(--space-6); max-inline-size: calc(40rem + 2 * var(--gutter)); }
+  .sk { display: flex; gap: var(--space-4); align-items: center; }
+  .sk > div:last-child { flex: 1; }
+  .wrap :global(.me-id) { display: flex; gap: var(--space-4); align-items: center; padding-block-end: var(--space-2); }
+</style>

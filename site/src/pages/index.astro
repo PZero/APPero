@@ -1,0 +1,38 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import { absolute, asset, url } from '../lib/routes';
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>APPerò</title>
+    <meta name="description" content="APPerò: poche app, tutte fatte bene. / Few apps, all made well." />
+    <link rel="canonical" href={absolute(asset(''))} />
+    <link rel="alternate" hreflang="it" href={absolute(url('it'))} />
+    <link rel="alternate" hreflang="en" href={absolute(url('en'))} />
+    <link rel="alternate" hreflang="x-default" href={absolute(asset(''))} />
+    <link rel="manifest" href={asset('manifest.webmanifest')} />
+    <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
+    <script is:inline define:vars={{ it: url('it'), en: url('en') }}>
+      (function () {
+        var l = null;
+        try { l = localStorage.getItem('appero.lang'); } catch (e) {}
+        if (l !== 'it' && l !== 'en') l = /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
+        location.replace(l === 'it' ? it : en);
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="container" style="padding-block:4rem;text-align:center">
+      <p class="display" style="font-size:2.5rem">APPerò</p>
+      <noscript>
+        <p class="lead"><a href={url('it')} hreflang="it">Italiano</a> · <a href={url('en')} hreflang="en">English</a></p>
+      </noscript>
+    </main>
+  </body>
+</html>

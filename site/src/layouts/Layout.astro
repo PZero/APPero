@@ -1,0 +1,85 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import TabBar from '../components/TabBar.astro';
+import { t } from '../i18n';
+import { absolute, asset, url } from '../lib/routes';
+import { getData } from '../data/store';
+import type { Lang } from '../data/types';
+
+interface Props {
+  lang: Lang;
+  /** Route after the language prefix, e.g. "app/respiro/" ("" for home). */
+  path: string;
+  title: string;
+  description?: string;
+  active?: 'home' | 'categories' | 'me' | '';
+  noindex?: boolean;
+  image?: string;
+  jsonLd?: object;
+  /** Hide hreflang alternates (pages that exist in one language only). */
+  noAlternates?: boolean;
+  /** Extra <head> content */
+}
+const { lang, path, title, description, active = '', noindex = false, image, jsonLd, noAlternates = false } = Astro.props;
+const { config } = await getData();
+const fullTitle = `${title} · APPerò`;
+const desc = description ?? t(lang, 'meta.home.desc');
+const canonical = absolute(url(lang, path));
+const ogImage = absolute(image ?? asset('icons/icon-512.png'));
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {!noAlternates && <>
+      <link rel="alternate" hreflang="it" href={absolute(url('it', path))} />
+      <link rel="alternate" hreflang="en" href={absolute(url('en', path))} />
+      <link rel="alternate" hreflang="x-default" href={absolute(asset(''))} />
+    </>}
+    <meta property="og:site_name" content="APPerò" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f24" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="manifest" href={asset('manifest.webmanifest')} />
+    <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('icons/apple-touch-icon.png')} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body data-lang={lang} data-base={asset('')} data-rules={config.rulesVersion ?? ''}>
+    <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--seal-from)" /><stop offset="1" style="stop-color: var(--seal-to)" /></linearGradient>
+        <linearGradient id="seal-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a" /><stop offset="1" stop-color="#ff7a59" /></linearGradient>
+      </defs>
+    </svg>
+    <Header {lang} {path} {active} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer {lang} {path} rules={config.rulesVersion ?? ''} />
+    <TabBar {lang} {active} />
+    <div class="toast-region" id="toast-region" aria-live="polite" role="status"></div>
+    <script>import '../client/shell';</script>
+    <slot name="scripts" />
+  </body>
+</html>

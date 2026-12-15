@@ -1,0 +1,56 @@
+---
+import AppIcon from './AppIcon.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import InstallSteps from './InstallSteps.astro';
+import { t } from '../i18n';
+import type { Key } from '../i18n';
+import { DEVICES } from '../lib/install';
+import { domainOf } from '../lib/format';
+import type { AppDoc, Lang } from '../data/types';
+interface Props { app: AppDoc; lang: Lang }
+const { app, lang } = Astro.props;
+const l = app.listing;
+const openUrl = `${app.url}?ref=appero`;
+---
+<dialog class="dlg dlg--sheet" id="install-dialog" aria-labelledby="install-title" data-install data-open-url={openUrl}
+  data-yours={t(lang, 'install.yours')} data-cta={t(lang, 'install.cta')} data-cta-browser={t(lang, 'install.ctaBrowser')}>
+  <div class="dlg__grab" aria-hidden="true"></div>
+  <div class="dlg__head">
+    <h2 class="dlg__title" id="install-title">{t(lang, 'install.title', { name: l.name })}</h2>
+    <Button variant="ghost" iconOnly icon="x" label={t(lang, 'app.close')} data-close {lang} />
+  </div>
+  <div class="dlg__body stack" style="--stack: var(--space-4)">
+    <div class="inst__app">
+      <AppIcon src={l.iconUrl} size={48} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
+      <div><p class="inst__name">{l.name}</p><p class="meta">{domainOf(app.url)}</p></div>
+    </div>
+    <div class="tabs tabs--segmented tabs--fade" role="tablist" aria-label={t(lang, 'install.device')} data-device-tabs>
+      {DEVICES.map((d) => <button type="button" class="tab" role="tab" id={`tab-${d.id}`} aria-controls={`panel-${d.id}`} aria-selected="false" tabindex="-1" data-device={d.id} data-installable={String(d.installable)}>{t(lang, `install.device.${d.id}` as Key)}</button>)}
+    </div>
+    {DEVICES.map((d) => (
+      <div role="tabpanel" id={`panel-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden data-panel={d.id}>
+        <InstallSteps {lang} device={d} />
+      </div>
+    ))}
+    <Button href={openUrl} external fullWidth data-install-cta {lang}>{t(lang, 'install.cta')}</Button>
+    <p class="caption">{t(lang, 'install.note')}</p>
+    <p class="caption inst__done" hidden data-done><Icon name="circle-check" size={14} /> {t(lang, 'install.done')}</p>
+  </div>
+</dialog>
+<noscript>
+  <details id="installa" class="inst__fallback" open>
+    <summary>{t(lang, 'install.title', { name: l.name })}</summary>
+    {DEVICES.map((d) => (
+      <section><h3 class="h4">{t(lang, `install.device.${d.id}` as Key)}</h3><InstallSteps {lang} device={d} /></section>
+    ))}
+  </details>
+</noscript>
+<style>
+  .inst__app { display: flex; gap: var(--space-3); align-items: center; }
+  .inst__name { font-weight: var(--weight-semibold); }
+  .inst__done { display: flex; gap: var(--space-1); align-items: center; color: var(--color-success); }
+  .inst__fallback { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); margin-block: var(--space-4); }
+  .inst__fallback section { margin-top: var(--space-4); }
+  [data-device-tabs] { overflow-x: auto; }
+</style>

@@ -1,0 +1,33 @@
+---
+import AppIcon from './AppIcon.astro';
+import ScoreBadge from './ScoreBadge.astro';
+import Button from './Button.astro';
+import { t } from '../i18n';
+import { url } from '../lib/routes';
+import { pickLocalized } from '../lib/format';
+import type { AppDoc, Category, Lang } from '../data/types';
+interface Props { app: AppDoc; lang: Lang; category?: Category; showAction?: boolean }
+const { app, lang, category, showAction = true } = Astro.props;
+const l = app.listing;
+const sub = pickLocalized(lang, l.subtitle);
+---
+<li class="row">
+  <AppIcon src={l.iconUrl} size={48} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
+  <div class="row__text">
+    <a class="row__name link-plain" href={url(lang, `app/${app.slug}/`)}>{l.name}</a>
+    <span class="meta row__sub" lang={sub.lang}>{sub.text}</span>
+    <span class="row__tags"><ScoreBadge score={app.quality.score} {lang} />{category && <span class="caption">{category.name[lang]}</span>}</span>
+  </div>
+  {showAction && <div class="row__action"><Button variant="secondary" size="sm" href={`${app.url}?ref=appero`} external {lang}>{t(lang, 'app.open')}</Button></div>}
+</li>
+<style>
+  .row { position: relative; display: grid; grid-template-columns: 48px 1fr auto; gap: var(--space-3); align-items: center; min-block-size: 72px; padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
+  .row__text { display: grid; gap: 2px; min-inline-size: 0; }
+  .row__name { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+  .row__name::after { content: ""; position: absolute; inset: 0; }
+  .row__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row__tags { display: flex; align-items: center; gap: var(--space-2); margin-top: 2px; }
+  .row__action { position: relative; z-index: 1; }
+  .row:has(.row__name:focus-visible) { outline: var(--focus-width) solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+  .row__name:focus-visible { outline: none; }
+</style>

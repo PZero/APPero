@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import type { Lang } from '../../data/types';
+import { t } from '../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'it' } }, { params: { lang: 'en' } }];
+}
+const lang = Astro.params.lang as Lang;
+---
+<Layout lang={lang} path="admin/" title={t(lang, 'admin.title')} description={t(lang, 'admin.title')} active="me" noindex noAlternates>
+  <div class="container wrap">
+    <div id="admin-root" aria-busy="true">
+      <p class="visually-hidden">{t(lang, 'common.loading')}</p>
+      <h1 class="h1">{t(lang, 'admin.title')}</h1>
+      <div class="skeleton skeleton--text" style="margin-top:2rem"></div>
+      <div class="skeleton skeleton--text skeleton--w80"></div>
+      <div class="skeleton skeleton--text skeleton--w60"></div>
+    </div>
+  </div>
+  <script>import '../../client/admin';</script>
+</Layout>
+<style>
+  .wrap { padding-block: var(--space-5) var(--space-6); }
+</style>

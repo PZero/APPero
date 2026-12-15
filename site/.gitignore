@@ -1,0 +1,7 @@
+dist/
+.astro/
+.cache/
+public/build.json
+.env
+.env.*
+!.env.example

@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import { bandLabel, scoreAria } from '../lib/score';
+import type { Lang } from '../data/types';
+interface Props { score: number; lang: Lang; size?: 'sm' | 'lg'; dark?: boolean }
+const { score, lang, size = 'sm', dark = false } = Astro.props;
+---
+<span class:list={['score-badge', size === 'lg' && 'score-badge--lg', dark && 'score-badge--on-dark']} role="img" aria-label={scoreAria(lang, score)}>
+  <Icon name="circle-check" size={size === 'lg' ? 18 : 14} stroke={2.25} /><span aria-hidden="true">{score}</span>
+  {size === 'lg' && <span aria-hidden="true" style="font-weight:500;opacity:.85">{bandLabel(lang, score)}</span>}
+</span>
