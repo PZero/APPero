@@ -1,0 +1,5 @@
+---
+interface Props { variant?: 'neutral' | 'info' | 'success' | 'warning' | 'danger' }
+const { variant = 'neutral' } = Astro.props;
+---
+<span class:list={['badge', variant !== 'neutral' && `badge--${variant}`]}><slot /></span>

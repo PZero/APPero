@@ -132,9 +132,9 @@ Push your changes. On GitHub, open **Actions → APPerò Quality** and read the 
    ```
    gh repo edit --add-topic appero-pwa
    ```
-2. Create a release. Its notes become the "What's new" section on the store:
+2. Create a release. Its notes become the "What's new" section on the store. To write them in both languages, use `## IT` and `## EN` headings (notes without headings are shown in both languages). The store reads `appero.json` and the description files as they are in the release:
    ```
-   gh release create v1.0.0 --title "1.0.0" --notes "First release on APPerò"
+   gh release create v1.0.0 --title "1.0.0" --notes $'## IT\nPrima versione su APPerò\n\n## EN\nFirst release on APPerò'
    ```
 
 Done. The store finds the app within 24 hours.
@@ -178,18 +178,19 @@ To see the status of your apps, sign in to the store with your GitHub account.
 
 | Field | Required | Notes |
 |---|---|---|
-| `url` | yes | Public HTTPS address of the app |
+| `url` | yes | Public HTTPS address of the app (a real domain, no IP addresses) |
 | `category` | yes | One value from the list below |
 | `secondaryCategory` | no | One value from the list below |
 | `subtitle` | yes | Up to 30 characters, in Italian and English |
-| `description` | yes | Paths to the Markdown files, in Italian and English |
+| `description` | yes | Relative paths to the Markdown files, in Italian and English (300 to 2000 characters each) |
 | `languages` | yes | Languages the app itself supports |
-| `privacyPolicy` | yes | Public URL |
-| `support` | no | Where users can ask for help |
+| `privacyPolicy` | yes | Public HTTPS URL |
+| `support` | no | Public HTTPS URL where users can ask for help |
+| `gameGenre` | no | Only with `category: "games"` |
 
-**Categories:** `books`, `business`, `developer-tools`, `education`, `entertainment`, `finance`, `food-drink`, `games`, `graphics-design`, `health-fitness`, `lifestyle`, `medical`, `music`, `navigation`, `news`, `photo-video`, `productivity`, `reference`, `shopping`, `social`, `sports`, `travel`, `utilities`, `weather`.
+**Categories:** `books`, `business`, `developer-tools`, `education`, `entertainment`, `finance`, `food-drink`, `games`, `graphics-design`, `health-fitness`, `kids`, `lifestyle`, `magazines-newspapers`, `medical`, `music`, `navigation`, `news`, `photo-video`, `productivity`, `reference`, `shopping`, `social-networking`, `sports`, `travel`, `utilities`, `weather`.
 
-**Game subcategories** (with `category: "games"`, add `"gameGenre"`): `action`, `adventure`, `board`, `card`, `casual`, `family`, `puzzle`, `racing`, `role-playing`, `simulation`, `sports`, `strategy`, `trivia`, `word`.
+**Game subcategories** (with `category: "games"`, add `"gameGenre"`): `action`, `adventure`, `arcade`, `board`, `card`, `casual`, `educational`, `family`, `music`, `puzzle`, `racing`, `role-playing`, `simulation`, `sports`, `strategy`, `trivia`, `word`.
 
 ---
 
@@ -211,6 +212,15 @@ jobs:
 ```
 
 The workflow uses the public, open source quality engine from the APPerò repository. It reads your public app and your repository, never your secrets, and needs no tokens.
+
+Optional inputs, if your project is not in the standard shape:
+
+```yaml
+    with:
+      url: https://mario.github.io/weather/   # default: the "url" in appero.json
+      path: app                                # folder that contains appero.json (default: .)
+      fail-on-blocking: false                  # default true: the job fails when there are blocking issues
+```
 
 ---
 

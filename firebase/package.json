@@ -1,0 +1,16 @@
+{
+  "name": "@appero/firebase",
+  "private": true,
+  "type": "module",
+  "description": "APPerò Firebase: rules, indexes, emulators",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore,storage --project demo-appero \"node --test tests/*.test.mjs\"",
+    "emulators": "firebase emulators:start --project demo-appero",
+    "seed:emulator": "node seed-emulator.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.40.0"
+  }
+}

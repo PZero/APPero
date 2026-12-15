@@ -1,0 +1,6 @@
+---
+import { icon } from '../lib/icons';
+interface Props { name: string; size?: number; stroke?: number; class?: string }
+const { name, size = 24, stroke = 2, class: cls = '' } = Astro.props;
+---
+<span class:list={['i', cls]} set:html={icon(name, size, stroke)} />

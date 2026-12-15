@@ -1,0 +1,48 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import Button from '../components/Button.astro';
+import { asset, url } from '../lib/routes';
+import { t } from '../i18n';
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · APPerò</title>
+    <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="container" style="padding-block:var(--space-4)">
+      <a class="link-plain" href={asset('')} style="font-size:22px;font-weight:800;letter-spacing:-0.02em" aria-label="APPerò"><span style="color:var(--color-accent)">APP</span>erò</a>
+    </header>
+    <main class="container" id="main">
+      <div class="empty empty--big nf">
+        <div class="empty__art" aria-hidden="true"><span class="ghost-squircle"></span><span class="ghost-squircle nf__q">?</span><span class="ghost-squircle"></span></div>
+        <h1 class="empty__title" lang="it">{t('it', 'notfound.title')}</h1>
+        <p class="lead" lang="it">{t('it', 'notfound.body')}</p>
+        <div class="cluster" style="justify-content:center">
+          <Button href={url('it')} lang="it">{t('it', 'common.home')}</Button>
+          <Button variant="secondary" href={url('it', 'categories/')} lang="it">{t('it', 'notfound.categories')}</Button>
+        </div>
+        <hr class="divider nf__hr" />
+        <h2 class="empty__title" lang="en" style="font-size:var(--text-2xl)">{t('en', 'notfound.title')}</h2>
+        <p class="lead" lang="en">{t('en', 'notfound.body')}</p>
+        <div class="cluster" style="justify-content:center">
+          <Button href={url('en')} lang="en">{t('en', 'common.home')}</Button>
+          <Button variant="secondary" href={url('en', 'categories/')} lang="en">{t('en', 'notfound.categories')}</Button>
+        </div>
+      </div>
+    </main>
+    <style>
+      body { display: flex; flex-direction: column; }
+      main { flex: 1; display: grid; align-content: center; padding-block: var(--space-7) var(--space-8); }
+      .nf__q { display: grid; place-items: center; font-family: var(--font-display); font-size: 2rem; color: var(--color-accent); border-style: solid; border-color: var(--color-accent); background: var(--color-accent-soft); }
+      .nf__hr { inline-size: 4rem; margin-block: var(--space-4); }
+    </style>
+  </body>
+</html>

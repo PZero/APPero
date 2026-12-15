@@ -1,0 +1,20 @@
+{
+  "id": "/APPero/",
+  "name": "APPerò",
+  "short_name": "APPerò",
+  "description": "Boutique di Progressive Web App: poche app, tutte fatte bene. / A boutique of Progressive Web Apps: few apps, all made well.",
+  "start_url": "/APPero/",
+  "scope": "/APPero/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf8f3",
+  "theme_color": "#fbf8f3",
+  "lang": "it",
+  "categories": ["shopping", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

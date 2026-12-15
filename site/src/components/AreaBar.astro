@@ -1,0 +1,15 @@
+---
+import { t } from '../i18n';
+import type { Key } from '../i18n';
+import { bandColor, bandOf } from '../lib/score';
+import type { Lang } from '../data/types';
+interface Props { area: string; score: number; lang: Lang; context?: 'public' | 'admin' }
+const { area, score, lang, context = 'public' } = Astro.props;
+const name = t(lang, `area.${area}` as Key);
+const admin = context === 'admin';
+---
+<div class:list={['area-bar', !admin && 'area-bar--seal']} style={admin ? `--bar-color:${bandColor(bandOf(score))}` : undefined}>
+  <span class="area-bar__name" aria-hidden="true">{name}</span>
+  <meter min="0" max="100" low="70" high="90" optimum="100" value={score} aria-label={name}>{score}</meter>
+  <span class="area-bar__value">{score}</span>
+</div>

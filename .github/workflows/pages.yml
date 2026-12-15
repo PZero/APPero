@@ -1,0 +1,105 @@
+name: Pages
+
+# Deploys the store (site/) to GitHub Pages.
+# - push to main / manual run: always build and deploy.
+# - every 30 minutes: compute the hash of the PUBLIC data in Firestore and compare it with
+#   the one of the live site (build.json). Rebuild only if different (or if the site is older
+#   than 24 hours, so relative dates stay fresh). This is how approvals made in the admin
+#   panel reach the static pages without Cloud Functions.
+# Setup: docs/SETUP.md. Web config in site/src/firebase.config.ts (public), secret FIREBASE_SERVICE_ACCOUNT.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'kit/**'
+      - 'docs/kit/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  LIVE_BUILD_JSON: https://pzero.github.io/APPero/build.json
+
+jobs:
+  check:
+    # Decides whether a build is needed. Push and manual runs always build.
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+    steps:
+      - name: Always build on push and manual runs
+        if: github.event_name != 'schedule'
+        run: echo "FORCE=true" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'schedule'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        if: github.event_name == 'schedule'
+        run: npm ci --workspace site --include-workspace-root
+      - name: Compare data hash with the live site
+        id: decide
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ "${FORCE:-}" = "true" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "No FIREBASE_SERVICE_ACCOUNT: nothing to compare, skipping scheduled build."
+            echo "build=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          current=$(npm run --silent data-hash -w site)
+          live_json=$(curl -fsS --max-time 20 "$LIVE_BUILD_JSON" || echo '{}')
+          live=$(echo "$live_json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).dataHash||"")}catch{console.log("")}})')
+          built=$(echo "$live_json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).builtAt||"")}catch{console.log("")}})')
+          echo "current=$current live=$live builtAt=$built"
+          stale=false
+          if [ -n "$built" ] && [ $(( $(date +%s) - $(date -d "$built" +%s) )) -gt 86400 ]; then stale=true; fi
+          if [ "$current" != "$live" ] || [ "$stale" = "true" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; else echo "build=false" >> "$GITHUB_OUTPUT"; fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --workspace site --include-workspace-root
+      - uses: actions/configure-pages@v5
+      - name: Build
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: npm run build -w site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

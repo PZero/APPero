@@ -1,0 +1,25 @@
+---
+import AppIcon from './AppIcon.astro';
+import ScoreBadge from './ScoreBadge.astro';
+import { url } from '../lib/routes';
+import { pickLocalized } from '../lib/format';
+import type { AppDoc, Lang } from '../data/types';
+interface Props { app: AppDoc; lang: Lang }
+const { app, lang } = Astro.props;
+const l = app.listing;
+const sub = pickLocalized(lang, l.subtitle);
+---
+<a class="tile link-plain lift" href={url(lang, `app/${app.slug}/`)}>
+  <AppIcon src={l.iconUrl} size={80} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
+  <span class="tile__name">{l.name}</span>
+  <span class="caption tile__sub" lang={sub.lang}>{sub.text}</span>
+  <ScoreBadge score={app.quality.score} {lang} />
+</a>
+<style>
+  .tile { display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-md); text-align: center; min-inline-size: 0; }
+  .tile:hover { background: var(--color-surface); box-shadow: var(--shadow-1); }
+  .tile :global(.app-icon) { --icon-size: 64px !important; }
+  .tile__name { font-size: var(--text-sm); font-weight: var(--weight-semibold); max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: var(--space-2); }
+  .tile__sub { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: var(--space-1); }
+  @media (min-width: 48rem) { .tile :global(.app-icon) { --icon-size: 80px !important; } }
+</style>

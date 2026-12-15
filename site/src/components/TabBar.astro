@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+import { url } from '../lib/routes';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang; active?: 'home' | 'categories' | 'me' | '' }
+const { lang, active = '' } = Astro.props;
+const items = [
+  { id: 'home', icon: 'house', label: t(lang, 'nav.discover'), href: url(lang) },
+  { id: 'categories', icon: 'layout-grid', label: t(lang, 'nav.categories'), href: url(lang, 'categories/') },
+  { id: 'me', icon: 'user', label: t(lang, 'nav.you'), href: url(lang, 'me/') },
+];
+---
+<nav class="tabbar" aria-label={t(lang, 'nav.sections')}>
+  {items.map((i) => (
+    <a href={i.href} class="link-plain tabbar__item" aria-current={active === i.id ? 'page' : undefined}>
+      <Icon name={i.icon} size={24} stroke={active === i.id ? 2.25 : 1.75} />
+      <span>{i.label}</span>
+    </a>
+  ))}
+</nav>
+<style>
+  .tabbar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: var(--z-header); display: grid; grid-template-columns: repeat(3, 1fr); block-size: calc(4rem + env(safe-area-inset-bottom)); padding-block-end: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(12px) saturate(1.4); border-block-start: 1px solid var(--color-border); }
+  .tabbar__item { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-text-2); }
+  .tabbar__item[aria-current="page"] { color: var(--color-text); }
+  .tabbar__item[aria-current="page"]::after { content: ""; position: absolute; inset-block-end: 6px; inline-size: 4px; block-size: 4px; border-radius: 50%; background: currentColor; }
+  @media (min-width: 48rem) { .tabbar { display: none; } }
+</style>

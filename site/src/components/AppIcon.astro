@@ -1,0 +1,9 @@
+---
+interface Props { src: string; size?: number; maskable?: boolean; name: string; bg?: string; eager?: boolean }
+const { src, size = 64, maskable = true, name, bg, eager = false } = Astro.props;
+const style = `--icon-size:${size}px`;
+const initial = name.trim().charAt(0).toUpperCase();
+---
+{maskable
+  ? <img class="app-icon" src={src} width={size} height={size} alt="" style={style} loading={eager ? 'eager' : 'lazy'} decoding="async" data-initial={initial} />
+  : <span class="app-icon app-icon--padded" style={`${style};--icon-bg:${bg ?? 'var(--color-surface)'}`}><img src={src} width={size} height={size} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" data-initial={initial} /></span>}

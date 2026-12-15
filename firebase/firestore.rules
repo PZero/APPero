@@ -1,0 +1,89 @@
+rules_version = '2';
+
+// Contract: docs/MODELLO-DATI.md. "System" writes (discovery, checks, page
+// generation) use the Admin SDK, which bypasses these rules, so clients
+// never get write access for them.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+    function isReviewer() {
+      return signedIn() && request.auth.token.reviewer == true;
+    }
+    function isStaff() {
+      return isAdmin() || isReviewer();
+    }
+    function isMember(orgId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/orgs/$(orgId)/members/$(request.auth.uid));
+    }
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Org documents are created/updated by the system; admins can only
+    // touch bonuses and plan.
+    match /orgs/{orgId} {
+      allow read: if true;
+      allow update: if isAdmin() && changedOnly(['bonuses', 'plan']);
+
+      match /members/{uid} {
+        allow read: if isAdmin() || isMember(orgId);
+        allow write: if isAdmin();
+      }
+    }
+
+    match /apps/{appId} {
+      allow read: if resource.data.status == 'published'
+        || isStaff()
+        || isMember(resource.data.orgId);
+
+      // Reviewers decide in_review -> published|rejected and may only touch
+      // status, review, updatedAt, publishedAt. Admins may also suspend/remove etc.
+      allow update: if
+        (isAdmin() && changedOnly(['status', 'review', 'updatedAt', 'publishedAt'])
+          && request.resource.data.status in
+            ['discovered', 'checking', 'rejected', 'in_review', 'published', 'suspended', 'removed'])
+        || (isReviewer() && changedOnly(['status', 'review', 'updatedAt', 'publishedAt'])
+          && (request.resource.data.status == resource.data.status
+              || (resource.data.status == 'in_review'
+                  && request.resource.data.status in ['published', 'rejected']))
+          && (!('review' in request.resource.data.diff(resource.data).affectedKeys())
+              || request.resource.data.review.by == request.auth.uid));
+
+      match /checks/{checkId} {
+        allow read: if get(/databases/$(database)/documents/apps/$(appId)).data.status == 'published'
+          || isStaff()
+          || isMember(get(/databases/$(database)/documents/apps/$(appId)).data.orgId);
+      }
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(
+             ['displayName', 'photoURL', 'githubLogin', 'lang', 'createdAt'])
+        && (!('lang' in request.resource.data) || request.resource.data.lang in ['it', 'en']);
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /discoveryRuns/{runId} {
+      allow read: if isAdmin();
+    }
+  }
+}

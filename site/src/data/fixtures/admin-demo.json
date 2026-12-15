@@ -1,0 +1,574 @@
+{
+  "apps": [
+    {
+      "id": "demo-studio--meteo-oggi",
+      "orgId": "demo-studio",
+      "slug": "meteo-oggi",
+      "orgName": "Demo Studio",
+      "repo": {
+        "owner": "demo-studio",
+        "name": "meteo-oggi",
+        "id": 9000,
+        "url": "https://github.com/demo-studio/meteo-oggi",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/meteo-oggi/",
+      "status": "in_review",
+      "listing": {
+        "name": "Meteo Oggi",
+        "shortName": "Meteo Oggi",
+        "subtitle": {
+          "it": "App in attesa di revisione",
+          "en": "App waiting for review"
+        },
+        "description": {
+          "en": "A candidate app described only in English for the demo queue. It does all sorts of useful things."
+        },
+        "category": "weather",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/meteo-oggi/privacy.html",
+        "support": "https://github.com/demo-studio/meteo-oggi/issues",
+        "themeColor": "#0a7a5a",
+        "backgroundColor": "#ffffff"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "name": "v1.0.0",
+        "publishedAt": "2026-12-15T03:38:57.863Z",
+        "notes": {
+          "en": "First release"
+        },
+        "url": "https://github.com/demo-studio/meteo-oggi/releases/tag/v1.0.0"
+      },
+      "quality": {
+        "score": 88,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-15T04:38:57.863Z",
+        "checkId": "chk-meteo-oggi-1"
+      },
+      "createdAt": "2026-12-15T02:38:57.863Z",
+      "updatedAt": "2026-12-15T04:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-meteo-oggi-1",
+          "trigger": "discovery",
+          "releaseTag": "v1.0.0",
+          "startedAt": "2026-12-15T04:38:57.863Z",
+          "finishedAt": "2026-12-15T04:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 88,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 82
+            },
+            "listing": {
+              "score": 76
+            }
+          },
+          "findings": [
+            {
+              "id": "listing.it-missing",
+              "area": "listing",
+              "level": "improve",
+              "title": "Descrizione italiana mancante",
+              "why": "L'app dichiara solo l'inglese.",
+              "evidence": "languages: [\"en\"]",
+              "fix": "Aggiungi `it` in appero.json.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#languages"
+            },
+            {
+              "id": "installability.screenshots-narrow",
+              "area": "installability",
+              "level": "tip",
+              "title": "Un solo screenshot",
+              "why": "Più schermate aiutano a scegliere.",
+              "evidence": "screenshots[]: 1",
+              "fix": "Aggiungi almeno 3 screenshot.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#screenshots"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-studio--taccuino-pro",
+      "orgId": "demo-studio",
+      "slug": "taccuino-pro",
+      "orgName": "Demo Studio",
+      "repo": {
+        "owner": "demo-studio",
+        "name": "taccuino-pro",
+        "id": 9001,
+        "url": "https://github.com/demo-studio/taccuino-pro",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/taccuino-pro/",
+      "status": "in_review",
+      "listing": {
+        "name": "Taccuino Pro",
+        "shortName": "Taccuino Pro",
+        "subtitle": {
+          "it": "App in attesa di revisione",
+          "en": "App waiting for review"
+        },
+        "description": {
+          "en": "A candidate app described only in English for the demo queue. It does all sorts of useful things."
+        },
+        "category": "productivity",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/taccuino-pro/privacy.html",
+        "support": "https://github.com/demo-studio/taccuino-pro/issues",
+        "themeColor": "#0a7a5a",
+        "backgroundColor": "#ffffff"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "name": "v1.0.0",
+        "publishedAt": "2026-12-14T02:38:57.863Z",
+        "notes": {
+          "en": "First release"
+        },
+        "url": "https://github.com/demo-studio/taccuino-pro/releases/tag/v1.0.0"
+      },
+      "quality": {
+        "score": 74,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-14T03:38:57.863Z",
+        "checkId": "chk-taccuino-pro-1"
+      },
+      "createdAt": "2026-12-14T01:38:57.863Z",
+      "updatedAt": "2026-12-14T03:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-taccuino-pro-1",
+          "trigger": "discovery",
+          "releaseTag": "v1.0.0",
+          "startedAt": "2026-12-14T03:38:57.863Z",
+          "finishedAt": "2026-12-14T03:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 74,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 68
+            },
+            "listing": {
+              "score": 62
+            }
+          },
+          "findings": [
+            {
+              "id": "listing.description-short",
+              "area": "listing",
+              "level": "improve",
+              "title": "Descrizione troppo breve",
+              "why": "Poche parole non convincono.",
+              "evidence": "description.en: 96 caratteri",
+              "fix": "Scrivi almeno 300 caratteri.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jane-dev--rotta",
+      "orgId": "jane-dev",
+      "slug": "rotta",
+      "orgName": "Jane Dev",
+      "repo": {
+        "owner": "jane-dev",
+        "name": "rotta",
+        "id": 9002,
+        "url": "https://github.com/jane-dev/rotta",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/rotta/",
+      "status": "in_review",
+      "listing": {
+        "name": "Rotta",
+        "shortName": "Rotta",
+        "subtitle": {
+          "it": "App in attesa di revisione",
+          "en": "App waiting for review"
+        },
+        "description": {
+          "en": "A candidate app described only in English for the demo queue. It does all sorts of useful things."
+        },
+        "category": "navigation",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/rotta/privacy.html",
+        "support": "https://github.com/jane-dev/rotta/issues",
+        "themeColor": "#0a7a5a",
+        "backgroundColor": "#ffffff"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "name": "v1.0.0",
+        "publishedAt": "2026-12-13T04:38:57.863Z",
+        "notes": {
+          "en": "First release"
+        },
+        "url": "https://github.com/jane-dev/rotta/releases/tag/v1.0.0"
+      },
+      "quality": {
+        "score": 62,
+        "blocking": 1,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-13T05:38:57.863Z",
+        "checkId": "chk-rotta-1"
+      },
+      "createdAt": "2026-12-13T03:38:57.863Z",
+      "updatedAt": "2026-12-13T05:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-rotta-1",
+          "trigger": "discovery",
+          "releaseTag": "v1.0.0",
+          "startedAt": "2026-12-13T05:38:57.863Z",
+          "finishedAt": "2026-12-13T05:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "fail",
+          "score": 62,
+          "areas": {
+            "reachability": {
+              "score": 40
+            },
+            "installability": {
+              "score": 56
+            },
+            "listing": {
+              "score": 50
+            }
+          },
+          "findings": [
+            {
+              "id": "reachability.start-url",
+              "area": "reachability",
+              "level": "blocking",
+              "title": "La start_url risponde 404",
+              "why": "Un'app che non si apre non può entrare in vetrina.",
+              "evidence": "GET https://example.com/rotta/start -> 404",
+              "fix": "Correggi `start_url` nel manifest in modo che risponda 200.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#manifest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jane-dev--bussola",
+      "orgId": "jane-dev",
+      "slug": "bussola",
+      "orgName": "Jane Dev",
+      "repo": {
+        "owner": "jane-dev",
+        "name": "bussola",
+        "id": 9003,
+        "url": "https://github.com/jane-dev/bussola",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/bussola/",
+      "status": "rejected",
+      "listing": {
+        "name": "Bussola",
+        "shortName": "Bussola",
+        "subtitle": {
+          "it": "App in attesa di revisione",
+          "en": "App waiting for review"
+        },
+        "description": {
+          "en": "A candidate app described only in English for the demo queue. It does all sorts of useful things."
+        },
+        "category": "utilities",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/bussola/privacy.html",
+        "support": "https://github.com/jane-dev/bussola/issues",
+        "themeColor": "#0a7a5a",
+        "backgroundColor": "#ffffff"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "name": "v1.0.0",
+        "publishedAt": "2026-12-10T08:38:57.863Z",
+        "notes": {
+          "en": "First release"
+        },
+        "url": "https://github.com/jane-dev/bussola/releases/tag/v1.0.0"
+      },
+      "quality": {
+        "score": 40,
+        "blocking": 2,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-10T09:38:57.863Z",
+        "checkId": "chk-bussola-1"
+      },
+      "createdAt": "2026-12-10T07:38:57.863Z",
+      "updatedAt": "2026-12-10T09:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-bussola-1",
+          "trigger": "discovery",
+          "releaseTag": "v1.0.0",
+          "startedAt": "2026-12-10T09:38:57.863Z",
+          "finishedAt": "2026-12-10T09:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "fail",
+          "score": 40,
+          "areas": {
+            "reachability": {
+              "score": 40
+            },
+            "installability": {
+              "score": 34
+            },
+            "listing": {
+              "score": 30
+            }
+          },
+          "findings": [
+            {
+              "id": "reachability.url",
+              "area": "reachability",
+              "level": "blocking",
+              "title": "URL non raggiungibile",
+              "why": "Link non funzionante = rifiuto.",
+              "evidence": "GET https://example.com/bussola/ -> timeout 10s",
+              "fix": "Pubblica l'app e verifica che si apra.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#url"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuova-org--lista-spesa",
+      "orgId": "nuova-org",
+      "slug": "lista-spesa",
+      "orgName": "Nuova Org",
+      "repo": {
+        "owner": "nuova-org",
+        "name": "lista-spesa",
+        "id": 9004,
+        "url": "https://github.com/nuova-org/lista-spesa",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/lista-spesa/",
+      "status": "checking",
+      "listing": {
+        "name": "Lista spesa",
+        "shortName": "Lista spesa",
+        "subtitle": {
+          "it": "App in attesa di revisione",
+          "en": "App waiting for review"
+        },
+        "description": {
+          "en": "A candidate app described only in English for the demo queue. It does all sorts of useful things."
+        },
+        "category": "lifestyle",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/lista-spesa/privacy.html",
+        "support": "https://github.com/nuova-org/lista-spesa/issues",
+        "themeColor": "#0a7a5a",
+        "backgroundColor": "#ffffff"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "name": "v1.0.0",
+        "publishedAt": "2026-12-15T07:38:57.863Z",
+        "notes": {
+          "en": "First release"
+        },
+        "url": "https://github.com/nuova-org/lista-spesa/releases/tag/v1.0.0"
+      },
+      "quality": {
+        "score": 0,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-15T08:38:57.863Z",
+        "checkId": "chk-lista-spesa-1"
+      },
+      "createdAt": "2026-12-15T06:38:57.863Z",
+      "updatedAt": "2026-12-15T08:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-lista-spesa-1",
+          "trigger": "discovery",
+          "releaseTag": "v1.0.0",
+          "startedAt": "2026-12-15T08:38:57.863Z",
+          "finishedAt": "2026-12-15T08:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 0,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 30
+            },
+            "listing": {
+              "score": 30
+            }
+          },
+          "findings": []
+        }
+      ]
+    },
+    {
+      "id": "nuova-org--diario",
+      "orgId": "nuova-org",
+      "slug": "diario",
+      "orgName": "Nuova Org",
+      "repo": {
+        "owner": "nuova-org",
+        "name": "diario",
+        "id": 9005,
+        "url": "https://github.com/nuova-org/diario",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/diario/",
+      "status": "discovered",
+      "listing": {
+        "name": "Diario",
+        "shortName": "Diario",
+        "subtitle": {
+          "it": "App in attesa di revisione",
+          "en": "App waiting for review"
+        },
+        "description": {
+          "en": "A candidate app described only in English for the demo queue. It does all sorts of useful things."
+        },
+        "category": "lifestyle",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/diario/privacy.html",
+        "support": "https://github.com/nuova-org/diario/issues",
+        "themeColor": "#0a7a5a",
+        "backgroundColor": "#ffffff"
+      },
+      "release": {
+        "tag": "v1.0.0",
+        "name": "v1.0.0",
+        "publishedAt": "2026-12-15T06:38:57.863Z",
+        "notes": {
+          "en": "First release"
+        },
+        "url": "https://github.com/nuova-org/diario/releases/tag/v1.0.0"
+      },
+      "quality": {
+        "score": 0,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-15T07:38:57.863Z",
+        "checkId": "chk-diario-1"
+      },
+      "createdAt": "2026-12-15T05:38:57.863Z",
+      "updatedAt": "2026-12-15T07:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-diario-1",
+          "trigger": "discovery",
+          "releaseTag": "v1.0.0",
+          "startedAt": "2026-12-15T07:38:57.863Z",
+          "finishedAt": "2026-12-15T07:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 0,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 30
+            },
+            "listing": {
+              "score": 30
+            }
+          },
+          "findings": []
+        }
+      ]
+    }
+  ]
+}

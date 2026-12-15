@@ -1,0 +1,54 @@
+---
+import LanguageSwitch from './LanguageSwitch.astro';
+import { t } from '../i18n';
+import { kitUrl, REPO_URL, url } from '../lib/routes';
+import type { Lang } from '../data/types';
+interface Props { lang: Lang; path: string; rules: string }
+const { lang, path, rules } = Astro.props;
+---
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr__cols">
+      <div>
+        <p class="wm"><span class="wm__app">APP</span>erò</p>
+        <p class="meta">{t(lang, 'footer.tagline')}</p>
+      </div>
+      <div>
+        <h2 class="ftr__h">{t(lang, 'footer.dev')}</h2>
+        <ul role="list" class="ftr__list">
+          <li><a href={kitUrl(lang)}>{t(lang, 'footer.bring')}</a></li>
+          <li><a href={`${kitUrl(lang)}#how-we-score`}>{t(lang, 'footer.rate')}</a></li>
+          <li><a href={REPO_URL}>{t(lang, 'footer.code')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ftr__h">{t(lang, 'footer.store')}</h2>
+        <ul role="list" class="ftr__list">
+          <li><a href={`${REPO_URL}#privacy`}>{t(lang, 'footer.privacy')}</a></li>
+          <li><a href={`${REPO_URL}/issues`}>{t(lang, 'footer.contact')}</a></li>
+          <li><LanguageSwitch {lang} {path} variant="full" /></li>
+        </ul>
+      </div>
+    </div>
+    <p class="caption ftr__legal">{t(lang, 'footer.legal', { rules })}</p>
+  </div>
+</footer>
+<style>
+  .ftr { background: var(--color-surface-2); padding-block: var(--space-7) calc(var(--space-5) + 4rem + env(safe-area-inset-bottom)); margin-block-start: var(--space-7); }
+  .ftr__cols { display: grid; gap: var(--space-6); }
+  .wm { font-size: 22px; font-weight: var(--weight-black); letter-spacing: var(--tracking-tight); }
+  .wm__app { background: var(--wordmark-app); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ftr__h { font-size: var(--text-sm); font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
+  .ftr__list { display: grid; gap: var(--space-1); }
+  .ftr__list a:not([hreflang]) { display: inline-flex; min-block-size: var(--tap-min); align-items: center; color: var(--color-text-2); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+  .ftr__list a:not([hreflang]):hover { color: var(--color-text); text-decoration: underline; }
+  .ftr__list :global(.lsw-full a) { color: var(--color-text-2); }
+  .ftr__list :global(.lsw-full a.on) { color: var(--color-text); }
+  .ftr__h { color: var(--color-text); }
+  @media (pointer: fine) { .ftr__list { gap: 0; } .ftr__list a:not([hreflang]), .ftr__list :global(.lsw-full a) { min-block-size: 2rem; } }
+  .ftr__legal { margin-top: var(--space-6); }
+  @media (min-width: 48rem) {
+    .ftr { padding-block-end: var(--space-5); }
+    .ftr__cols { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

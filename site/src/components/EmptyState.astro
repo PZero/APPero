@@ -1,0 +1,10 @@
+---
+interface Props { variant?: string; title: string; big?: boolean }
+const { variant = 'default', title, big = false } = Astro.props;
+---
+<div class:list={['empty', big && 'empty--big']} data-variant={variant}>
+  <div class="empty__art"><slot name="art" /></div>
+  <h2 class="empty__title">{title}</h2>
+  <p class="lead"><slot name="body" /></p>
+  <div class="cluster" style="justify-content:center"><slot name="actions" /></div>
+</div>

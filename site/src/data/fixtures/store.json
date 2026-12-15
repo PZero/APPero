@@ -1,0 +1,425 @@
+{
+  "config": {
+    "freeAppsDefault": 1,
+    "rulesVersion": "2027.1",
+    "languages": [
+      "it",
+      "en"
+    ],
+    "contentVersion": 3
+  },
+  "orgs": {
+    "pzero": {
+      "githubLogin": "pzero",
+      "githubId": 1000,
+      "type": "user",
+      "name": "PZero",
+      "avatarUrl": "",
+      "plan": "free",
+      "bonuses": [],
+      "createdAt": "2026-10-16T09:38:57.863Z"
+    },
+    "taccuino-lab": {
+      "githubLogin": "taccuino-lab",
+      "githubId": 1001,
+      "type": "organization",
+      "name": "Taccuino Lab",
+      "avatarUrl": "",
+      "plan": "free",
+      "bonuses": [],
+      "createdAt": "2026-10-16T09:38:57.863Z"
+    },
+    "jane-dev": {
+      "githubLogin": "jane-dev",
+      "githubId": 1002,
+      "type": "user",
+      "name": "Jane Dev",
+      "avatarUrl": "",
+      "plan": "free",
+      "bonuses": [],
+      "createdAt": "2026-10-16T09:38:57.863Z"
+    }
+  },
+  "apps": [
+    {
+      "id": "pzero--respiro",
+      "orgId": "pzero",
+      "slug": "respiro",
+      "repo": {
+        "owner": "pzero",
+        "name": "respiro",
+        "id": 5000,
+        "url": "https://github.com/pzero/respiro",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/respiro/",
+      "status": "published",
+      "listing": {
+        "name": "Respiro",
+        "shortName": "Respiro",
+        "subtitle": {
+          "it": "Respira meglio, anche offline",
+          "en": "Breathe better, even offline"
+        },
+        "description": {
+          "it": "Respiro è una guida al respiro che ti accompagna con un cerchio che si espande e si ritira.\n\nScegli un ritmo (4-7-8, quadrato, coerente), imposta la durata e lasciati guidare. Funziona anche senza rete e non chiede nessun account.\n\nI tuoi dati restano sul dispositivo: niente tracciamento, niente pubblicità.\n\n- Tre ritmi pronti, più uno personalizzabile\n- Vibrazione leggera a ogni cambio di fase\n- Tema chiaro e scuro automatico",
+          "en": "Respiro is a breathing guide that follows a circle expanding and shrinking.\n\nPick a rhythm (4-7-8, box, coherent), set the length and let it lead you. It works offline and asks for no account.\n\nYour data stays on your device: no tracking, no ads.\n\n- Three ready rhythms, plus a custom one\n- Gentle vibration at each phase change\n- Automatic light and dark theme"
+        },
+        "category": "health-fitness",
+        "secondaryCategory": "lifestyle",
+        "languages": [
+          "it",
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/respiro/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/respiro/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          },
+          {
+            "url": "/APPero/fixtures/respiro/shot-2.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          },
+          {
+            "url": "/APPero/fixtures/respiro/shot-wide.svg",
+            "width": 1920,
+            "height": 1080,
+            "formFactor": "wide"
+          }
+        ],
+        "privacyPolicy": "https://example.com/respiro/privacy.html",
+        "support": "https://github.com/pzero/respiro/issues",
+        "themeColor": "#6C5CFF",
+        "backgroundColor": "#f7f5ff"
+      },
+      "release": {
+        "tag": "v1.4.0",
+        "name": "v1.4.0",
+        "publishedAt": "2026-12-11T09:38:57.863Z",
+        "notes": {
+          "it": "Nuovo ritmo \"coerente\" e vibrazione più morbida.",
+          "en": "New \"coherent\" rhythm and softer vibration."
+        },
+        "url": "https://github.com/pzero/respiro/releases/tag/v1.4.0"
+      },
+      "quality": {
+        "score": 96,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-11T09:38:57.863Z",
+        "checkId": "chk-respiro-1"
+      },
+      "review": {
+        "decision": "approved",
+        "notes": "Ottima app.",
+        "publicNote": {
+          "it": "Una sola cosa, fatta con calma: perfetta per la pausa di metà giornata.",
+          "en": "One thing, done calmly: perfect for a midday pause."
+        },
+        "by": "fixture-reviewer",
+        "at": "2026-12-12T09:38:57.863Z"
+      },
+      "createdAt": "2026-12-09T09:38:57.863Z",
+      "updatedAt": "2026-12-12T09:38:57.863Z",
+      "publishedAt": "2026-12-12T09:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-respiro-1",
+          "trigger": "release",
+          "releaseTag": "v1.4.0",
+          "startedAt": "2026-12-11T09:38:57.863Z",
+          "finishedAt": "2026-12-11T09:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 96,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 96
+            },
+            "listing": {
+              "score": 92
+            }
+          },
+          "findings": [
+            {
+              "id": "listing.screenshot-wide",
+              "area": "listing",
+              "level": "tip",
+              "title": "Aggiungi uno screenshot wide",
+              "why": "Gli schermi larghi mostrano l'app anche su desktop.",
+              "evidence": "screenshots[]: 2 narrow, 0 wide",
+              "fix": "Aggiungi in `screenshots[]` un'immagine 1920x1080 con `form_factor: \"wide\"`.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#screenshots"
+            },
+            {
+              "id": "installability.maskable-safe-zone",
+              "area": "installability",
+              "level": "improve",
+              "title": "Icona maskable troppo vicina al bordo",
+              "why": "Su Android l'icona può essere ritagliata e perdere il simbolo.",
+              "evidence": "icons/icon-maskable-512.png: contenuto oltre il 78% centrale",
+              "fix": "Ridisegna il simbolo dentro il cerchio centrale dell'80%.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#icons"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taccuino-lab--taccuino",
+      "orgId": "taccuino-lab",
+      "slug": "taccuino",
+      "repo": {
+        "owner": "taccuino-lab",
+        "name": "taccuino",
+        "id": 5001,
+        "url": "https://github.com/taccuino-lab/taccuino",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/taccuino/",
+      "status": "published",
+      "listing": {
+        "name": "Taccuino",
+        "shortName": "Taccuino",
+        "subtitle": {
+          "it": "Appunti veloci che restano tuoi",
+          "en": "Quick notes that stay yours"
+        },
+        "description": {
+          "it": "Taccuino è un blocco note minimale: apri, scrivi, chiudi. Niente cartelle da gestire, niente sincronizzazione obbligata.\n\nOgni nota si salva mentre scrivi. Cerca nel testo, fissa quelle importanti e esporta tutto in un file quando vuoi.\n\nFunziona offline, e se lo installi si apre come un'app vera.",
+          "en": "Taccuino is a minimal notepad: open, write, close. No folders to manage, no forced sync.\n\nEvery note saves as you type. Search the text, pin the important ones and export everything to a file whenever you like.\n\nIt works offline, and once installed it opens like a real app."
+        },
+        "category": "productivity",
+        "languages": [
+          "it",
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/taccuino/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/taccuino/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          },
+          {
+            "url": "/APPero/fixtures/taccuino/shot-2.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/taccuino/privacy.html",
+        "support": "https://github.com/taccuino-lab/taccuino/issues",
+        "themeColor": "#c9561f",
+        "backgroundColor": "#fff8ec"
+      },
+      "release": {
+        "tag": "v2.0.1",
+        "name": "v2.0.1",
+        "publishedAt": "2026-12-05T09:38:57.863Z",
+        "notes": {
+          "it": "Ricerca più veloce e fix al tema scuro.",
+          "en": "Faster search and a dark theme fix."
+        },
+        "url": "https://github.com/taccuino-lab/taccuino/releases/tag/v2.0.1"
+      },
+      "quality": {
+        "score": 91,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-05T09:38:57.863Z",
+        "checkId": "chk-taccuino-1"
+      },
+      "review": {
+        "decision": "approved",
+        "notes": "Ottima app.",
+        "publicNote": {
+          "it": "Si apre in mezzo secondo. È tutto quello che chiediamo a un taccuino.",
+          "en": "Opens in half a second. That is all we ask of a notebook."
+        },
+        "by": "fixture-reviewer",
+        "at": "2026-12-06T09:38:57.863Z"
+      },
+      "createdAt": "2026-12-03T09:38:57.863Z",
+      "updatedAt": "2026-12-06T09:38:57.863Z",
+      "publishedAt": "2026-12-06T09:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-taccuino-1",
+          "trigger": "release",
+          "releaseTag": "v2.0.1",
+          "startedAt": "2026-12-05T09:38:57.863Z",
+          "finishedAt": "2026-12-05T09:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 91,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 90
+            },
+            "listing": {
+              "score": 84
+            }
+          },
+          "findings": [
+            {
+              "id": "listing.description-en-short",
+              "area": "listing",
+              "level": "improve",
+              "title": "Descrizione inglese molto breve",
+              "why": "Chi legge in inglese vede meno motivi per provare l'app.",
+              "evidence": "description.en: 214 caratteri (consigliati almeno 300)",
+              "fix": "Amplia il testo con 2 o 3 benefici concreti.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#description"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jane-dev--sudoku-notte",
+      "orgId": "jane-dev",
+      "slug": "sudoku-notte",
+      "repo": {
+        "owner": "jane-dev",
+        "name": "sudoku-notte",
+        "id": 5002,
+        "url": "https://github.com/jane-dev/sudoku-notte",
+        "defaultBranch": "main"
+      },
+      "url": "https://example.com/sudoku-notte/",
+      "status": "published",
+      "listing": {
+        "name": "Sudoku Notte",
+        "shortName": "Sudoku Notte",
+        "subtitle": {
+          "en": "The puzzle you play in the dark"
+        },
+        "description": {
+          "en": "Sudoku Night is a sudoku made for the evening: a truly dark theme, no harsh lights, and hints that do not spoil the game.\n\nA new puzzle every day, four difficulty levels, and statistics that stay on your device."
+        },
+        "category": "games-puzzle",
+        "languages": [
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/sudoku-notte/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/sudoku-notte/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          },
+          {
+            "url": "/APPero/fixtures/sudoku-notte/shot-2.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          }
+        ],
+        "privacyPolicy": "https://example.com/sudoku-notte/privacy.html",
+        "support": "https://github.com/jane-dev/sudoku-notte/issues",
+        "themeColor": "#1c2245",
+        "backgroundColor": "#0b0f24"
+      },
+      "release": {
+        "tag": "v0.9.2",
+        "name": "v0.9.2",
+        "publishedAt": "2026-12-13T09:38:57.863Z",
+        "notes": {
+          "en": "Daily puzzle and bug fixes."
+        },
+        "url": "https://github.com/jane-dev/sudoku-notte/releases/tag/v0.9.2"
+      },
+      "quality": {
+        "score": 83,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-13T09:38:57.863Z",
+        "checkId": "chk-sudoku-notte-1"
+      },
+      "review": {
+        "decision": "approved",
+        "notes": "Ottima app.",
+        "publicNote": {
+          "en": "The darkest dark mode we have tried, and it plays well too."
+        },
+        "by": "fixture-reviewer",
+        "at": "2026-12-14T09:38:57.863Z"
+      },
+      "createdAt": "2026-12-11T09:38:57.863Z",
+      "updatedAt": "2026-12-14T09:38:57.863Z",
+      "publishedAt": "2026-12-14T09:38:57.863Z",
+      "checks": [
+        {
+          "id": "chk-sudoku-notte-1",
+          "trigger": "release",
+          "releaseTag": "v0.9.2",
+          "startedAt": "2026-12-13T09:38:57.863Z",
+          "finishedAt": "2026-12-13T09:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 83,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 78
+            },
+            "listing": {
+              "score": 70
+            }
+          },
+          "findings": [
+            {
+              "id": "listing.it-missing",
+              "area": "listing",
+              "level": "improve",
+              "title": "Descrizione italiana mancante",
+              "why": "L'app dichiara solo l'inglese: chi legge in italiano vede il testo in inglese.",
+              "evidence": "languages: [\"en\"]",
+              "fix": "Aggiungi `it` a `subtitle`, `description` e `languages` in appero.json.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#languages"
+            },
+            {
+              "id": "installability.icon-512",
+              "area": "installability",
+              "level": "improve",
+              "title": "Icona 512 px sfocata",
+              "why": "Le icone sfocate rovinano la prima impressione nello store.",
+              "evidence": "icons/icon-512.png: 256x256 scalata a 512x512",
+              "fix": "Esporta l'icona alla dimensione reale 512x512.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#icons"
+            },
+            {
+              "id": "installability.theme-color",
+              "area": "installability",
+              "level": "tip",
+              "title": "Allinea theme_color allo sfondo",
+              "why": "La barra del browser si fonde con l'app.",
+              "evidence": "theme_color #1c2245, background_color #0b0f24",
+              "fix": "Usa lo stesso colore in `theme_color` e `background_color`.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#manifest"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

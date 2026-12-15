@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Respiro</title>
+  <meta name="description" content="A calm breathing guide that works offline. / Una guida al respiro che funziona anche offline.">
+  <meta name="theme-color" content="#6C5CFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12101F" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Respiro</h1>
+      <p id="tagline" class="muted"></p>
+    </header>
+
+    <div class="stage" aria-hidden="true">
+      <div id="orb" class="orb"></div>
+    </div>
+    <p id="phase" class="phase" role="status" aria-live="polite"></p>
+    <p id="counter" class="muted counter"></p>
+
+    <button id="toggle" class="primary" type="button"></button>
+
+    <div id="modes" class="modes" role="radiogroup"></div>
+  </main>
+
+  <footer>
+    <a id="privacy" href="privacy.html"></a>
+  </footer>
+
+  <noscript><p class="muted" style="text-align:center">Respiro needs JavaScript. / Respiro richiede JavaScript.</p></noscript>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
