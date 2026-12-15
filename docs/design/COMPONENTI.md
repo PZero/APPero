@@ -1,77 +1,106 @@
-# Componenti
+# Componenti (Meraviglia)
 
-Un componente Astro per voce (`site/src/components/`), stili scoped che usano solo token. JS solo dove indicato ("isola"). Tutti: tema chiaro/scuro via token, `prefers-reduced-motion` via token di durata, testi da file i18n (`it`/`en`), nessun testo cablato.
+Un componente Astro per voce (`site/src/components/`). Gli stili condivisi stanno in `site/src/styles/components.css` (già pronti: il markup deve solo usare le classi); gli stili scoped dei componenti contengono **solo layout locale**, mai colori o font cablati: solo token. Testi dai file i18n. Tema chiaro/scuro via token; movimento ridotto via token e `.floaty`.
+Legenda: **[nuovo]** = classe nuova da adottare; **[restyle]** = classe esistente già ridisegnata in CSS, il markup resta com'è salvo nota.
 
-## Button
-Props: `variant` primary | secondary | ghost | danger · `size` md (48 px alto, padding 0 20, `--text-md` semibold) | sm (40 px visivi, area di tocco 44 con pseudo-elemento, padding 0 16, `--text-sm`) · `href?` (rende `<a>`) · `external?` (aggiunge `target=_blank rel=noopener`, icona ↗ 16 px e testo nascosto "si apre in una nuova scheda") · `icon?` (sinistra, 20 px) · `iconOnly?` (richiede `label` → `aria-label`, quadrato 44) · `fullWidth?` · `loading?` · `disabled?`.
-- Forma `--radius-pill`. primary: bg `--color-primary`, testo `--color-on-primary`, hover `--color-primary-hover`. secondary: bg `--color-surface`, bordo 1 px `--color-border-strong`, testo `--color-text`, hover bg `--color-surface-2`. ghost: trasparente, testo `--color-accent`, hover bg `--color-accent-soft`. danger: bg `--color-surface`, bordo e testo `--color-danger`, hover bg `--color-danger-soft`.
-- Press: `transform: scale(0.97)` in `--dur-instant`; transizioni colore `--dur-fast --ease-standard`.
-- loading: testo mantenuto ma `opacity: 0` sotto a 3 punti che pulsano (opacità, non movimento), `aria-busy="true"`, non cliccabile. disabled: opacità 0.45, `aria-disabled="true"` (non `disabled` se serve il focus per leggere la spiegazione accanto, es. "Approva").
+## Button [restyle]
+Classi: `.btn` + `--primary | --secondary | --ghost | --danger | --on-dark | --ghost-on-dark`, taglie `--sm` (40, tocco 44), default 48, `--lg` 58 **[nuovo]** (hero e "Provala ora" in testata app), `--full`, `--icon`.
+- Pillola, DM Sans 700. primary: violetto lucido (`--glow-primary` + `--gloss`), di notte lilla luminoso con testo prugna. secondary ("soft"): superficie bianca con anello 1.5 px `--color-border-strong` e ombra. ghost: testo violetto. on-dark: oro con inchiostro (12.23:1).
+- Hover (solo puntatore fine, solo movimento consentito): sale di 2 px e scala 1.03 con molla. Press: scala 0.96 in 80 ms.
+- Il componente `Button.astro`: aggiungere prop `size="lg"` → `btn--lg`. Esterni: icona ↗ e testo nascosto "si apre in una nuova scheda" (invariato).
 
-## App icon
-Vedi `.app-icon` in `base.css`. Props: `src`, `size` 40 | 48 | 64 | 80 | 96 | 128, `maskable` (bool, se false usa `.app-icon--padded` con `backgroundColor`). `alt=""` quando il nome è accanto. `loading="lazy"` tranne nella testata della pagina app e nella Featured card. Errore di caricamento → squircle `--color-surface-2` con l'iniziale del nome (Inter 700, 40% della dimensione).
+## Medal (il voto) [nuovo] — sostituisce Score badge e Score ring nelle pagine pubbliche
+Nuovo componente `Medal.astro`. Props: `score`, `lang`, `size` sm | md | lg | xl, `showLabel` (default true; false solo in sm dentro righe strette), `sub?` (sottotitolo per lg, es. "Controllata il 12 dic"), `pop?` (animazione d'ingresso, solo pagina app).
+```html
+<span class="medal medal--lg medal--pop" role="img" aria-label="Voto 96 su 100: da applauso">
+  <span class="medal__disc" aria-hidden="true">96</span>
+  <span class="medal__label" aria-hidden="true">Da applauso<small>Controllata il 12 dic 2026</small></span>
+</span>
+```
+- Disco oro (`--medal`) 32 / 42 / 84 / 112 px, numero Unbounded 800 inchiostro, alone `--glow-medal`. Etichetta DM Sans 700 accanto.
+- Usi: sm nelle righe e tile; md nelle card e nelle chip della testata; lg nella pagella; xl non usato in Fase 0.
+- `ScoreBadge.astro` e `ScoreRing.astro` restano (restyle: pillola con mini medaglia; anello con disco oro al centro) per admin e area sviluppatore. In admin l'arco dell'anello usa il colore di fascia.
 
-## App tile (griglie)
-Props: `app` (slug, name, subtitle, iconUrl, score, category). Verticale, centrato: icona 64 (@360) / 80 (@768+), nome `--text-sm` semibold 1 riga ellissi, sottotitolo `.caption` 1 riga, Score badge `sm`. Larghezza = colonna; padding `--space-3`, `--radius-md`, hover bg `--color-surface` + `--shadow-1`. Tutto il tile è un `<a>` alla pagina app; accessible name = nome dell'app (sottotitolo e punteggio in `aria-describedby`).
+## App card (tinta) [nuovo] — sostituisce Featured card e App row in home
+Nuovo componente `AppCard.astro`. Props: `app`, `lang`, `category?`, `showShot` (default true), `sample?` (mostra il tag "App di esempio").
+```html
+<li class="app-card" style="--app-tint:#6C5CFF">
+  <span class="tag tag--glass app-card__cat">Salute e benessere</span>
+  <img class="app-card__shot" src width height alt="" aria-hidden="true" loading="lazy">
+  <div class="app-card__panel">
+    <img class="app-icon" src width="56" height="56" alt="">
+    <h3 class="app-card__name"><a class="link-plain" href="/it/app/respiro/">Respiro</a></h3>
+    <p class="app-card__sub">Respira meglio, anche offline</p>
+    <div class="app-card__row"><Medal size="md"/><a class="btn btn--primary btn--sm" href="…?ref=appero" target="_blank" rel="noopener">Provala</a></div>
+  </div>
+</li>
+```
+- **Tinta**: `--app-tint` = `listing.themeColor` se è un esadecimale valido `#rgb`/`#rrggbb` (validare al build con regex, altrimenti niente stile inline → fallback `--pastel-lilac`). Il CSS mescola la tinta col bianco (34%) di giorno e con la superficie prugna (26%) di notte (`color-mix(in oklab)`): qualunque colore, anche nerissimo o fluo, diventa un pastello. Il testo sta **solo** sul pannello di vetro (`--color-glass`): chiaro ≥ 15:1, scuro ≥ 9:1.
+- Schermata: prima `narrow`, ruotata ±4° (alternata), cornice bianca 5 px; se manca la card resta tinta con il pannello in basso e `app-card--compact`.
+- Due target: il nome è un link "stirato" su tutto il pannello (pagina app), "Provala" è un pulsante separato sopra (apre l'app). Focus visibile sull'intera card.
+- Griglia `.app-cards`: 1 colonna < 768, 2 da 768, 3 da 1024. Altezza minima 384–416 px.
 
-## App row (liste)
-Props: `app`, `showAction` (default true). Griglia `48px 1fr auto`, gap `--space-3`, altezza min 72, separatore `--color-border` fra le righe (non dopo l'ultima). Colonna testo: nome `--text-md` semibold, sottotitolo `.meta` 1 riga, sotto Score badge `sm` + categoria `.caption`. Azione: Button secondary sm "Apri" (external). Struttura: `<li>` con link "stretched" sul nome (pseudo-elemento su tutta la riga) e pulsante "Apri" sopra al link (`position: relative; z-index: 1`), così sono due target separati e due fermate di tab.
+## App stage (testata pagina app) [nuovo]
+Markup in `pages/[lang]/app/[slug].astro`, vedi PAGINE §6. Classi: `.stage` (con `--app-tint`), `.stage__l`, `.stage__icon` (sull'`img.app-icon`), `.stage__sub`, `.stage__meta`, `.stage__r`, `.stage__shot` (max 2), `.bubble.stage__bubble`.
 
-## Featured card
-Props: `app`, `screenshot?`. Usata in home "In vetrina". Sfondo `--brand-night` in entrambi i temi, testo `#F5F1EA` (≥ 15.2:1 su tutto il gradiente) e secondario `#B6B1CF` (≥ 8.3:1), `--radius-xl`, padding `--space-5`/`--space-6`/`--space-7`. Eyebrow "In vetrina" / "Featured" colore `--brand-gold`. Azioni: Button "Apri" con colori del tema scuro forzati (oro, testo inchiostro) + Button ghost chiaro "Dettagli" / "Details". @1280 griglia `1fr auto` con `.shot` a destra, leggermente ruotato di 2° (statico, nessuna animazione).
+## Try bar ("Provala" fissa su mobile) [nuovo]
+`<div class="try-bar">` **dentro** `<main>`, come ultimo figlio (il CSS aggiunge spazio in fondo al main con `:has`). Contiene icona 44, `p.try-bar__t` (nome + `<span>` "Voto 96 · Da applauso"), `btn btn--primary` "Provala" esterno. Visibile solo < 768 px, sopra la tab bar, vetro sfocato. Ha `role="region"` con `aria-label` = nome app; è un duplicato visivo, quindi il pulsante ha lo stesso testo accessibile del primario in testata.
 
-## Category card / chip
-Card: icona Lucide 24 px in quadrato 40 `--radius-sm` `--color-accent-soft`/`--color-accent`, nome `--text-md` semibold, conteggio `.meta` ("1 app" / "3 app"; EN "1 app" / "3 apps", con `Intl.PluralRules`). Chip: pill 36 px visivi (44 di tocco), bordo `--color-border-strong`, `aria-current="page"` se attivo con bg `--color-primary` e testo `--color-on-primary`.
+## Decorazioni [nuovo]
+- `.deco` contenitore assoluto `aria-hidden="true"` dietro al contenuto (`z-index:-1`, `overflow:hidden`; `.deco--visible` per farle uscire). Il genitore deve avere `position:relative; isolation:isolate`.
+- `.sphere` + `--violet | --lemon | --coral | --mint | --sky | --peach`, `--pill` (capsula ruotata). Dimensione con `style="--s:70px"`.
+- `.float-icon` su un `img.app-icon`: assoluto, ruotato con `--r`, ombra `--shadow-float`.
+- `.floaty` su qualunque decorazione: fluttua (6/7/8 s sfasati); fermo con movimento ridotto.
+- `.sticker`: pillola bianca con pallina menta (riga sopra il titolo hero).
+- `.bubble`: fumetto "Ah, però!" Unbounded ruotato 6°.
+- `.wow` (o qualunque `<em>` dentro `.display`): parola violetta ruotata −3° con evidenziatore limone (di notte violetto).
 
-## Score ring (il sigillo)
-Props: `score` 0–100, `size` 56 | 72 | 96, `animate` (default true), `context` public | admin.
-- SVG: traccia 100% `--color-surface-2`, arco del punteggio con stroke `size/12`, terminali arrotondati, inizio a ore 12, senso orario. Colore arco: `context=public` → gradiente lineare `--seal-from` → `--seal-to` (`<stop style="stop-color: var(--seal-from)">`; chiaro ocra → terracotta ≥ 3.28:1, scuro oro → corallo del marchio; dentro la Featured card usare sempre i valori scuri); `context=admin` → per fascia (vedi sotto).
-- Centro: numero Inter 700 `tabular-nums` (`size*0.32`), sotto "/100" `.caption`. Etichetta di fascia accanto o sotto, sempre testuale.
-- Fasce: 90–100 "Eccellente"/"Excellent" (`--color-success`), 80–89 "Ottima"/"Great" (`--color-success`), 70–79 "Buona"/"Good" (`--color-warning`), < 70 "Insufficiente"/"Below bar" (`--color-danger`, solo admin). Le soglie di pubblicazione vengono da configurazione; le fasce sono solo comunicative.
-- Animazione: `stroke-dashoffset` da 0 al valore in `--dur-slower --ease-out` quando entra in viewport (una volta). Reduced motion: disegnato subito.
-- A11y: `role="img"`, `aria-label="Punteggio di qualità 94 su 100, eccellente"` / "Quality score 94 out of 100, excellent". SVG interno `aria-hidden`.
+## App icon [restyle]
+`.app-icon` squircle 28% (superellisse dove supportata), ombra morbida. Props invariate. Fallback iniziale: Unbounded 800 su `--sphere-*` scelto dal nome (hash) invece del grigio.
 
-## Score badge
-Versione compatta per liste: pill alta 24 (sm) / 32 (lg), icona sigillo 14 px (cerchio con spunta) + "94" `tabular-nums` semibold; lg aggiunge l'etichetta di fascia. Bg `--color-surface-2`, testo `--color-text`. `aria-label` come Score ring.
+## App row [restyle, uso ridotto]
+Resta per liste lunghe (categoria, admin, ricerca futura). Ora: righe dentro una `soft-card`, separatori `--color-border`, azione "Provala" (secondary sm), Medal sm al posto di Score badge.
 
-## Area bar
-Props: `area` (id), `score`. Riga: nome area `--text-sm` (larghezza fissa 160 @768+, sopra la barra @360), barra alta 8 `--radius-pill` traccia `--color-surface-2` riempimento `--color-text` (pubblico) o colore di fascia (admin), valore `tabular-nums` a destra. `<meter min=0 max=100 low=70 high=90 optimum=100>` stilizzato, con `aria-label` nome area. Nomi: reachability "Raggiungibilità"/"Reachability", installability "Installabilità"/"Installability", offline "Offline", performance "Prestazioni"/"Performance", accessibility "Accessibilità"/"Accessibility", security "Sicurezza"/"Security", privacy "Privacy", compatibility "Compatibilità"/"Compatibility", listing "Scheda"/"Listing".
+## App tile [restyle]
+Per griglie dense (N ≥ 7 in home, categorie). Medal sm sotto il nome.
 
-## Finding card (admin, poi area sviluppatore)
-Props: `finding` {id, area, level, title, why, evidence, fix, docsUrl}, `open?`.
-- `<details>` con `<summary>`: icona di livello 20 px + etichetta testuale di livello (Badge) + titolo `--text-md` semibold + area `.caption` a destra. Livelli: blocking → icona ottagono con "!" `--color-danger`, badge "Bloccante"/"Blocking" su `--color-danger-soft`; improve → triangolo `--color-warning` "Da migliorare"/"Improve"; tip → lampadina `--color-info` "Consiglio"/"Tip". Bordo sinistro 3 px del colore di livello (in aggiunta a icona e testo, mai da solo).
-- Corpo: "Perché conta"/"Why it matters" (`why`), "Prova"/"Evidence" (`evidence` in `<pre>` `--font-mono` `--text-sm` su `--color-surface-2`, scroll orizzontale, URL e valori misurati), "Come risolvere"/"How to fix" (`fix`, markdown semplice), link "Documentazione" (`docsUrl`, external). `id` del finding in `.caption` mono, copiabile.
-- Apertura: altezza animata con `interpolate-size: allow-keywords` dove supportato, `--dur-base`; altrimenti istantanea.
+## Category chip [restyle] e Category card
+`.chip`: pillola bianca con ombra, DM Sans 700, 40 px (tocco 44). Opzionale **[nuovo]** `span.chip__dot.sphere--{colore}` all'inizio: un colore per categoria macro (giochi violet, salute mint, produttività lemon, cibo coral, educazione sky, altri peach). Attiva (`aria-current`): inchiostro pieno. `.chips` va sempre a capo.
+Category card: `soft-card` con icona in squircle pastello 44 px.
 
-## Badge (stato e informazione)
-Pill 24 px, `--text-xs` semibold, icona 12 px opzionale. Varianti: neutral (`--color-surface-2`/`--color-text-2`), info, success, warning, danger (testo colore pieno su fondo `-soft`, contrasti nei token). Stati app: discovered "Scoperta"/"Discovered" neutral · checking "In verifica"/"Checking" info · in_review "In revisione"/"In review" warning · published "Pubblicata"/"Published" success · rejected "Rifiutata"/"Rejected" danger · suspended "Sospesa"/"Suspended" danger · removed "Rimossa"/"Removed" neutral.
+## Step card [nuovo]
+`<li class="step-card"><span class="step-card__n" aria-hidden="true">1</span><h3 class="step-card__t">…</h3><p class="step-card__d">…</p></li>` in `<ol role="list">` a griglia (1 colonna < 1024 orizzontale numero+testo, 3 colonne da 1024 verticale). Numeri in squircle lilla / limone / menta.
 
-## Sheet / Dialog
-Base: `<dialog>` nativo con `showModal()` (focus trap, Esc, `inert` del resto gratis). Props: `variant` sheet | center | fullscreen | confirm | menu, `title` (sempre, `aria-labelledby`), `dismissible` (default true).
-- sheet: @360 dal basso, larghezza 100%, `--radius-lg` solo in alto, maniglia 36×4 decorativa, altezza max 88dvh con scroll interno, padding-bottom `safe-area`; @768+ diventa center. Entrata `translateY(100%)→0` `--dur-slow --ease-out`; uscita `--ease-in` 240 ms. Reduced motion: dissolvenza 120 ms.
-- center: max 480 px, `--radius-lg`, `--shadow-3`, scala 0.96→1 + opacità. Scrim `--color-scrim`; click sullo scrim chiude se `dismissible`.
-- confirm: center con titolo, testo, [Annulla (secondary) | Azione (primary o danger)]; focus iniziale su Annulla.
-- menu: ancorato al trigger (popover API, `popover="auto"`), `--radius-md`, `--shadow-2`, voci 44 px, frecce ↑/↓.
-- fullscreen: screenshot; sfondo `#000` 92%, frecce e "Chiudi" 44 px, swipe orizzontale.
-- Alla chiusura il focus torna al trigger. Sempre un pulsante "Chiudi"/"Close" visibile (icona × con `aria-label`).
+## Soft card, CTA band [nuovo]
+`.soft-card`: superficie bianca (prugna di notte), raggio 28, ombra viola. `.cta-band`: card notte con sfere in `.deco`, titolo Unbounded chiaro, pulsante `btn--on-dark`. Usata in fondo alla home ("Hai fatto un'app che fa dire «ah, però»?") e nella pagina sviluppatori.
 
-### Install sheet (isola JS)
-Titolo "Installa {nome}" / "Install {name}". Riga: icona 48 + nome + dominio. Selettore dispositivo: Tabs variante `segmented` scorrevole con il dispositivo rilevato preselezionato e marcato "Il tuo"/"Yours". Passi: lista numerata (max 3) con pittogramma dell'elemento d'interfaccia da toccare (icone SVG nostre: Condividi iOS, menu ⋮, icona installa) e testo, es. iPhone Safari: 1 "Tocca **Condividi** in basso." 2 "Scegli **Aggiungi alla schermata Home**." 3 "Tocca **Aggiungi**." / EN "Tap **Share**…", "Choose **Add to Home Screen**", "Tap **Add**". Primario "Apri e installa"/"Open and install" (external). Nota `.caption`: "L'app si apre in una nuova scheda: segui lì i passi." Caso non installabile: testo dedicato + primario "Apri nel browser". I testi dei passi per ogni dispositivo stanno nei file i18n (chiave `install.{device}.{n}`).
+## Grades (la pagella) [nuovo]
+`<ul class="grades" role="list">` con `li.grade` → `span.grade__n` (voto dell'area, Unbounded) + `span.grade__t` (nome umano da `grade.{area}` + `<small>` da `grade.{area}.d`). 1 colonna < 480, 2 da 480. Solo le aree presenti nel controllo. `AreaBar` resta per admin e sviluppatori.
 
-## Tabs
-Props: `items[{id,label,count?}]`, `variant` underline | segmented, `selected`. Pattern ARIA tabs (`tablist`/`tab`/`tabpanel`, frecce ←/→, Home/End, attivazione automatica). underline: etichette `--text-sm` semibold, indicatore 2 px `--color-text` che scorre `--dur-base`; overflow orizzontale con scroll, nessun "Altro". segmented: contenitore `--color-surface-2` pill, voce attiva `--color-surface` + `--shadow-1`. Conteggio dentro Badge neutral. Lo stato selezionato va nell'URL (`?tab=`) dove la pagina è condivisibile (admin).
+## Badge [restyle], Tag [nuovo]
+Badge stato: pillola 26 px, DM Sans 700, colori `-soft`. Stati invariati. `.tag` pillola inchiostro (es. "App di esempio"), `.tag--glass` vetro (categoria sulla card).
 
-## Toast
-Isola globale, regione `role="status" aria-live="polite"` (variante error: `role="alert"`). Posizione: @360 in basso sopra la tab bar, larghezza gutter-gutter; @768+ in basso al centro, max 420. Bg `--color-text`, testo `--color-bg` (inversione, 16.6:1), `--radius-md`, `--shadow-3`. Varianti: neutral, success (icona spunta), error (icona !, azione "Riprova"). Durata 4 s (6 s con azione), pausa su hover/focus, pulsante × 44 px. Entrata `translateY(8px)`+opacità `--dur-base`. Massimo 1 visibile: il nuovo sostituisce il vecchio.
+## Finding card [restyle]
+Card bianca raggio 20, barra di livello 4 px interna a sinistra (in aggiunta a icona e testo). Contenuti invariati.
 
-## Skeleton
-Classe `.skeleton` (`base.css`). Varianti pronte: `text` (altezza = line-height, larghezze 100/80/60%), `icon` (squircle), `row` (App row), `tile`, `avatar`. Contenitore con `aria-busy="true"` e testo visually-hidden "Caricamento…"/"Loading…". Mostrare solo dopo 150 ms (niente lampi), sostituire con dissolvenza 120 ms.
+## Sheet / Dialog [restyle]
+Sheet dal basso raggio 36 in alto, maniglia 40×5, scrim prugna sfocato; center raggio 28. Titolo Unbounded 20. Comportamento invariato.
+**Install sheet**: titolo `install.title` "Tieni {nome} sul telefono"; menu nativo dispositivo (invariato, `select` ora a pillola); passi come `step-card` compatte; primario "Aprila e installala".
 
-## Empty state
-Props: `variant` opening | category | signin | forbidden | notfound | offline | error | queue, `title`, `body`, `primary`, `secondary?`, `illustration?`. Centrato, max 480 px, padding `--space-7`; illustrazione 80–120 px (squircle fantasma, icona categoria o pittogramma lineare 1.5 px `--color-text-2`, mai immagini raster); titolo Fraunces `--text-2xl` (o `--text-3xl` per opening/notfound); corpo `.lead`; azioni in `.cluster`. Ogni variante ha sempre almeno un'azione.
+## Tabs e status grid [restyle]
+Tabs underline: indicatore violetto 3 px arrotondato. Segmented: pozzetto lilla, voce attiva bianca. Status grid admin (`.stabs/.stab`): riquadri bianchi con numero Unbounded 800; selezionato = violetto pieno con testo bianco (6.15:1; di notte lilla con prugna 8.43:1); a zero = trasparente quieto.
 
-## Language switch
-Props: `variant` compact (header @360/@768+: pulsante "IT"/"EN" che mostra la lingua **di destinazione**, `aria-label="Read in English"` / "Leggi in italiano", `lang` sull'etichetta) | full (footer e area personale: due link "Italiano" · "English", attivo con `aria-current="true"` e peso semibold). È un link (`<a hreflang>`) alla stessa pagina nell'altra lingua (stessi segmenti, cambia il prefisso), funziona senza JS; con JS salva la preferenza (localStorage `appero.lang`, e `users/{uid}.lang` se connesso).
+## Toast [restyle]
+Pillola prugna `#23103A` in entrambi i temi (di notte `#3B1670` con alone lilla); azione limone; ingresso a molla. Comportamento invariato.
 
-## Review row (admin)
-Come App row con icona 40, aggiunge Badge di stato, Score badge con fascia colorata, conteggi finding con icona di livello ("1 bloccante"), tempo in coda `.caption`. Selezionata (@1024+): bg `--color-accent-soft`, `aria-selected` in una `listbox`.
+## Form [restyle]
+Input e textarea: superficie, anello 1.5 px `--color-border-strong`, raggio 12, focus = anello violetto 2 px + alone lilla. Select a pillola. Radio-row: pillole, selezionata con fondo lilla e anello violetto. Errore: `aria-invalid="true"` → anello rosso + `.field__err`.
+
+## Empty state [restyle] — mai tratteggi
+`.empty` con `.empty__art`: tre `span.ghost-squircle` diventano tessere pastello lucide (limone con sfera corallo, lilla con sfera viola, menta con sfera cielo) ruotate ±8°, fluttuanti. Una tessera con contenuto (es. "?") mostra il contenuto. Titolo Unbounded 24/38. Sempre un'azione primaria.
+
+## Wordmark [restyle]
+`.wm`: Unbounded 800, pallina viola lucida prima del nome (via `::before`, nessun markup in più), "APP" con gradiente `--wordmark-app`. La 404 deve usare `.wm` (oggi ha stili inline).
+
+## Review row, panel, panel-link, account menu [restyle]
+Righe admin come card bianche raggio 20; selezionata = fondo lilla con anello violetto. Panel e panel-link: `soft-card`, icona in squircle lilla. Avatar senza foto: sfera pesca con iniziale Unbounded. Barra decisione: vetro sfocato fisso in basso.

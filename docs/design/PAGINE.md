@@ -1,113 +1,123 @@
-# Pagine della Fase 0
+# Pagine (Meraviglia)
+
+Specifiche per pagina della direzione **Meraviglia**. Principi e voce: `PRINCIPI.md`. Componenti e classi: `COMPONENTI.md`. Token e CSS condiviso (già pronti): `site/src/styles/`.
+Riferimento visivo: mockup B (home e pagina app) approvato il 15/12/2026.
 
 Convenzioni valide per tutte le pagine:
-- Larghezze di riferimento **360 / 768 / 1280**; contenitore `.container` (max 1200 px, gutter 16/24/40). Le tre colonne di layout sotto sono "@360 / @768 / @1280".
-- Rotte proposte (base `/APPero`, segmenti in inglese in entrambe le lingue così il cambio lingua sostituisce solo il prefisso): `/{lang}/`, `/{lang}/categories/`, `/{lang}/categories/{id}/`, `/{lang}/app/{slug}/`, `/{lang}/signin/`, `/{lang}/me/`, `/{lang}/admin/`. `lang` = `it` | `en`. `/` → script che sceglie la lingua (preferenza salvata, poi `navigator.language`), con link visibili IT/EN in `<noscript>`.
-- Ogni pagina: `<html lang>`, `<title>` "{Pagina} · APPerò", meta description per lingua, `hreflang` reciproci + `x-default`, link "Salta al contenuto" (`.skip-link`) come primo elemento focalizzabile, un solo `<h1>`.
-- Stati comuni: **loading** = skeleton della forma finale (solo parti client: auth, admin); **errore** = Empty state variante `error` con "Riprova"; **offline** = toast "Sei offline. Mostriamo l'ultima versione salvata." / "You're offline. Showing the last saved version." e pagina offline se la pagina non è in cache.
-- Testi tra virgolette: IT / EN.
+- Larghezze di riferimento **360 / 390 / 768 / 1280**; `.container` (max 1200, gutter 16/24/40). "@360 / @768 / @1280" = layout per larghezza.
+- Rotte invariate (`/{lang}/…`, base `/APPero`). Ogni pagina: `<html lang>`, `<title>` "{Pagina} · APPerò", meta description, `hreflang`, skip link, un solo `<h1>`.
+- Sfondo: la nebbia pastello (`--mesh`) è già su `body` (base.css), nessun markup. Le decorazioni (sfere, icone fluttuanti) vanno in un `<div class="deco" aria-hidden="true">` dentro la sezione, che ha `position:relative; isolation:isolate`.
+- Testi: chiavi i18n tra parentesi; IT / EN già scritti in `site/src/i18n/`.
+- Stati comuni: loading = skeleton della forma finale; errore = Empty state `error` con "Riprova"; offline = toast (`common.offline`).
 
+---
 ## 1. Header e navigazione
-**Layout.** Barra sticky alta `--header-h` (56/64/64), sfondo `--color-bg` all'88% con `backdrop-filter: blur(12px) saturate(1.4)`; bordo inferiore `--color-border` che appare solo dopo 8 px di scroll (classe aggiunta da IntersectionObserver su un sentinel, niente listener di scroll).
-- @360: wordmark a sinistra; a destra solo Language switch compatto ("IT"/"EN"); l'account sta nella tab bar ("Tu"). Navigazione principale in una **tab bar in basso** (fissa, 64 px + `env(safe-area-inset-bottom)`): "Scopri"/"Discover" (home), "Categorie"/"Categories", "Tu"/"You" (area personale o accesso). Icona 24 px + etichetta `--text-xs`, attivo = `--color-text`, stroke icona 2.25 e pallino 4 px sotto l'etichetta, inattivo = `--color-text-2`.
-- @768: niente tab bar; voci inline accanto al wordmark ("Scopri", "Categorie"), a destra Lingua + "Accedi" (Button secondary small) o avatar.
-- @1280: come 768, contenuto allineato al `.container`.
-
-**Wordmark.** "APP" peso 800 colore `--wordmark-app` (luce: terracotta; buio: gradiente) + "erò" colore `--color-text`, Inter 800, 22 px, `letter-spacing: -0.02em`. È un link alla home con `aria-label="APPerò, home"`.
-
-**Account** (@768+ nell'header, @360 voce "Tu"). Disconnesso: "Accedi" / "Sign in" → `/signin/?next={pagina}`. Connesso: avatar → menu (Dialog variante `menu` ancorato): nome, "La tua area"/"Your area", "Pannello revisione"/"Review panel" (solo con claim `admin` o `reviewer`), "Esci"/"Sign out". Stato auth sconosciuto (primo caricamento): cerchio skeleton 32 px, mai il pulsante "Accedi" che poi scompare.
-
-**A11y.** `<header>` + `<nav aria-label="Principale"/"Main">`; voce attiva `aria-current="page"`; la tab bar è un secondo `<nav aria-label="Sezioni"/"Sections">`. Ordine focus: skip link → wordmark → voci → lingua → account.
+**Layout.** Header sticky alto `--header-h`. Dentro, una **pillola di vetro** (`--color-glass`, `backdrop-filter: blur(16px)`, raggio pill, ombra `--shadow-2`, anello 1 px `--color-glass-edge`), larga quanto il container, staccata 12 px dal bordo superiore (@768+ 18 px). Lo sfondo dell'header è trasparente: la nebbia passa sotto.
+- @360: wordmark a sinistra; a destra lingua ("EN") e, se disconnesso, niente "Accedi" (sta nella tab bar "Tu"). Tab bar in basso invariata nella struttura: vetro, voce attiva in inchiostro con pallino violetto 6 px.
+- @768+: wordmark, voci "Scopri" / "Categorie" come pillole (attiva: fondo inchiostro, testo `--color-bg`), a destra lingua + "Accedi" (`btn--primary btn--sm`) o avatar.
+**Wordmark**: `.wm` (Unbounded 800, pallina viola lucida, "APP" a gradiente). Già pronto via CSS.
+**A11y** invariata (nav principale + nav sezioni, `aria-current`).
 
 ## 2. Footer
-Sfondo `--color-surface-2`, padding `--space-7` sopra. Colonne: 1 @360, 3 @768/1280.
-1. Wordmark + "Poche app. Tutte fatte bene." / "Few apps. All made well."
-2. "Per sviluppatori" / "For developers": "Porta la tua PWA" (→ Kit `APPERO.md` sullo store), "Come valutiamo le app" / "How we rate apps" (→ regole del motore), "Codice del motore" (GitHub).
-3. "Lo store": "Privacy", "Contatti" / "Contact", Language switch esteso.
-Riga finale `--text-xs`: "© 2026 APPerò · Regole 2027.1". @360 lasciare spazio per la tab bar (padding-bottom = altezza tab bar).
+Prima del footer, in tutte le pagine pubbliche tranne sviluppatori e admin, la **CTA band** (`.cta-band`): "Hai fatto un'app che fa dire «ah, però»?" (`home.dev.title`) + "Proponila" (`btn--on-dark btn--lg`, → pagina sviluppatori), due sfere in `.deco` (viola 160 px in alto a destra, limone 60 px in basso). Footer: sfondo trasparente sulla notte della pagina (niente blocco grigio), colonne invariate, tagline `footer.tagline` "Apri. Prova. Ah, però!".
 
 ## 3. Home ("Scopri")
-Obiettivo: far aprire un'app; con poche app, far capire che è una boutique che sta aprendo, non un negozio vuoto.
+Obiettivo: far provare un'app entro il primo schermo.
 
-**Blocchi, in ordine** (la composizione dipende da N = app pubblicate):
-1. **Hero editoriale** (sempre). Eyebrow "Boutique di Progressive Web App" / "Progressive Web App boutique"; titolo `.display` Fraunces: "Poche app. *Tutte fatte bene.*" / "Few apps. *All made well.*" (seconda frase in corsivo, colore `--color-accent`); lead: "Ogni app supera controlli tecnici severi e la revisione di una persona. Il punteggio è pubblico." / "Every app passes strict technical checks and a human review. The score is public." @360 allineato a sinistra, padding-top `--space-7`; @768/1280 max 760 px. Nessuna immagine: la tipografia è l'immagine.
-2. **In vetrina** (N ≥ 1): Featured card dell'app più recente pubblicata (o scelta dall'admin in futuro). Card `--radius-xl`, sfondo `--brand-night` in entrambi i temi, testo chiaro; icona 96/128/128, nome, sottotitolo, Score badge "large", pulsanti "Apri" + "Dettagli". @1280 a destra il primo screenshot in `.shot` (h 400). @360 screenshot nascosto.
-3. **Nuove arrivate / New arrivals** (N ≥ 2): N 2–5 → lista di App row (1 colonna @360, 2 colonne @768/1280). N ≥ 6 → griglia di App tile (3 / 4 / 6 colonne), massimo 12, link "Vedi tutte"/"See all" (→ Categorie).
-4. **Come scegliamo / How we choose** (sempre; sotto le app se N ≥ 1, subito dopo l'hero se N = 0). Tre passi in riga (colonna @360): 1 "Controlli automatici" — "Velocità, offline, accessibilità, sicurezza e privacy, misurati." 2 "Revisione umana" — "Una persona prova l'app prima che entri." 3 "Punteggio pubblico" — "Vedi cosa funziona bene, area per area." Numeri in Fraunces 40 px `--color-accent`.
-5. **Categorie con app** (N ≥ 1): chip orizzontali delle sole categorie con ≥ 1 app, con conteggio.
-6. **Invito sviluppatori** (sempre): pannello `--color-surface`, "Hai una PWA fatta bene?" / "Built a great PWA?" + "Ti diciamo esattamente cosa migliorare, gratis." / "We'll tell you exactly what to improve, for free." + Button secondary "Porta la tua app" / "Bring your app" → Kit.
-
-**N = 0 ("la boutique apre").** Dopo l'hero, Empty state variante `opening`: tre squircle fantasma 80 px (`--color-surface-2`, bordo tratteggiato 1.5 px `--color-border-strong`, leggermente ruotati −4°/0°/4°), titolo Fraunces "Gli scaffali si stanno riempiendo." / "The shelves are filling up.", testo "Stiamo provando le prime app una per una. Torna presto." / "We're trying the first apps one by one. Come back soon.", azione primaria "Porta la tua app" / "Bring your app". Poi blocchi 4 e 6.
-
-**Interazioni.** Tile e row interi cliccabili (→ pagina app); i pulsanti "Apri" interni restano azioni separate (vedi COMPONENTI, App row). Nessun carosello automatico.
+1. **Hero** (sempre). Centrato a tutte le larghezze, max 960 px.
+   - `span.sticker` con `home.eyebrow` "Ogni app provata da una persona vera".
+   - `h1.display`: `home.title1` + `<em>` `home.title2` → "Apri. Prova. *Ah, però!*" (l'`em` prende lo stile `.wow`, nessuna classe in più). @360 44 px, @1280 96 px.
+   - `p.lead` `home.lead`. Azioni: `btn--primary btn--lg` "Vedi le sorprese" (`home.cta`, → `#oggi`) + `btn--secondary btn--lg` "Come scegliamo" (`home.cta2`, → `#come`). @360 i due pulsanti a tutta larghezza uno per riga se non stanno.
+   - **Icone fluttuanti delle app vere**: le prime 3 app pubblicate (ordine home), `img.app-icon.float-icon.floaty` dentro `.deco.deco--visible`, `alt=""`. @1280: 112/96/84 px a sinistra in alto (−12°), a destra in alto (10°), a destra in basso (−6°). @360/@768: piccole (60/54/50 px) in fila sopra lo sticker, centrate (vedi mockup), padding-top dell'hero 104 px per farle stare. Più 3 sfere (corallo 70/30 px, limone 44/26 px, capsula menta solo ≥ 768). Con 0 app: solo sfere. Con 1–2 app: le icone che ci sono + sfere.
+   - Il fumetto **"Ah, però!" non va nell'hero** (c'è già nel titolo).
+2. **Le sorprese di oggi** (`id="oggi"`, N ≥ 1). Testa di sezione: `h2` `home.new` + `p.meta` `home.new.sub`, a destra "Tutte le app" (`home.seeAll`, `btn--secondary btn--sm`, → categorie) solo se N ≥ 4. Poi `ul.app-cards` con **App card tinte** (tutte fino a 6; prima la più recente, la stessa che oggi è "In vetrina"). Con N = 1: una card sola, @768+ larga 2 colonne (`grid-column: span 2`) con schermata a destra. N ≥ 7: dopo 6 card, griglia di App tile (max 12).
+3. **Come arriva qui un'app** (`id="come"`, sempre). `h2` `home.how`, `ol.step-card`×3 (`home.how1..3`).
+4. **Scegli una categoria** (N ≥ 1): `.chips` con `chip__dot` colorato per categoria.
+5. **CTA band** (vedi §2).
+**N = 0**: dopo l'hero Empty state `opening` (tre tessere lucide fluttuanti, `home.empty.title`/`body`, azione "Proponila"), poi 3 e 5.
+**Interazioni**: card intere cliccabili (nome stirato) + "Provala" separato. Nessun carosello.
 
 ## 4. Categorie (elenco)
-`<h1>` "Categorie" / "Categories". Due gruppi:
-1. **"Con app" / "With apps"**: Category card (icona 24 px in quadrato `--radius-sm` `--color-accent-soft`, nome, "3 app"). Griglia 1 / 2 / 3 colonne, ordine per `order`.
-2. **"In attesa della prima app" / "Waiting for their first app"**: elenco compatto (2 / 3 / 4 colonne) di link testuali `--color-text-2` con icona 20 px. Le sottocategorie di Giochi compaiono solo nella pagina Giochi.
-Con N = 0 il gruppo 1 è assente e sopra c'è la riga "Le prime app arrivano presto." / "The first apps are coming soon.".
-
-Icone (Lucide, ISC, SVG inline al build): books `book-open`, business `briefcase`, developer-tools `code`, education `graduation-cap`, entertainment `clapperboard`, finance `wallet`, food-drink `utensils`, games `gamepad-2`, graphics-design `pen-tool`, health-fitness `heart-pulse`, kids `baby`, lifestyle `sofa`, magazines-newspapers `newspaper`, medical `stethoscope`, music `music`, navigation `compass`, news `radio`, photo-video `camera`, productivity `check-square`, reference `library`, shopping `shopping-bag`, social-networking `message-circle`, sports `trophy`, travel `plane`, utilities `wrench`, weather `cloud-sun`; sottocategorie di giochi: `gamepad-2`.
+`h1` "Categorie". Gruppo "Con app": `soft-card` per categoria (icona in squircle pastello 44 px, nome Unbounded 18, conteggio). Griglia 1/2/3. Gruppo "In attesa della prima app": chip `--quiet` che vanno a capo. N = 0: riga `cats.soon` sopra.
 
 ## 5. Pagina categoria
-Breadcrumb `--text-sm` "Categorie › Giochi"; `<h1>` nome. Giochi: riga di chip delle sottocategorie (scroll orizzontale @360) con "Tutti" attivo.
-- N ≥ 1: lista App row (1 / 2 / 2 colonne), ordine: più recenti. Nessuna paginazione in Fase 0.
-- N = 0: Empty state `category`: icona categoria 48 px, "Ancora nessuna app in {Categoria}." / "No apps in {Category} yet.", "Le aggiungiamo solo quando superano i nostri controlli." / "We only add them once they pass our checks.", azioni "Scopri le altre app" (primary, → home) e "Hai un'app di questo tipo?" (link → Kit). Pagina con `<meta name="robots" content="noindex">` finché vuota.
+Briciole invariate. Testa: icona categoria in squircle pastello 56 px con sfera decorativa, `h1`.
+- N ≥ 1: `ul.app-cards` con App card **compatte** (`app-card--compact`, senza schermata) se N ≤ 6; oltre, righe App row dentro una `soft-card`.
+- N = 0: Empty state `category` (tessere lucide), `cats.empty.*`, azioni "Vedi le altre app" (primary) + "Hai un'app così? Proponila" (ghost).
 
 ## 6. Pagina app
-Obiettivo: decidere in 10 secondi e aprire/installare.
+Obiettivo: decidere in 10 secondi e provarla.
 
-**Testata.**
-- @360: icona 96 a sinistra, a destra nome (`--text-2xl` semibold, max 2 righe), "di {org.name}" / "by {org.name}" (`.meta`, testo, non link in Fase 0), sottotitolo (`--text-md` `--color-text-2`, max 2 righe). Sotto, a tutta larghezza: riga azioni [Installa (primary) | Apri (secondary)] 50/50, alte 48. Poi **riga fatti** scorrevole orizzontalmente, separatori verticali: Punteggio "94/100 Eccellente", Categoria, Lingue "IT · EN", Versione "v1.4".
-- @768: icona 128, azioni accanto al testo (allineate in basso, larghezza auto), riga fatti intera.
-- @1280: come 768; contenuto in colonna principale 760 px + colonna laterale 320 px (dal blocco Screenshot in giù la colonna laterale ospita Qualità e Informazioni, sticky top `--header-h + 24px`).
+**Stage (testata)** `section.stage` con `style="--app-tint:{themeColor valido}"`, raggio 44, dentro il container, margine top 16 (@768+ 28).
+- Colonna sinistra `.stage__l`: icona (`AppIcon` con `class="stage__icon"`, eager), `h1` nome (`--text-4xl`, Unbounded 800), `p.stage__sub` sottotitolo, `p.meta` "di {org}", `.stage__meta`: Medal md + chip (`chip`) categoria (link) + chip lingue. Azioni: "Provala ora" (`btn--primary btn--lg`, esterno, `data-open-app`) + "Come si installa" (`btn--secondary btn--lg`, `data-install-open`, apre l'Install sheet). @360 il secondo pulsante resta visibile sotto il primo a tutta larghezza (tocco ≥ 44, niente nascosto).
+- Colonna destra `.stage__r` (`aria-hidden`): due schermate narrow ruotate (−8°/7°) con cornice bianca + `span.bubble.stage__bubble` "Ah, però!" (`home.sticker`). Senza schermate: tre sfere al posto delle schermate. @360: sotto il testo, alta 288 px.
+- @1024+: due colonne, altezza min 540.
 
-**Sezioni** (separate da `.divider`, titoli `h2` `--text-2xl`):
-1. **Screenshot**: `.shot-rail` con tutte le immagini `narrow` (o `wide` @1280 se presenti, altrimenti narrow). Frecce prev/next solo @768+ (Button icon, `aria-controls` rail); click su uno screenshot → Dialog `fullscreen` con immagine e frecce/swipe, Esc chiude.
-2. **Descrizione**: `.prose`, testo troncato a 6 righe con "Altro" / "More" (button che espande, `aria-expanded`). Se manca nella lingua corrente: Badge info "Disponibile solo in inglese" / "Only available in Italian" sopra il testo, e `lang="en"` sul blocco.
-3. **Novità / What's new**: "Versione {tag} · {data relativa}", note della release (max 4 righe + "Altro"), link "Note complete su GitHub".
-4. **Qualità / Quality**: Score ring 96 px + etichetta + "Regole 2027.1 · verificata {data}" / "Rules 2027.1 · checked {date}"; poi Area bar per ogni area con punteggio (solo le aree controllate; in Fase 0: Raggiungibilità, Installabilità, Contenuti della scheda); link "Come calcoliamo il punteggio" / "How we score". Nessun dettaglio dei finding al pubblico in Fase 0.
-5. **Informazioni / Information**: lista definizioni: Sviluppato da, Categoria (link), Lingue, Versione, Aggiornata, Sito dell'app (dominio), "Informativa privacy" (link esterno), "Assistenza" (link esterno), "Codice sorgente" (repo). Link esterni con icona ↗ e testo visually-hidden "(si apre in una nuova scheda)" / "(opens in a new tab)".
+**Corpo** (griglia `.two`-like: 1 colonna < 1024; @1024+ `1.15fr 1fr`, gap 24, ogni blocco in `soft-card`):
+1. **Perché ci ha stupito** (se c'è la nota nella lingua): `h2` `app.curator`, nota come fumetto (`p` su `--color-surface-2`, raggio "6px 24px 24px 24px", 18 px) con avatar-sfera pesca con iniziale del revisore se disponibile, altrimenti senza avatar. Sotto, se non c'è nota, la **Descrizione** prende il posto.
+2. **La pagella**: Medal lg (`medal--pop`) con `h2` `app.quality` e `small` `app.rulesChecked`; poi `ul.grades` con le sole aree del controllo, nomi da `grade.{area}` e sottotesti `grade.{area}.d`; link "Come diamo i voti" (`app.howScore`).
+3. **Schermate**: `.shot-rail` invariato (frecce @768+, lightbox).
+4. **Descrizione** (`.prose` troncata a 6 righe + "Altro"), badge "Disponibile solo in…" invariato.
+5. **Novità**, **Informazioni**: invariati nei contenuti, dentro `soft-card`.
+6. **Tienila sul telefono** (`app.keep`): tre `step-card` con i passi del dispositivo rilevato (stessi testi dell'Install sheet, 3 passi) + link "Altri dispositivi" che apre lo sheet.
 
-**Installa / Apri.**
-- **Apri**: `<a href="{url}?ref=appero" target="_blank" rel="noopener">`; registra il click (beacon, non blocca).
-- **Installa**: apre l'**Install sheet** (COMPONENTI) già sul dispositivo rilevato; nel sheet il pulsante primario "Apri e installa" / "Open and install" apre l'app in nuova scheda (stesso link) e il sheet resta aperto nella scheda dello store con "Fatto? Torna qui quando vuoi." Rilevazione dal client (`navigator.userAgentData` poi UA): iPhone/iPad Safari · iPhone/iPad altri browser · Android Chrome/Edge/Samsung · Android Firefox · Computer Chrome/Edge · Mac Safari 17+ · Computer Firefox (non installabile: "Su Firefox per computer usala nel browser, o aprila con Chrome, Edge o Safari per installarla.") · Altro. Se lo store gira già come app installata (`display-mode: standalone`) mostrare comunque i passi.
-- I due pulsanti sono `<a>`/`<button>` reali anche senza JS: senza JS "Installa" è un link alla stessa pagina con `#installa` che mostra i passi in un `<details>`.
+**Try bar** (< 768): `.try-bar` come ultimo figlio del `<main>`: icona 44, nome + `app.tryBar` ("Voto 96 · Da applauso"), "Provala" (`app.try`). Compare sempre (è il punto d'azione a portata di pollice); il toast si sposta sopra da solo.
+**SEO/a11y/Installa**: invariati (JSON-LD, alt delle schermate, Install sheet con menu nativo dispositivi). Ordine focus: Provala ora → Come si installa → card → schermate → … → try bar.
 
-**Stati.** App non più pubblicata (pagina statica rimossa) → 404 con testo dedicato se la rotta era nota ("Questa app non è più in vetrina." / "This app is no longer in the store.").
+## 7. Sviluppatori
+Stessa struttura di oggi, nuovo vestito:
+- Hero: sticker "Per sviluppatori", `h1.display` `dev.title1` + `<em>` `dev.title2` ("Fai dire a tutti *ah, però!*"), lead, CTA "Inizia in 5 passi" (`btn--lg`) + link. Decorazione: una medaglia oro xl finta ("100", `aria-hidden`) che fluttua a destra @1024+, due sfere.
+- Offerte: tre `soft-card` con icona in squircle pastello (lilla/limone/menta).
+- 5 passi: `step-card` (numero in squircle pastello, non più corsivo serif); "Dove" come `.tag--glass`.
+- Box AI: resta card notte (`--brand-night`), pulsante oro "Copia".
+- Come diamo i voti: livelli in `soft-card`; aree "Controlliamo oggi" come chip con spunta; "In arrivo" come chip `--quiet` (bordo pieno, nessun tratteggio).
+- Guida: sommario a numeri in cerchi lilla (Unbounded), `h3` della guida Unbounded 24.
 
-**SEO/a11y.** JSON-LD `SoftwareApplication` (name, operatingSystem "Web", applicationCategory, url, image). Icona `alt=""` (il nome è accanto); screenshot `alt="{nome}, schermata {i} di {n}"`. Ordine focus: Installa → Apri → screenshot rail → Altro → link.
+## 8. Accedi, Area personale
+Accedi: `soft-card` centrata max 420 con due sfere dietro (`.deco`), `h1` 36 px, pulsanti GitHub/Google `btn--secondary btn--full`. Area personale: profilo con avatar-sfera, sezioni in `panel`. Testi invariati salvo `signin.welcome` "Ciao, {name}!" e `me.signinEmpty.title`.
 
-## 7. Accedi
-Pagina centrata, card `--color-surface` max 400 px, `--radius-lg`, padding `--space-6` (@360: senza card, a tutta larghezza).
-- `h1` "Accedi ad APPerò" / "Sign in to APPerò"; testo "Per salvare le preferenze e, se sviluppi, seguire le tue app." / "To save your preferences and, if you build apps, follow them."
-- Pulsanti a tutta larghezza, altezza 48, icona 20 px a sinistra: "Continua con GitHub" / "Continue with GitHub" (secondary, primo), "Continua con Google" / "Continue with Google" (secondary). Nota `.caption`: "Sviluppi app? Usa GitHub: colleghiamo le tue app automaticamente." / "Build apps? Use GitHub: we link your apps automatically."
-- Stati: in corso → pulsante scelto con skeleton/progress interno e testo "Accesso in corso…", l'altro disabilitato; popup bloccato → ripiego su redirect; errore → messaggio inline `role="alert"` sopra i pulsanti ("Accesso non riuscito. Riprova." / "Sign-in didn't work. Try again."); account già esistente con altro provider → "Hai già un account con {provider}. Accedi con quello." Dopo il successo → `next` o area personale, Toast "Bentornato, {nome}" / "Welcome back, {name}".
-- Link `.caption` a privacy.
+## 9. Pannello revisione (admin)
+Funzioni invariate (vedi AUDIT-MOBILE.md). Aspetto già applicato dal CSS: griglia stati a riquadri con numeri Unbounded (selezionato violetto pieno), righe come card bianche, finding con barra di livello interna, barra decisione di vetro fissa, dialog raggio 28. Da fare nel markup: dialog di conferma con titolo breve ("Pubblicare {nome}?") + testo sotto (oggi è tutto nel titolo).
 
-## 8. Area personale ("Tu")
-Disconnesso: Empty state `signin` ("Accedi per salvare le tue preferenze." + "Accedi"). Connesso, colonna singola max 640 px:
-1. Profilo: avatar 64, nome, account collegato ("Accesso con GitHub · @login").
-2. **Preferenze**: Lingua (radio IT/EN, salva su `users/{uid}.lang` e cookie/localStorage; Toast "Preferenza salvata").
-3. **Sviluppi app?**: se `githubLogin`: "Le app dei tuoi repo arriveranno qui." + link Kit. (Elenco app per organizzazione dalla Fase 2.)
-4. Se claim admin/reviewer: riga link "Pannello revisione".
-5. "Esci" (Button ghost danger-text) — conferma non necessaria.
-Loading: skeleton di avatar + 3 righe.
+## 10. Stati vuoti, 404, offline
+- **Vuoti**: sempre `.empty` con tre `ghost-squircle` (ora tessere lucide colorate, niente tratteggi), titolo Unbounded, una frase, un'azione primaria.
+- **404** (`site/src/pages/404.astro`): header con `.wm` (togliere stili inline), `.empty.empty--big`: tessera centrale con "?" Unbounded + `span.bubble` "Ah, però…" ruotato sopra (`aria-hidden`), `h1` `notfound.title`, corpo `notfound.body`, azioni "Torna alla home" (primary) + "Sfoglia le categorie" (secondary). IT sopra, EN sotto (invariato). Togliere `.nf__q` (accent-soft con bordo) e usare la tessera lucida.
+- **Offline** (`site/public/offline.html`, CSS inline, nessuna risorsa esterna): sfondo `#FBF9FF` con nebbia (stessi 4 radial-gradient di `--mesh`), di notte `#140A24` con nebbia alfa; wordmark con pallina viola CSS; tre sfere CSS (viola, limone, corallo) al posto dell'icona nuvola; `h1` `font-family: "Unbounded Variable", system-ui` (il font c'è solo se in cache: va bene il ripiego); pulsante primario violetto (scuro: lilla con testo `#1A0B2E`), secondario "soft". Testi invariati.
 
-## 9. Pannello revisione (admin/revisori)
-Solo client, `noindex`, lingua dell'utente. Senza claim: Empty state `forbidden` ("Questa area è riservata ai revisori." + "Torna alla home").
+---
+## Lavoro sul markup (per l'agente frontend, file per file)
+Il CSS è già pronto: con il solo CSS le pagine sono già Meraviglia e nulla si rompe. Questo elenco porta il markup alla direzione completa.
 
-**Coda.** `h1` "Revisione" / "Review". Tabs per stato con conteggio: **In revisione** (default), In verifica, Rifiutate, Pubblicate, Sospese, Scoperte. Ogni riga (Review row): icona 40, nome, org, "release v1.2 · 2 ore fa", Score badge, conteggio finding per livello (es. "0 bloccanti · 3 da migliorare"). Ordine: più vecchie prima in "In revisione" (FIFO), più recenti altrove.
-- @360/@768: lista → tocco apre la pagina dettaglio (`/admin/app/{appId}`), back ritorna alla coda conservando tab e scroll.
-- @1024+: due pannelli, lista 400 px a sinistra, dettaglio a destra; selezione con frecce ↑/↓ e Invio.
-- Vuoto: "Nessuna app in revisione. Ottimo lavoro." / "Nothing to review. Nice work." (per gli altri tab: "Nessuna app in questo stato.").
+**Layout e shell**
+1. `layouts/Layout.astro`: `<meta name="theme-color">` → `#FBF9FF` (chiaro) e `#140A24` (scuro). Inserire la CTA band prima del `<Footer>` (prop `cta={false}` per sviluppatori/admin/accedi). (Font e preload già cambiati.)
+2. `public/manifest.webmanifest`: `background_color`/`theme_color` `#FBF9FF`; descrizione IT/EN con `footer.tagline`.
+3. `components/Header.astro`: pillola di vetro (§1) dentro `.hdr`; `.hdr` sfondo trasparente; voci nav a pillola con attiva inchiostro; "Accedi" → `btn--primary btn--sm`. Togliere `.wm` scoped `font-size/weight` (lasciare 20–22 px).
+4. `components/Footer.astro`: sfondo trasparente (togliere `--color-surface-2`), resto invariato.
+5. `components/TabBar.astro`: vetro (`--color-glass` + blur), pallino attivo violetto (`--color-accent`).
 
-**Dettaglio.** Testata come pagina app (icona, nome, org, URL cliccabile, repo, release, stato Badge). Poi:
-1. **Esito controlli**: Score ring 72 + aree (Area bar) + "Regole 2027.1 · {data}" + link al report completo/issue.
-2. **Segnalazioni**: tre gruppi in ordine Bloccanti, Da migliorare, Consigli, ognuno con intestazione e conteggio; Finding card espandibili (chiuse di default, le bloccanti aperte). Se nessuna: "Nessuna segnalazione."
-3. **Scheda come la vedrà il pubblico**: anteprima compatta (icona, nome, sottotitolo IT/EN affiancati @768+, screenshot rail, descrizione) con evidenza dei campi mancanti in una lingua.
-4. **Decisione** (barra sticky in basso @360, card laterale @1024+): textarea "Note per lo sviluppatore" / "Notes for the developer" (obbligatoria se rifiuti, 4 righe, contatore), pulsanti "Rifiuta" (secondary danger) e "Approva e pubblica" (primary). Con finding bloccanti "Approva" è disabilitato con spiegazione visibile "Ci sono segnalazioni bloccanti." Conferma via Dialog `confirm`: "Pubblicare {nome}? Sarà visibile a tutti entro la prossima generazione del sito." / "Rifiutare {nome}? Lo sviluppatore riceverà le tue note." Esito: Toast + ritorno alla coda alla riga successiva. Errore di scrittura: Toast `error` con "Riprova", la nota non si perde (bozza in sessionStorage).
+**Nuovi componenti**
+6. `components/Medal.astro` (COMPONENTI, Medal) — usa `bandLabel`/`scoreAria` di `lib/score.ts` (soglie invariate).
+7. `components/AppCard.astro` (App card) — `--app-tint` da `listing.themeColor` validato con `/^#([0-9a-f]{3}|[0-9a-f]{6})$/i`, altrimenti nessuno stile inline. Icona `AppIcon size={56}`.
+8. `components/StepCard.astro` (oppure markup diretto con `.step-card`).
+9. `components/Deco.astro` (opzionale): sfere ed icone fluttuanti con `aria-hidden`.
 
-## 10. 404 e offline
-**404**: Empty state `notfound`: titolo Fraunces "Ah, però… qui non c'è niente." / "Well… there's nothing here.", testo "La pagina potrebbe essere stata spostata." / "The page may have moved.", azioni "Torna alla home" (primary), "Sfoglia le categorie". Pagina bilingue se la lingua non si deduce dall'URL (entrambi i testi, IT sopra).
-**Offline** (`offline.html` in precache dal service worker): wordmark, icona nuvola barrata 48 px, "Sei offline." / "You're offline.", "Le pagine che hai già visto restano disponibili. Le app si aprono quando torna la rete." / "Pages you've already seen stay available. Apps open when you're back online.", "Riprova" (ricarica). Bilingue, nessuna risorsa esterna, CSS inline.
+**Componenti esistenti**
+10. `components/Button.astro`: prop `size="lg"` → `btn--lg`.
+11. `components/AppRow.astro`, `AppTile.astro`: `ScoreBadge` → `Medal size="sm"`; AppRow: azione "Provala" invariata (`app.open` ora dice "Provala").
+12. `components/FeaturedCard.astro`: non più usata in home (sostituita da AppCard); eliminarla o lasciarla inutilizzata.
+13. `components/AppIcon.astro`: fallback iniziale su sfera (`--sphere-*` scelto da hash del nome), Unbounded 800; accettare prop `class`.
+14. `components/ScoreRing.astro`: solo admin d'ora in poi; nessun cambio richiesto.
+15. `components/InstallSheet.astro`: passi in `step-card` compatte; titolo già nuovo da i18n.
+16. `components/EmptyState.astro`: invariato (il CSS rifà le tessere). Rimuovere eventuali ghost-squircle dove non servono.
+
+**Pagine**
+17. `pages/[lang]/index.astro`: hero §3.1 (sticker, display con `<em>`, CTA, `.deco` con icone delle prime 3 app + sfere); sezione "Le sorprese di oggi" con `ul.app-cards` + `AppCard` (al posto di FeaturedCard + AppRow); "Come arriva qui un'app" con `step-card`; chip con `chip__dot`; togliere `.invite` (ora CTA band nel layout). Togliere dagli stili scoped `font-style: italic`, `.serif`, `.how__n`, `.invite__h`.
+18. `pages/[lang]/app/[slug].astro`: testata → `section.stage` (§6) con "Provala ora" + "Come si installa"; `dl.facts` eliminata (i fatti vanno nelle chip dello stage e in Informazioni); corpo in `soft-card` a due colonne @1024+; Qualità → "La pagella" con `Medal size="lg" pop` + `ul.grades` (`grade.*`); nota curatore a fumetto; sezione "Tienila sul telefono" con 3 `step-card`; `.try-bar` in fondo al main. Togliere `.serif-italic` dalla nota.
+19. `pages/[lang]/categories/index.astro` e `components/CategoryCard.astro`: `soft-card`, icona in squircle pastello.
+20. `pages/[lang]/categories/[id].astro`: lista con `app-cards` compatte (≤ 6) o AppRow in `soft-card`; testa con squircle pastello.
+21. `pages/[lang]/developers.astro`: §7; togliere `serif`, `serif-italic`, `font-style: italic` e `font-family: var(--font-display)` con `font-style` dagli scoped; `.area-chip--soon` senza tratteggio; passi in `step-card`.
+22. `pages/[lang]/signin.astro`, `me.astro`: §8.
+23. `client/admin.ts`: dialog di conferma con titolo breve + testo (§9); `ScoreBadge` invariato.
+24. `pages/404.astro`: §10 (`.wm`, bubble, tessera "?", niente stili inline).
+25. `public/offline.html`: §10.
+26. `pages/index.astro` (scelta lingua): usa `.wm` e i nuovi pulsanti (già da CSS).

@@ -3,7 +3,8 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import unboundedLatin from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TabBar from '../components/TabBar.astro';
@@ -57,7 +58,8 @@ const ogImage = absolute(image ?? asset('icons/icon-512.png'));
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0f24" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
     <link rel="manifest" href={asset('manifest.webmanifest')} />
     <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('icons/apple-touch-icon.png')} />
@@ -69,7 +71,7 @@ const ogImage = absolute(image ?? asset('icons/icon-512.png'));
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--seal-from)" /><stop offset="1" style="stop-color: var(--seal-to)" /></linearGradient>
-        <linearGradient id="seal-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a" /><stop offset="1" stop-color="#ff7a59" /></linearGradient>
+        <linearGradient id="seal-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a" /><stop offset="1" stop-color="#f5a623" /></linearGradient>
       </defs>
     </svg>
     <Header {lang} {path} {active} />
