@@ -27,3 +27,4 @@
 | 15/12/2026 | Repository rinominato in `PZero/APPero` | GitHub non accetta la ò; il nome senza trattino finale è più pulito |
 | 15/12/2026 | Motore di qualità open source (codice e regole pubblici) | Il punteggio è visibile a tutti, quindi le regole devono esserlo; gli sviluppatori possono verificare l'app prima di inviarla |
 | 15/12/2026 | Store generalista: qualsiasi tipo di app, purché di qualità | Richiesta dell'utente; la personalità si deciderà dopo aver visto le prime app |
+| 15/12/2026 | Indirizzo gratuito di GitHub Pages: `pzero.github.io/APPero` | Richiesta dell'utente; costo zero, un dominio proprio si può collegare in seguito senza rifare nulla |
