@@ -15,4 +15,7 @@ export function asset(path: string): string {
 export function absolute(pathname: string): string {
   return `${SITE_ORIGIN}${pathname}`;
 }
-export const kitUrl = (_lang?: Lang) => asset('APPERO.md');
+/** Developer page (humans). The raw kit stays published for AI agents: kitMdUrl(). */
+export const kitUrl = (lang: Lang = 'it') => url(lang, 'developers/');
+export const kitMdUrl = () => asset('APPERO.md');
+export const STARTER_URL = 'https://github.com/PZero/APPero-starter';

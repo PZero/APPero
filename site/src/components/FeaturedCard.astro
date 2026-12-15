@@ -38,11 +38,11 @@ const shot = l.screenshots.find((s) => s.formFactor === 'narrow') ?? l.screensho
   .feat::before { content: ""; position: absolute; z-index: -1; inset: auto -10% -40% auto; inline-size: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 122 89 / 0.22), transparent); pointer-events: none; }
   .feat__note { font-size: var(--text-lg); line-height: var(--leading-lg); color: #f5f1ea; max-inline-size: 30rem; }
   .feat__eyebrow { color: var(--brand-gold); }
-  .feat__main { display: grid; gap: var(--space-4); align-content: start; }
+  .feat__main { position: relative; z-index: 1; display: grid; gap: var(--space-4); align-content: start; }
   .feat__head { display: flex; gap: var(--space-4); align-items: center; }
   .feat__name { font-size: var(--text-3xl); line-height: var(--leading-3xl); }
   .feat__sub { color: #b6b1cf; margin-top: var(--space-1); }
-  .feat__shot { display: none; }
+  .feat__shot { display: none; pointer-events: none; }
   @media (min-width: 48rem) {
     .feat { padding: var(--space-6); grid-template-columns: 1fr auto; align-items: center; }
     .feat__head :global(.app-icon) { --icon-size: 112px !important; }
@@ -54,7 +54,7 @@ const shot = l.screenshots.find((s) => s.formFactor === 'narrow') ?? l.screensho
     .feat__shot { --shot-h: 420px; margin-block: calc(-1 * var(--space-3)); }
     .feat__name { font-size: var(--text-4xl); }
   }
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     .feat__shot { transition: transform var(--dur-slow) var(--ease-out); }
     .feat:hover .feat__shot { transform: rotate(1deg) translateY(-4px); }
   }

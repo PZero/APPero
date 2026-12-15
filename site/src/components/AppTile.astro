@@ -17,7 +17,7 @@ const sub = pickLocalized(lang, l.subtitle);
 </a>
 <style>
   .tile { display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-md); text-align: center; min-inline-size: 0; }
-  .tile:hover { background: var(--color-surface); box-shadow: var(--shadow-1); }
+  @media (hover: hover) and (pointer: fine) { .tile:hover { background: var(--color-surface); box-shadow: var(--shadow-1); } }
   .tile :global(.app-icon) { --icon-size: 64px !important; }
   .tile__name { font-size: var(--text-sm); font-weight: var(--weight-semibold); max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: var(--space-2); }
   .tile__sub { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: var(--space-1); }

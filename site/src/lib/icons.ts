@@ -53,6 +53,7 @@ import i50 from 'lucide-static/icons/chevron-down.svg?raw';
 import i51 from 'lucide-static/icons/check.svg?raw';
 import i52 from 'lucide-static/icons/copy.svg?raw';
 import i53 from 'lucide-static/icons/shield-alert.svg?raw';
+import i54 from 'lucide-static/icons/refresh-cw.svg?raw';
 const raw: Record<string, string> = {
   'book-open': i0,
   'briefcase': i1,
@@ -108,6 +109,7 @@ const raw: Record<string, string> = {
   'check': i51,
   'copy': i52,
   'shield-alert': i53,
+  'refresh-cw': i54,
 };
 
 export type IconName = string;

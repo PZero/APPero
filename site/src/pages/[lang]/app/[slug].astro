@@ -123,7 +123,7 @@ const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
             </div>
           </div>
           {areas.length > 0 && <div class="areas">{areas.map(([id, a]) => <AreaBar area={id} score={a.score} {lang} />)}</div>}
-          <p><a href={`${kitUrl(lang)}`}>{t(lang, 'app.howScore')}</a></p>
+          <p><a href={`${kitUrl(lang)}#how-we-score`}>{t(lang, 'app.howScore')}</a></p>
         </section>
 
         <section class="sec" aria-labelledby="i-h">

@@ -46,7 +46,7 @@ const waiting = top.filter((c) => countOf(c.id) === 0);
   .grid--cards { grid-template-columns: 1fr; }
   .grid--links { grid-template-columns: 1fr; gap: 0; }
   .wl { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap-min); color: var(--color-text-2); }
-  .wl:hover { color: var(--color-text); }
+  @media (hover: hover) and (pointer: fine) { .wl:hover { color: var(--color-text); } }
   @media (min-width: 48rem) { .grid--cards { grid-template-columns: repeat(2, 1fr); } .grid--links { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 80rem) { .grid--cards { grid-template-columns: repeat(3, 1fr); } .grid--links { grid-template-columns: repeat(4, 1fr); } }
 </style>

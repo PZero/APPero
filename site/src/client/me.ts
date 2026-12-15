@@ -1,7 +1,6 @@
 import { watchSession, saveLang, signOut, type Session } from './session';
 import { showToast } from './toast';
 import { $, T, esc, lang, route } from './dom';
-import { kitHref } from './links';
 import { icon } from '../lib/icons';
 
 const root = $('#me-root')!;
@@ -36,7 +35,7 @@ function signedIn(s: Session) {
     ${s.provider === 'github' ? `<section class="panel" aria-labelledby="dev-h">
       <div class="panel__art" aria-hidden="true"><span class="ghost-squircle"></span><span class="ghost-squircle"></span><span class="ghost-squircle"></span></div>
       <div><h2 id="dev-h" class="panel__h">${esc(T('me.dev'))}</h2><p class="meta" style="margin-top:var(--space-1)">${esc(T('me.dev.body'))}</p></div>
-      <p><a class="btn btn--secondary btn--sm" href="${kitHref()}">${esc(T('me.dev.link'))}</a></p></section>` : ''}
+      <p><a class="btn btn--secondary btn--sm" href="${route('developers/')}">${esc(T('me.dev.link'))}</a></p></section>` : ''}
     <p><button type="button" class="btn btn--danger btn--sm" data-signout>${icon('log-out', 18)}<span class="btn__label">${esc(T('account.signout'))}</span></button></p>
   </div>`;
   for (const r of root.querySelectorAll<HTMLInputElement>('input[name=lang]')) {
