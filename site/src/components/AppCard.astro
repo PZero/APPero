@@ -1,0 +1,33 @@
+---
+import AppIcon from './AppIcon.astro';
+import Medal from './Medal.astro';
+import Button from './Button.astro';
+import { t } from '../i18n';
+import { url } from '../lib/routes';
+import { pickLocalized, validTint } from '../lib/format';
+import type { AppDoc, Category, Lang } from '../data/types';
+interface Props { app: AppDoc; lang: Lang; category?: Category; showShot?: boolean; compact?: boolean; wide?: boolean }
+const { app, lang, category, showShot = true, compact = false, wide = false } = Astro.props;
+const l = app.listing;
+const sub = pickLocalized(lang, l.subtitle);
+const tint = validTint(l.themeColor);
+const shot = showShot && !compact ? (l.screenshots.find((s) => s.formFactor === 'narrow') ?? l.screenshots[0]) : undefined;
+---
+<li class:list={['app-card', (compact || !shot) && 'app-card--compact', wide && 'app-card--wide']} style={tint ? `--app-tint:${tint}` : undefined}>
+  {category && <span class="tag tag--glass app-card__cat">{category.name[lang]}</span>}
+  {shot && <img class="app-card__shot" src={shot.url} width={shot.width} height={shot.height} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+  <div class="app-card__panel">
+    <AppIcon src={l.iconUrl} size={56} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
+    <h3 class="app-card__name"><a class="link-plain" href={url(lang, `app/${app.slug}/`)}>{l.name}</a></h3>
+    <p class="app-card__sub" lang={sub.lang}>{sub.text}</p>
+    <div class="app-card__row">
+      <Medal score={app.quality.score} {lang} size="md" />
+      <Button size="sm" href={`${app.url}?ref=appero`} external {lang}>{t(lang, 'app.open')}</Button>
+    </div>
+  </div>
+</li>
+<style>
+  @media (min-width: 48rem) {
+    .app-card--wide { grid-column: span 2; }
+  }
+</style>

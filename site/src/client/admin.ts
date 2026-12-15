@@ -296,7 +296,11 @@ function confirmDialog(text: string, actionLabel: string, kind: 'primary' | 'dan
   const d = document.createElement('dialog');
   d.className = 'dlg dlg--center';
   d.setAttribute('aria-labelledby', 'cf-t');
-  d.innerHTML = `<div class="dlg__body stack" style="padding-block:var(--space-5)"><h2 class="dlg__title" id="cf-t">${esc(text)}</h2>
+  // Short title ("Pubblicare X?") + explanation below: the dictionary string is "Title? Explanation".
+  const q = text.indexOf('? ');
+  const title = q > 0 ? text.slice(0, q + 1) : text;
+  const body = q > 0 ? text.slice(q + 2) : '';
+  d.innerHTML = `<div class="dlg__body stack" style="padding-block:var(--space-5)"><h2 class="dlg__title" id="cf-t">${esc(title)}</h2>${body ? `<p class="meta">${esc(body)}</p>` : ''}
     <div class="cluster dlg__actions"><button type="button" class="btn btn--secondary" data-cancel autofocus>${esc(T('common.cancel'))}</button><button type="button" class="btn btn--${kind}" data-ok>${esc(actionLabel)}</button></div></div>`;
   document.body.append(d);
   const opener = document.activeElement as HTMLElement | null;

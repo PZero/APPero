@@ -1,0 +1,10 @@
+---
+import { bandLabel, scoreAria } from '../lib/score';
+import type { Lang } from '../data/types';
+interface Props { score: number; lang: Lang; size?: 'sm' | 'md' | 'lg' | 'xl'; showLabel?: boolean; sub?: string; pop?: boolean }
+const { score, lang, size = 'md', showLabel = true, sub, pop = false } = Astro.props;
+---
+<span class:list={['medal', `medal--${size}`, pop && 'medal--pop']} role="img" aria-label={scoreAria(lang, score)}>
+  <span class="medal__disc" aria-hidden="true">{score}</span>
+  {showLabel && <span class="medal__label" aria-hidden="true">{bandLabel(lang, score)}{sub && <small>{sub}</small>}</span>}
+</span>

@@ -6,15 +6,16 @@ import { url } from '../lib/routes';
 import type { Category, Lang } from '../data/types';
 interface Props { category: Category; count: number; lang: Lang }
 const { category, count, lang } = Astro.props;
+const tints = ['lilac', 'lemon', 'mint', 'peach', 'sky'];
+const tint = tints[[...category.id].reduce((a, c) => a + c.charCodeAt(0), 0) % tints.length];
 ---
-<a class="ccard link-plain lift" href={url(lang, `categories/${category.id}/`)}>
-  <span class="ccard__ico"><Icon name={categoryIcon(category.id)} size={24} /></span>
+<a class="ccard soft-card link-plain lift" href={url(lang, `categories/${category.id}/`)}>
+  <span class="ccard__ico" style={`background: var(--pastel-${tint}, var(--pastel-lilac))`}><Icon name={categoryIcon(category.id)} size={24} /></span>
   <span class="ccard__t"><span class="ccard__name">{category.name[lang]}</span><span class="meta">{plural(lang, 'apps', count)}</span></span>
 </a>
 <style>
-  .ccard { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--color-border); min-block-size: 4.5rem; }
-  @media (hover: hover) and (pointer: fine) { .ccard:hover { box-shadow: var(--shadow-2), inset 0 0 0 1px var(--color-border); } }
-  .ccard__ico { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--radius-sm); background: var(--color-accent-soft); color: var(--color-accent); flex: none; }
+  .ccard { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); min-block-size: 4.5rem; }
+  .ccard__ico { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 1rem; color: var(--brand-ink); flex: none; }
   .ccard__t { display: grid; }
-  .ccard__name { font-weight: var(--weight-semibold); }
+  .ccard__name { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-md); letter-spacing: -0.02em; }
 </style>

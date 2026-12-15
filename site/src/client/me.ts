@@ -7,7 +7,7 @@ const root = $('#me-root')!;
 
 function signedOut() {
   root.removeAttribute('aria-busy');
-  root.innerHTML = `<div class="empty"><h2 class="empty__title">${esc(T('me.signinEmpty.title'))}</h2><p class="lead">${esc(T('me.signinEmpty.body'))}</p>
+  root.innerHTML = `<div class="empty"><div class="empty__art" aria-hidden="true"><span class="ghost-squircle"></span><span class="ghost-squircle"></span><span class="ghost-squircle"></span></div><h2 class="empty__title">${esc(T('me.signinEmpty.title'))}</h2><p class="lead">${esc(T('me.signinEmpty.body'))}</p>
   <div class="cluster" style="justify-content:center"><a class="btn btn--primary" href="${route('signin/')}?next=${encodeURIComponent(route('me/'))}">${esc(T('account.signin'))}</a></div></div>`;
 }
 

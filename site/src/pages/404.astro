@@ -17,22 +17,22 @@ import { t } from '../i18n';
     <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
   </head>
   <body>
-    <header class="container" style="padding-block:var(--space-4)">
-      <a class="link-plain" href={asset('')} style="font-size:22px;font-weight:800;letter-spacing:-0.02em" aria-label="APPerò"><span style="color:var(--color-accent)">APP</span>erò</a>
+    <header class="container nf-hdr">
+      <a class="wm link-plain" href={asset('')} aria-label="APPerò"><span class="wm__app">APP</span>erò</a>
     </header>
     <main class="container" id="main">
       <div class="empty empty--big nf">
-        <div class="empty__art" aria-hidden="true"><span class="ghost-squircle"></span><span class="ghost-squircle nf__q">?</span><span class="ghost-squircle"></span></div>
+        <div class="empty__art nf__art" aria-hidden="true"><span class="ghost-squircle"></span><span class="ghost-squircle nf__q">?</span><span class="ghost-squircle"></span><span class="bubble nf__bubble">Ah, però…</span></div>
         <h1 class="empty__title" lang="it">{t('it', 'notfound.title')}</h1>
         <p class="lead" lang="it">{t('it', 'notfound.body')}</p>
-        <div class="cluster" style="justify-content:center">
+        <div class="cluster nf__act">
           <Button href={url('it')} lang="it">{t('it', 'common.home')}</Button>
           <Button variant="secondary" href={url('it', 'categories/')} lang="it">{t('it', 'notfound.categories')}</Button>
         </div>
         <hr class="divider nf__hr" />
-        <h2 class="empty__title" lang="en" style="font-size:var(--text-2xl)">{t('en', 'notfound.title')}</h2>
+        <h2 class="empty__title nf__en" lang="en">{t('en', 'notfound.title')}</h2>
         <p class="lead" lang="en">{t('en', 'notfound.body')}</p>
-        <div class="cluster" style="justify-content:center">
+        <div class="cluster nf__act">
           <Button href={url('en')} lang="en">{t('en', 'common.home')}</Button>
           <Button variant="secondary" href={url('en', 'categories/')} lang="en">{t('en', 'notfound.categories')}</Button>
         </div>
@@ -41,7 +41,13 @@ import { t } from '../i18n';
     <style>
       body { display: flex; flex-direction: column; }
       main { flex: 1; display: grid; align-content: center; padding-block: var(--space-7) var(--space-8); }
-      .nf__q { display: grid; place-items: center; font-family: var(--font-display); font-size: 2rem; color: var(--color-accent); border-style: solid; border-color: var(--color-accent); background: var(--color-accent-soft); }
+      .nf-hdr { padding-block: var(--space-4); }
+      .nf-hdr .wm { font-size: 22px; min-block-size: var(--tap-min); display: inline-flex; align-items: center; }
+      .nf__art { position: relative; }
+      .nf__q { font-family: var(--font-display); font-weight: var(--weight-black); font-size: 2.5rem; color: var(--brand-ink); background: linear-gradient(160deg, var(--pastel-lilac), #b9a4ff); inline-size: 6rem; block-size: 6rem; }
+      .nf__bubble { position: absolute; inset-block-start: -1.5rem; inset-inline-start: calc(50% + 1rem); z-index: 2; transform: rotate(8deg); }
+      .nf__act { justify-content: center; }
+      .nf__en { font-size: var(--text-2xl); }
       .nf__hr { inline-size: 4rem; margin-block: var(--space-4); }
     </style>
   </body>

@@ -34,6 +34,12 @@ if (dlg) {
   if (location.hash === '#installa') open(openers[0]);
 }
 
+// ---------- "Tienila sul telefono": steps for the detected device ----------
+{
+  const mine = detectDevice();
+  for (const p of $$<HTMLElement>('[data-keep]')) p.hidden = p.dataset.keep !== mine;
+}
+
 // ---------- Screenshot rails ----------
 for (const wrap of $$('[data-rail-wrap]')) {
   const rail = $('.shot-rail', wrap)!;

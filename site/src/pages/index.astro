@@ -28,11 +28,15 @@ import { absolute, asset, url } from '../lib/routes';
     </script>
   </head>
   <body>
-    <main class="container" style="padding-block:4rem;text-align:center">
-      <p class="display" style="font-size:2.5rem">APPerò</p>
+    <main class="container lang-main">
+      <p class="wm display lang-wm"><span class="wm__app">APP</span>erò</p>
       <noscript>
         <p class="lead"><a href={url('it')} hreflang="it">Italiano</a> · <a href={url('en')} hreflang="en">English</a></p>
       </noscript>
     </main>
   </body>
+<style>
+  .lang-main { padding-block: 4rem; text-align: center; }
+  .lang-wm { font-size: 2.5rem; }
+</style>
 </html>

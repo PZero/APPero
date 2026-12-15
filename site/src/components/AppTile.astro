@@ -1,6 +1,6 @@
 ---
 import AppIcon from './AppIcon.astro';
-import ScoreBadge from './ScoreBadge.astro';
+import Medal from './Medal.astro';
 import { url } from '../lib/routes';
 import { pickLocalized } from '../lib/format';
 import type { AppDoc, Lang } from '../data/types';
@@ -13,7 +13,7 @@ const sub = pickLocalized(lang, l.subtitle);
   <AppIcon src={l.iconUrl} size={80} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
   <span class="tile__name">{l.name}</span>
   <span class="caption tile__sub" lang={sub.lang}>{sub.text}</span>
-  <ScoreBadge score={app.quality.score} {lang} />
+  <Medal score={app.quality.score} {lang} size="sm" />
 </a>
 <style>
   .tile { display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-md); text-align: center; min-inline-size: 0; }

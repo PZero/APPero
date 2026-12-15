@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { t, richText } from '../i18n';
 import type { Key } from '../i18n';
 import type { Lang } from '../data/types';
@@ -8,17 +7,17 @@ interface Props { lang: Lang; device: (typeof DEVICES)[number] }
 const { lang, device } = Astro.props;
 ---
 <ol class="steps" role="list">
-  {device.steps.map((ico, i) => (
-    <li class="steps__item">
-      <span class="steps__ico"><Icon name={ico} size={20} /></span>
-      <span class="steps__txt" set:html={richText(t(lang, `install.${device.id}.${i + 1}` as Key))} />
+  {device.steps.map((_, i) => (
+    <li class="step-card step-card--compact">
+      <span class="step-card__n" aria-hidden="true">{i + 1}</span>
+      <p class="step-card__d steps__txt" set:html={richText(t(lang, `install.${device.id}.${i + 1}` as Key))} />
     </li>
   ))}
 </ol>
 <style>
-  .steps { display: grid; gap: var(--space-3); counter-reset: s; }
-  .steps__item { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-3); align-items: center; min-block-size: 2.75rem; }
-  .steps__ico { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--radius-sm); background: var(--color-surface-2); color: var(--color-text); position: relative; }
-  .steps__ico::before { counter-increment: s; content: counter(s); position: absolute; inset-block-start: -6px; inset-inline-start: -6px; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); font-size: 0.6875rem; font-weight: 700; display: grid; place-items: center; line-height: 1; }
-  .steps__txt :global(strong) { font-weight: var(--weight-semibold); }
+  .steps { display: grid; gap: var(--space-2); }
+  .step-card--compact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: var(--space-3); box-shadow: none; background: var(--color-surface-2); }
+  .step-card--compact .step-card__n { grid-row: auto; inline-size: 2.5rem; block-size: 2.5rem; border-radius: 0.875rem; font-size: var(--text-md); margin: 0; }
+  .step-card--compact .step-card__d { color: var(--color-text); }
+  .steps__txt :global(strong) { font-weight: var(--weight-bold); }
 </style>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import AppCard from '../../../components/AppCard.astro';
 import AppRow from '../../../components/AppRow.astro';
 import Button from '../../../components/Button.astro';
 import EmptyState from '../../../components/EmptyState.astro';
@@ -36,8 +37,8 @@ const emptySubs = subs.filter((s) => subCount(s.id) === 0);
       <span aria-hidden="true"> › </span><span aria-current="page">{name}</span>
     </nav>
     <div class="cat-head">
-      <span class="cat-head__ico" aria-hidden="true"><Icon name={categoryIcon(cat.id)} size={28} stroke={1.75} /></span>
-      <div><h1>{name}</h1>{!empty && <p class="meta">{plural(lang, 'apps', list.length)}</p>}</div>
+      <span class="cat-head__ico" aria-hidden="true"><Icon name={categoryIcon(cat.id)} size={28} stroke={1.75} /><span class="sphere sphere--lemon" style="--s:22px"></span></span>
+      <div><h1 class="h1">{name}</h1>{!empty && <p class="meta">{plural(lang, 'apps', list.length)}</p>}</div>
     </div>
     {subs.length > 0 && (
       <div class="subs">
@@ -53,7 +54,8 @@ const emptySubs = subs.filter((s) => subCount(s.id) === 0);
         )}
       </div>
     )}
-    {!empty && <ul role="list" class="rows">{list.map((a) => <AppRow app={a} {lang} category={categories.find((c) => c.id === a.listing.category)} />)}</ul>}
+    {!empty && list.length <= 6 && <ul role="list" class="app-cards cat-cards">{list.map((a) => <AppCard app={a} {lang} category={categories.find((c) => c.id === a.listing.category)} compact />)}</ul>}
+    {!empty && list.length > 6 && <ul role="list" class="rows soft-card">{list.map((a) => <AppRow app={a} {lang} category={categories.find((c) => c.id === a.listing.category)} />)}</ul>}
     {!empty && list.length < 6 && <p class="next"><a class="btn btn--ghost btn--sm" href={url(lang, 'categories/')}>{t(lang, 'notfound.categories')}<Icon name="chevron-right" size={18} /></a></p>}
     {empty && (
       <EmptyState variant="category" title={t(lang, 'cats.empty.title', { name })}>
@@ -71,7 +73,8 @@ const emptySubs = subs.filter((s) => subCount(s.id) === 0);
   .page { padding-block-start: var(--space-5); }
   .crumbs { margin-bottom: var(--space-4); }
   .cat-head { display: flex; align-items: center; gap: var(--space-4); }
-  .cat-head__ico { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; flex: none; border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-accent); }
+  .cat-head__ico { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; flex: none; position: relative; border-radius: 1.25rem; background: var(--pastel-lilac); color: var(--brand-ink); }
+  .cat-head__ico .sphere { position: absolute; inset-block-start: -6px; inset-inline-end: -6px; box-shadow: none; }
   .cat-head .meta { margin-top: var(--space-1); }
   .subs { margin-block: var(--space-4); display: grid; gap: var(--space-2); }
   .subs__more summary { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-min); cursor: pointer; font-weight: var(--weight-medium); list-style: none; }
@@ -79,7 +82,8 @@ const emptySubs = subs.filter((s) => subCount(s.id) === 0);
   .subs__more summary :global(svg) { transition: transform var(--dur-fast) var(--ease-standard); }
   .subs__more[open] summary :global(svg) { transform: rotate(180deg); }
   .subs__more .chips { padding-block-start: var(--space-1); }
-  .rows { display: grid; margin-block-start: var(--space-5); }
+  .cat-cards { margin-block-start: var(--space-5); }
+  .rows { display: grid; margin-block-start: var(--space-5); padding-block: var(--space-2); }
   .rows :global(.row:last-child) { border-bottom: 0; }
   .next { margin-block-start: var(--space-6); margin-inline-start: calc(-1 * var(--space-4)); }
   @media (min-width: 48rem) { .rows { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); } }
