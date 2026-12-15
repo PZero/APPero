@@ -13,7 +13,7 @@ const { category, count, lang } = Astro.props;
 </a>
 <style>
   .ccard { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--color-border); min-block-size: 4.5rem; }
-  .ccard:hover { box-shadow: var(--shadow-2), inset 0 0 0 1px var(--color-border); }
+  @media (hover: hover) and (pointer: fine) { .ccard:hover { box-shadow: var(--shadow-2), inset 0 0 0 1px var(--color-border); } }
   .ccard__ico { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--radius-sm); background: var(--color-accent-soft); color: var(--color-accent); flex: none; }
   .ccard__t { display: grid; }
   .ccard__name { font-weight: var(--weight-semibold); }
