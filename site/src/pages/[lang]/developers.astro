@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import { t, type Key } from '../../i18n';
-import { kitMdUrl, STARTER_URL } from '../../lib/routes';
+import { absolute, kitMdUrl, STARTER_URL } from '../../lib/routes';
 import { getGuide } from '../../lib/guide';
 import type { Lang } from '../../data/types';
 
@@ -142,7 +142,11 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
       <header class="guide-head">
         <h2 id="guide-h" class="sec-h serif">{k('dev.guide.h')}</h2>
         {lang === 'it' && <p class="guide-note"><Icon name="globe" size={18} /> <span>{k('dev.guide.note')}</span></p>}
-        <p class="meta"><a href={kitMdUrl()} type="text/markdown">{k('dev.guide.md')}</a></p>
+        <div class="md-link meta" data-copy-root>
+          <span>{k('dev.guide.md')}</span>
+          <code class="md-link__url" data-copy-text>{absolute(kitMdUrl())}</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-copy><Icon name="copy" size={16} /><span>{k('dev.copy.link')}</span></button>
+        </div>
       </header>
       <div class="guide-grid">
         <nav class="toc" aria-labelledby="toc-h">
@@ -231,6 +235,8 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .ai__box { display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
   .ai__prompt { font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; color: #f5f1ea; overflow-wrap: anywhere; user-select: all; }
   .ai__copy { justify-self: start; }
+  .md-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .md-link__url { font-family: var(--font-mono); font-size: var(--text-xs); overflow-wrap: anywhere; user-select: all; }
   :global(html:not(.js)) [data-copy] { display: none; }
   [data-copy].is-done { background: #c9f0d8; }
 
@@ -255,7 +261,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .areas__h:not(:first-child) { margin-block-start: var(--space-2); }
   .area-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .area-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0.25rem 0.75rem; border-radius: var(--radius-pill); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-medium); background: var(--color-success-soft); color: var(--color-success); }
-  .area-chip--soon { background: transparent; color: var(--color-text-2); box-shadow: inset 0 0 0 1px var(--color-border-strong); border: 0; outline: 1px dashed transparent; }
+  .area-chip--soon { background: transparent; color: var(--color-text-2); border: 1px dashed var(--color-border-strong); } /* dashed: "not yet", and not mistaken for a button */
   .honest { margin-block-start: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-border-strong); }
 
   /* Guide. */
@@ -290,7 +296,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .guide :global(blockquote > * + *) { margin-block-start: var(--space-2); }
 
   .guide :global(.code) { position: relative; border-radius: var(--radius-md); background: var(--color-surface-2); box-shadow: inset 0 0 0 1px var(--color-border); }
-  .guide :global(.code pre) { overflow-x: auto; padding: var(--space-6) var(--space-4) var(--space-4); font-size: 0.8125rem; line-height: 1.6; tab-size: 2; border-radius: inherit; }
+  .guide :global(.code pre) { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--space-6) var(--space-4) var(--space-4); font-size: 0.8125rem; line-height: 1.6; tab-size: 2; border-radius: inherit; }
   .guide :global(.code__lang) { position: absolute; inset-block-start: var(--space-2); inset-inline-start: var(--space-4); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-2); font-family: var(--font-sans); }
   .guide :global(.code__copy) { position: absolute; inset-block-start: 0.125rem; inset-inline-end: 0.125rem; display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--tap-min); padding-inline: var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text-2); font: inherit; font-size: var(--text-xs); font-weight: var(--weight-semibold); cursor: pointer; transition: color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard); }
   @media (hover: hover) and (pointer: fine) { .guide :global(.code__copy:hover) { color: var(--color-text); background: var(--color-surface); } }
@@ -302,6 +308,12 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .guide :global(th) { font-weight: var(--weight-semibold); background: var(--color-surface-2); white-space: nowrap; }
   .guide :global(tr + tr td) { border-block-start: 1px solid var(--color-border); }
   .guide :global(td code) { white-space: nowrap; overflow-wrap: normal; }
+  /* Phones: nothing hidden sideways. Code wraps (indentation kept, the Copy button copies the original), tables fit. */
+  @media (max-width: 47.99rem) {
+    .guide :global(td code) { white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
+    .guide :global(th), .guide :global(td) { padding: var(--space-3); overflow-wrap: anywhere; }
+    .guide :global(th:first-child), .guide :global(td:first-child) { padding-inline-end: 0; }
+  }
 
   .guide :global(.contains-task-list) { list-style: none; padding-inline-start: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
   .guide :global(.task-list-item) { display: flex; gap: var(--space-3); align-items: flex-start; padding-block: var(--space-2); }

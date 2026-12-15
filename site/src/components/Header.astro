@@ -27,7 +27,7 @@ const { lang, path, active = '' } = Astro.props;
   .hdr { position: sticky; inset-block-start: 0; z-index: var(--z-header); block-size: var(--header-h); background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(12px) saturate(1.4); border-bottom: 1px solid transparent; transition: border-color var(--dur-fast); }
   .hdr.is-scrolled { border-bottom-color: var(--color-border); }
   .hdr__in { display: flex; align-items: center; gap: var(--space-6); block-size: 100%; }
-  .wm { font-size: 22px; font-weight: var(--weight-black); letter-spacing: var(--tracking-tight); color: var(--color-text); }
+  .wm { display: inline-flex; align-items: center; min-block-size: var(--tap-min); font-size: 22px; font-weight: var(--weight-black); letter-spacing: var(--tracking-tight); color: var(--color-text); }
   .wm__app { background: var(--wordmark-app); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hdr__nav { display: none; gap: var(--space-5); }
   .hdr__nav a { display: inline-flex; align-items: center; min-block-size: var(--tap-min); font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text-2); }

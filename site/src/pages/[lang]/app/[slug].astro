@@ -29,6 +29,7 @@ const sub = pickLocalized(lang, l.subtitle);
 const desc = pickLocalized(lang, l.description);
 const notes = pickLocalized(lang, app.release.notes);
 const curator = pickLocalized(lang, app.review?.publicNote);
+if (curator.fallback) curator.text = ''; // the curator speaks the page's language: no fallback
 const check = app.checks?.[0];
 const areas = check ? Object.entries(check.areas) : [];
 const narrow = l.screenshots.filter((s) => s.formFactor === 'narrow');
@@ -178,13 +179,14 @@ const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
   .xl-only { display: none; }
   .clamp { display: block; }
   :global(.js) .clamp:not(.is-open) { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-  .more { color: var(--color-accent); font-weight: var(--weight-semibold); min-block-size: var(--tap-min); justify-self: start; }
+  .more { color: var(--color-accent); font-weight: var(--weight-semibold); min-block-size: var(--tap-min); min-inline-size: var(--tap-min); padding-inline-end: var(--space-3); justify-self: start; text-align: start; }
   .curator__q { font-size: var(--text-2xl); line-height: var(--leading-2xl); color: var(--color-text); max-inline-size: var(--prose-max); }
   .q-top { display: flex; align-items: center; gap: var(--space-4); }
   .q-band { font-weight: var(--weight-semibold); font-size: var(--text-xl); }
   .areas { display: grid; gap: var(--space-3); margin-block: var(--space-2); }
-  .info { display: grid; gap: var(--space-3); }
-  .info > div { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); }
+  .info { display: grid; }
+  .info > div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-block-size: var(--tap-min); font-size: var(--text-sm); }
+  .info dd a { display: inline-flex; align-items: center; gap: 2px; min-block-size: var(--tap-min); }
   .info dt { color: var(--color-text-2); } .info dd { margin: 0; text-align: end; }
   .lb { position: relative; inline-size: 100%; block-size: 100%; display: grid; place-items: center; }
   .lb__img { max-inline-size: 86vw; max-block-size: 86vh; inline-size: auto; block-size: auto; border-radius: var(--radius-md); }
