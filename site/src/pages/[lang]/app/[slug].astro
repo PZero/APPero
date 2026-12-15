@@ -3,15 +3,18 @@ import Layout from '../../../layouts/Layout.astro';
 import AppIcon from '../../../components/AppIcon.astro';
 import Button from '../../../components/Button.astro';
 import Icon from '../../../components/Icon.astro';
-import ScoreRing from '../../../components/ScoreRing.astro';
-import AreaBar from '../../../components/AreaBar.astro';
+import Medal from '../../../components/Medal.astro';
+import InstallSteps from '../../../components/InstallSteps.astro';
 import Badge from '../../../components/Badge.astro';
 import InstallSheet from '../../../components/InstallSheet.astro';
 import { getData } from '../../../data/store';
 import { t, LANG_NAME_IN } from '../../../i18n';
+import { dictionaries } from '../../../i18n';
+import type { Key } from '../../../i18n';
+import { DEVICES } from '../../../lib/install';
 import { absolute, kitUrl, url } from '../../../lib/routes';
 import { bandLabel } from '../../../lib/score';
-import { domainOf, languagesLabel, miniMarkdown, pickLocalized, relativeDate, shortDate } from '../../../lib/format';
+import { domainOf, languagesLabel, miniMarkdown, pickLocalized, relativeDate, shortDate, validTint } from '../../../lib/format';
 import type { Lang } from '../../../data/types';
 
 export async function getStaticPaths() {
@@ -44,104 +47,124 @@ const jsonLd = {
   applicationCategory: cat?.name.en ?? l.category, url: absolute(url(lang, `app/${app.slug}/`)), image: l.iconUrl,
   description: pickLocalized('en', l.description).text.split('\n')[0],
 };
+const tint = validTint(l.themeColor);
+const stageShots = narrow.slice(0, 2);
+const gradeAreas = areas.filter(([id]) => (`grade.${id}` as Key) in dictionaries.it);
 const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
 ---
 <Layout lang={lang} path={`app/${app.slug}/`} title={l.name} description={`${sub.text}. ${desc.text.split('\n')[0]}`.slice(0, 200)} image={l.iconUrl.replace(/^\/APPero\//, '')} {jsonLd}>
   <div class="container page">
-    <section class="head" aria-labelledby="app-name">
-      <AppIcon src={l.iconUrl} size={96} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} eager />
-      <div class="head__text">
-        <h1 id="app-name" class="head__name">{l.name}</h1>
+    <section class="stage" style={tint ? `--app-tint:${tint}` : undefined} aria-labelledby="app-name">
+      <div class="stage__l">
+        <AppIcon class="stage__icon" src={l.iconUrl} size={112} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} eager />
+        <h1 id="app-name" class="stage__name">{l.name}</h1>
+        <p class="stage__sub" lang={sub.lang}>{sub.text}</p>
         <p class="meta">{t(lang, 'app.by', { org: orgName })}</p>
-        <p class="head__sub" lang={sub.lang}>{sub.text}</p>
+        <div class="stage__meta">
+          <Medal score={q.score} {lang} size="md" />
+          {cat && <a class="chip" href={url(lang, `categories/${cat.id}/`)}>{cat.name[lang]}</a>}
+          <span class="chip chip--static">{languagesLabel(l.languages)}</span>
+        </div>
+        <div class="stage__actions">
+          <Button size="lg" href={openUrl} external data-open-app {lang}>{t(lang, 'app.tryNow')}</Button>
+          <Button size="lg" variant="secondary" href="#installa" data-install-open {lang}>{t(lang, 'app.howInstall')}</Button>
+        </div>
       </div>
-      <div class="head__actions">
-        <Button href="#installa" data-install-open {lang}>{t(lang, 'app.install')}</Button>
-        <Button variant="secondary" href={openUrl} external data-open-app {lang}>{t(lang, 'app.open')}</Button>
+      <div class="stage__r" aria-hidden="true">
+        {stageShots.length > 0
+          ? stageShots.map((s) => <img class="stage__shot" src={s.url} width={s.width} height={s.height} alt="" decoding="async" />)
+          : <><span class="sphere sphere--violet floaty" style="--s:120px;position:absolute;inset-block-start:18%;inset-inline-start:18%"></span><span class="sphere sphere--lemon floaty" style="--s:64px;position:absolute;inset-block-start:46%;inset-inline-start:56%"></span><span class="sphere sphere--coral floaty" style="--s:44px;position:absolute;inset-block-start:20%;inset-inline-start:62%"></span></>}
+        <span class="bubble stage__bubble">{t(lang, 'home.sticker')}</span>
       </div>
     </section>
 
-    <dl class="facts">
-      <div class="fact"><dt class="caption">{t(lang, 'app.score')}</dt><dd><strong class="tabular">{q.score}{t(lang, 'score.of')}</strong> {bandLabel(lang, q.score)}</dd></div>
-      <div class="fact"><dt class="caption">{t(lang, 'app.category')}</dt><dd>{cat?.name[lang] ?? l.category}</dd></div>
-      <div class="fact"><dt class="caption">{t(lang, 'app.languages')}</dt><dd>{languagesLabel(l.languages)}</dd></div>
-      <div class="fact"><dt class="caption">{t(lang, 'app.version')}</dt><dd>{app.release.tag}</dd></div>
-    </dl>
-
     <div class="body">
-      <div class="main">
-        {rails.length > 0 && (
-          <section class="sec" aria-labelledby="shots-h">
-            <h2 id="shots-h" class="h2s">{t(lang, 'app.screenshots')}</h2>
-            {rails.map((r) => (
-              <div class={`rail-wrap ${r.cls}`} data-rail-wrap>
-                <div class="shot-rail" id={`rail-${r.id}`} tabindex="0" role="group" aria-label={t(lang, 'app.screenshots')}>
-                  {r.shots.map((s, i) => (
-                    <figure class="shot" data-form={s.formFactor} style={`--shot-ratio:${s.width}/${s.height}`}>
-                      <button type="button" class="shot__btn" data-lightbox={s.url}><img src={s.url} width={s.width} height={s.height} alt={shotAlt(i, r.shots.length)} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></button>
-                    </figure>
-                  ))}
-                </div>
-                <div class="rail-arrows">
-                  <Button variant="secondary" iconOnly icon="chevron-left" label={t(lang, 'app.prev')} aria-controls={`rail-${r.id}`} data-rail-prev {lang} />
-                  <Button variant="secondary" iconOnly icon="chevron-right" label={t(lang, 'app.next')} aria-controls={`rail-${r.id}`} data-rail-next {lang} />
-                </div>
-              </div>
+      {curator.text && (
+        <section class="soft-card b-curator" aria-labelledby="why-h">
+          <h2 id="why-h" class="h2s">{t(lang, 'app.curator')}</h2>
+          <p class="curator__q" lang={curator.lang}>{curator.text}</p>
+        </section>
+      )}
+
+      <section class="soft-card b-grades" aria-labelledby="q-h">
+        <h2 id="q-h" class="h2s">{t(lang, 'app.quality')}</h2>
+        <Medal score={q.score} {lang} size="lg" pop sub={t(lang, 'app.rulesChecked', { rules: q.rulesVersion, date: shortDate(lang, q.checkedAt) })} />
+        {gradeAreas.length > 0 && (
+          <ul class="grades" role="list">
+            {gradeAreas.map(([id, a]) => (
+              <li class="grade"><span class="grade__n tabular">{a.score}</span><span class="grade__t">{t(lang, `grade.${id}` as Key)}<small>{t(lang, `grade.${id}.d` as Key)}</small></span></li>
             ))}
-          </section>
+          </ul>
         )}
+        <p><a href={`${kitUrl(lang)}#how-we-score`}>{t(lang, 'app.howScore')}</a></p>
+      </section>
 
-        {curator.text && (
-          <section class="sec curator" aria-labelledby="why-h">
-            <h2 id="why-h" class="eyebrow">{t(lang, 'app.curator')}</h2>
-            <p class="serif-italic curator__q" lang={curator.lang}>“{curator.text}”</p>
-          </section>
-        )}
-
-        <section class="sec" aria-labelledby="desc-h">
-          <h2 id="desc-h" class="h2s">{t(lang, 'app.description')}</h2>
-          {desc.fallback && <p><Badge variant="info">{t(lang, 'app.onlyIn', { lang: missingLang })}</Badge></p>}
-          <div class="prose clamp" id="desc-body" lang={desc.lang} set:html={miniMarkdown(desc.text)} />
-          <button type="button" class="more" hidden aria-expanded="false" aria-controls="desc-body" data-more data-more-label={t(lang, 'app.more')} data-less-label={t(lang, 'app.less')}>{t(lang, 'app.more')}</button>
-        </section>
-
-        <section class="sec" aria-labelledby="new-h">
-          <h2 id="new-h" class="h2s">{t(lang, 'app.whatsnew')}</h2>
-          <p class="meta">{t(lang, 'app.versionAgo', { tag: app.release.tag, when: relativeDate(lang, app.release.publishedAt) })}</p>
-          {notes.text && <p lang={notes.lang}>{notes.text}</p>}
-          {app.release.url && <p><a {...ext(app.release.url)}>{t(lang, 'app.fullNotes')}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></p>}
-        </section>
-      </div>
-
-      <aside class="side">
-        <section class="sec" aria-labelledby="q-h">
-          <h2 id="q-h" class="h2s">{t(lang, 'app.quality')}</h2>
-          <div class="q-top">
-            <ScoreRing score={q.score} size={96} {lang} />
-            <div>
-              <p class="q-band">{bandLabel(lang, q.score)}</p>
-              <p class="caption">{t(lang, 'app.rulesChecked', { rules: q.rulesVersion, date: shortDate(lang, q.checkedAt) })}</p>
+      {rails.length > 0 && (
+        <section class="soft-card b-shots" aria-labelledby="shots-h">
+          <h2 id="shots-h" class="h2s">{t(lang, 'app.screenshots')}</h2>
+          {rails.map((r) => (
+            <div class={`rail-wrap ${r.cls}`} data-rail-wrap>
+              <div class="shot-rail" id={`rail-${r.id}`} tabindex="0" role="group" aria-label={t(lang, 'app.screenshots')}>
+                {r.shots.map((s, i) => (
+                  <figure class="shot" data-form={s.formFactor} style={`--shot-ratio:${s.width}/${s.height}`}>
+                    <button type="button" class="shot__btn" data-lightbox={s.url}><img src={s.url} width={s.width} height={s.height} alt={shotAlt(i, r.shots.length)} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></button>
+                  </figure>
+                ))}
+              </div>
+              <div class="rail-arrows">
+                <Button variant="secondary" iconOnly icon="chevron-left" label={t(lang, 'app.prev')} aria-controls={`rail-${r.id}`} data-rail-prev {lang} />
+                <Button variant="secondary" iconOnly icon="chevron-right" label={t(lang, 'app.next')} aria-controls={`rail-${r.id}`} data-rail-next {lang} />
+              </div>
             </div>
-          </div>
-          {areas.length > 0 && <div class="areas">{areas.map(([id, a]) => <AreaBar area={id} score={a.score} {lang} />)}</div>}
-          <p><a href={`${kitUrl(lang)}#how-we-score`}>{t(lang, 'app.howScore')}</a></p>
+          ))}
         </section>
+      )}
 
-        <section class="sec" aria-labelledby="i-h">
-          <h2 id="i-h" class="h2s">{t(lang, 'app.info')}</h2>
-          <dl class="info">
-            <div><dt>{t(lang, 'app.developer')}</dt><dd>{orgName}</dd></div>
-            <div><dt>{t(lang, 'app.category')}</dt><dd>{cat ? <a href={url(lang, `categories/${cat.id}/`)}>{cat.name[lang]}</a> : l.category}</dd></div>
-            <div><dt>{t(lang, 'app.languages')}</dt><dd>{languagesLabel(l.languages)}</dd></div>
-            <div><dt>{t(lang, 'app.version')}</dt><dd>{app.release.tag}</dd></div>
-            <div><dt>{t(lang, 'app.updated')}</dt><dd>{shortDate(lang, app.updatedAt ?? app.release.publishedAt)}</dd></div>
-            <div><dt>{t(lang, 'app.site')}</dt><dd><a {...ext(app.url)}>{domainOf(app.url)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>
-            {l.privacyPolicy && <div><dt>{t(lang, 'app.privacy')}</dt><dd><a {...ext(l.privacyPolicy)}>{domainOf(l.privacyPolicy)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
-            {l.support && <div><dt>{t(lang, 'app.support')}</dt><dd><a {...ext(l.support)}>{domainOf(l.support)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
-            <div><dt>{t(lang, 'app.source')}</dt><dd><a {...ext(app.repo.url)}>{app.repo.owner}/{app.repo.name}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>
-          </dl>
-        </section>
-      </aside>
+      <section class:list={['soft-card', 'b-desc', !curator.text && 'b-desc--first']} aria-labelledby="desc-h">
+        <h2 id="desc-h" class="h2s">{t(lang, 'app.description')}</h2>
+        {desc.fallback && <p><Badge variant="info">{t(lang, 'app.onlyIn', { lang: missingLang })}</Badge></p>}
+        <div class="prose clamp" id="desc-body" lang={desc.lang} set:html={miniMarkdown(desc.text)} />
+        <button type="button" class="more" hidden aria-expanded="false" aria-controls="desc-body" data-more data-more-label={t(lang, 'app.more')} data-less-label={t(lang, 'app.less')}>{t(lang, 'app.more')}</button>
+      </section>
+
+      <section class="soft-card b-info" aria-labelledby="i-h">
+        <h2 id="i-h" class="h2s">{t(lang, 'app.info')}</h2>
+        <dl class="info">
+          <div><dt>{t(lang, 'app.developer')}</dt><dd>{orgName}</dd></div>
+          <div><dt>{t(lang, 'app.category')}</dt><dd>{cat ? <a href={url(lang, `categories/${cat.id}/`)}>{cat.name[lang]}</a> : l.category}</dd></div>
+          <div><dt>{t(lang, 'app.languages')}</dt><dd>{languagesLabel(l.languages)}</dd></div>
+          <div><dt>{t(lang, 'app.version')}</dt><dd>{app.release.tag}</dd></div>
+          <div><dt>{t(lang, 'app.updated')}</dt><dd>{shortDate(lang, app.updatedAt ?? app.release.publishedAt)}</dd></div>
+          <div><dt>{t(lang, 'app.site')}</dt><dd><a {...ext(app.url)}>{domainOf(app.url)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>
+          {l.privacyPolicy && <div><dt>{t(lang, 'app.privacy')}</dt><dd><a {...ext(l.privacyPolicy)}>{domainOf(l.privacyPolicy)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
+          {l.support && <div><dt>{t(lang, 'app.support')}</dt><dd><a {...ext(l.support)}>{domainOf(l.support)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
+          <div><dt>{t(lang, 'app.source')}</dt><dd><a {...ext(app.repo.url)}>{app.repo.owner}/{app.repo.name}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>
+        </dl>
+      </section>
+
+      <section class="soft-card b-news" aria-labelledby="new-h">
+        <h2 id="new-h" class="h2s">{t(lang, 'app.whatsnew')}</h2>
+        <p class="meta">{t(lang, 'app.versionAgo', { tag: app.release.tag, when: relativeDate(lang, app.release.publishedAt) })}</p>
+        {notes.text && <p lang={notes.lang}>{notes.text}</p>}
+        {app.release.url && <p><a {...ext(app.release.url)}>{t(lang, 'app.fullNotes')}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></p>}
+      </section>
+
+      <section class="soft-card b-keep" aria-labelledby="keep-h">
+        <h2 id="keep-h" class="h2s">{t(lang, 'app.keep')}</h2>
+        {DEVICES.map((d) => (
+          <div data-keep={d.id} hidden={d.id !== 'ios-safari'}>
+            <p class="meta keep__dev">{t(lang, `install.device.${d.id}` as Key)}</p>
+            <InstallSteps {lang} device={d} />
+          </div>
+        ))}
+        <p><a href="#installa" data-install-open>{t(lang, 'install.noscript')}</a></p>
+      </section>
+    </div>
+
+    <div class="try-bar" role="region" aria-label={l.name}>
+      <AppIcon src={l.iconUrl} size={44} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
+      <p class="try-bar__t">{l.name}<span>{t(lang, 'app.tryBar', { n: q.score, band: bandLabel(lang, q.score) })}</span></p>
+      <Button href={openUrl} external {lang}>{t(lang, 'app.try')}</Button>
     </div>
   </div>
 
@@ -157,21 +180,17 @@ const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
   <script>import '../../../client/app-page';</script>
 </Layout>
 <style>
-  .page { padding-block-start: var(--space-5); }
-  .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-  .head__text { display: grid; gap: var(--space-1); min-inline-size: 0; }
-  .head__name { font-size: var(--text-2xl); line-height: var(--leading-2xl); font-weight: var(--weight-semibold); letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .head__sub { font-size: var(--text-md); color: var(--color-text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .head__actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); margin: var(--space-5) 0 0; padding-block: var(--space-4); border-block: 1px solid var(--color-border); }
-  .fact { display: grid; gap: 2px; align-content: start; min-inline-size: 0; }
-  .fact dd { margin: 0; font-size: var(--text-sm); }
-  .body { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); }
-  .main, .side { min-inline-size: 0; }
-  .head, .page { min-inline-size: 0; }
-  .main > .sec:first-child { border-block-start: 0; padding-block-start: 0; }
-  .sec { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--space-6); padding-block-start: var(--space-6); border-block-start: 1px solid var(--color-border); display: grid; gap: var(--space-3); align-content: start; }
-  .h2s { font-size: var(--text-2xl); line-height: var(--leading-2xl); letter-spacing: var(--tracking-tight); }
+  .page { padding-block-start: var(--space-4); min-inline-size: 0; }
+  .stage { margin-block-start: var(--space-4); }
+  .stage__name { font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1.05; font-weight: var(--weight-black); letter-spacing: -0.04em; overflow-wrap: anywhere; }
+  .stage__actions { display: grid; gap: var(--space-3); inline-size: 100%; margin-block-start: var(--space-2); }
+  .stage__actions :global(.btn) { inline-size: 100%; }
+  .chip--static { pointer-events: none; }
+  .body { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); margin-block-start: var(--space-4); }
+  .body > * { min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; }
+  .b-desc--first { order: -2; }
+  .h2s { font-size: var(--text-2xl); line-height: var(--leading-2xl); letter-spacing: -0.03em; }
+  .curator__q { padding: var(--space-4) var(--space-5); border-radius: 0.375rem 1.5rem 1.5rem 1.5rem; background: var(--color-surface-2); font-size: var(--text-lg); line-height: var(--leading-lg); max-inline-size: var(--prose-max); }
   .rail-wrap { position: relative; }
   .rail-arrows { display: none; }
   .rail-arrows[hidden] { display: none !important; }
@@ -179,35 +198,32 @@ const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
   .xl-only { display: none; }
   .clamp { display: block; }
   :global(.js) .clamp:not(.is-open) { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-  .more { color: var(--color-accent); font-weight: var(--weight-semibold); min-block-size: var(--tap-min); min-inline-size: var(--tap-min); padding-inline-end: var(--space-3); justify-self: start; text-align: start; }
-  .curator__q { font-size: var(--text-2xl); line-height: var(--leading-2xl); color: var(--color-text); max-inline-size: var(--prose-max); }
-  .q-top { display: flex; align-items: center; gap: var(--space-4); }
-  .q-band { font-weight: var(--weight-semibold); font-size: var(--text-xl); }
-  .areas { display: grid; gap: var(--space-3); margin-block: var(--space-2); }
+  .more { color: var(--color-accent); font-weight: var(--weight-bold); min-block-size: var(--tap-min); min-inline-size: var(--tap-min); padding-inline-end: var(--space-3); justify-self: start; text-align: start; }
   .info { display: grid; }
   .info > div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-block-size: var(--tap-min); font-size: var(--text-sm); }
   .info dd a { display: inline-flex; align-items: center; gap: 2px; min-block-size: var(--tap-min); }
   .info dt { color: var(--color-text-2); } .info dd { margin: 0; text-align: end; }
+  .keep__dev { margin-block-end: var(--space-2); }
   .lb { position: relative; inline-size: 100%; block-size: 100%; display: grid; place-items: center; }
   .lb__img { max-inline-size: 86vw; max-block-size: 86vh; inline-size: auto; block-size: auto; border-radius: var(--radius-md); }
   .lb__prev, .lb__next, .lb__close { position: absolute; }
   .lb__prev { inset-inline-start: var(--space-3); } .lb__next { inset-inline-end: var(--space-3); }
   .lb__close { inset-block-start: var(--space-3); inset-inline-end: var(--space-3); }
   @media (min-width: 48rem) {
-    .head { grid-template-columns: auto 1fr auto; align-items: end; gap: var(--space-5); }
-    .head :global(.app-icon) { --icon-size: 128px !important; }
-    .head__actions { grid-column: auto; grid-template-columns: auto auto; }
-    .head__name { font-size: var(--text-3xl); line-height: var(--leading-3xl); }
-    .facts { display: flex; padding-block: var(--space-3); }
-    .fact { flex: none; padding-inline: var(--space-5); border-inline-start: 1px solid var(--color-border); }
-    .fact:first-child { padding-inline-start: 0; border-inline-start: 0; }
-    .fact dd { white-space: nowrap; }
+    .page { padding-block-start: var(--space-5); }
+    .stage { margin-block-start: var(--space-5); }
+    .stage__name { font-size: var(--text-4xl); }
+    .stage__actions { display: flex; inline-size: auto; }
+    .stage__actions :global(.btn) { inline-size: auto; }
     .rail-arrows { display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-2); }
+    .body { gap: var(--space-5); }
   }
-  @media (min-width: 80rem) {
-    .body { grid-template-columns: minmax(0, 760px) 320px; justify-content: space-between; gap: var(--space-8); }
-    .side { position: sticky; inset-block-start: calc(var(--header-h) + 24px); align-self: start; }
-    .xl-hide { display: none; } .xl-only { display: block; }
-    .side > .sec:first-child { border-block-start: 0; padding-block-start: 0; }
+  @media (min-width: 64rem) {
+    .body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+    .b-curator, .b-desc, .b-news { grid-column: 1; }
+    .b-grades, .b-info, .b-keep { grid-column: 2; }
+    .b-shots { grid-column: 1 / -1; }
   }
+  @media (max-width: 47.99rem) { :global(body:has(.try-bar) .ftr) { padding-block-end: calc(9.5rem + env(safe-area-inset-bottom)); } }
+  @media (min-width: 80rem) { .xl-hide { display: none; } .xl-only { display: block; } }
 </style>

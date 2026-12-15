@@ -1,0 +1,10 @@
+---
+// Decorative spheres (aria-hidden). Parent must be position:relative; isolation:isolate.
+interface Item { color?: 'violet' | 'lemon' | 'coral' | 'mint' | 'sky' | 'peach'; size: number; style?: string; pill?: boolean }
+interface Props { items: Item[]; visible?: boolean }
+const { items, visible = false } = Astro.props;
+---
+<div class:list={['deco', visible && 'deco--visible']} aria-hidden="true">
+  {items.map((i) => <span class:list={['sphere', `sphere--${i.color ?? 'violet'}`, i.pill && 'sphere--pill', 'floaty']} style={`--s:${i.size}px;position:absolute;${i.style ?? ''}`}></span>)}
+  <slot />
+</div>

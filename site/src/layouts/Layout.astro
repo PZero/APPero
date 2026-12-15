@@ -3,12 +3,15 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import dmSansLatin from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import unboundedLatin from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TabBar from '../components/TabBar.astro';
+import Button from '../components/Button.astro';
+import Deco from '../components/Deco.astro';
 import { t } from '../i18n';
-import { absolute, asset, url } from '../lib/routes';
+import { absolute, asset, kitUrl, url } from '../lib/routes';
 import { getData } from '../data/store';
 import type { Lang } from '../data/types';
 
@@ -24,9 +27,10 @@ interface Props {
   jsonLd?: object;
   /** Hide hreflang alternates (pages that exist in one language only). */
   noAlternates?: boolean;
-  /** Extra <head> content */
+  /** Show the "Hai fatto un'app?" CTA band before the footer (default true). */
+  cta?: boolean;
 }
-const { lang, path, title, description, active = '', noindex = false, image, jsonLd, noAlternates = false } = Astro.props;
+const { lang, path, title, description, active = '', noindex = false, image, jsonLd, noAlternates = false, cta = true } = Astro.props;
 const { config } = await getData();
 const fullTitle = `${title} · APPerò`;
 const desc = description ?? t(lang, 'meta.home.desc');
@@ -55,9 +59,10 @@ const ogImage = absolute(image ?? asset('icons/icon-512.png'));
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0f24" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#FBF9FF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#140A24" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={dmSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
     <link rel="manifest" href={asset('manifest.webmanifest')} />
     <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('icons/apple-touch-icon.png')} />
@@ -69,17 +74,32 @@ const ogImage = absolute(image ?? asset('icons/icon-512.png'));
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--seal-from)" /><stop offset="1" style="stop-color: var(--seal-to)" /></linearGradient>
-        <linearGradient id="seal-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a" /><stop offset="1" stop-color="#ff7a59" /></linearGradient>
+        <linearGradient id="seal-grad-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a" /><stop offset="1" stop-color="#f5a623" /></linearGradient>
       </defs>
     </svg>
     <Header {lang} {path} {active} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    {cta && (
+      <div class="container cta-wrap">
+        <section class="cta-band" aria-labelledby="cta-h">
+          <Deco items={[{ color: 'violet', size: 160 }, { color: 'lemon', size: 60 }]} />
+          <div>
+            <h2 id="cta-h" class="h3">{t(lang, 'home.dev.title')}</h2>
+            <p>{t(lang, 'home.dev.body')}</p>
+          </div>
+          <Button variant="primary" size="lg" onDark href={kitUrl(lang)} {lang}>{t(lang, 'home.dev.cta')}</Button>
+        </section>
+      </div>
+    )}
     <Footer {lang} {path} rules={config.rulesVersion ?? ''} />
     <TabBar {lang} {active} />
     <div class="toast-region" id="toast-region" aria-live="polite" role="status"></div>
     <script>import '../client/shell';</script>
     <slot name="scripts" />
+    <style>
+      .cta-wrap { margin-block-start: var(--section-gap); }
+    </style>
   </body>
 </html>

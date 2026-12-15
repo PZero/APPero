@@ -29,8 +29,10 @@ document.addEventListener('error', (e) => {
   if (!(img instanceof HTMLImageElement) || !img.matches('img[data-initial]')) return;
   const wrap = img.closest('.app-icon') ?? img;
   const span = document.createElement('span');
-  span.className = 'app-icon';
-  span.style.cssText = `${(wrap as HTMLElement).getAttribute('style') ?? ''};display:grid;place-items:center;font-weight:700;font-size:calc(var(--icon-size) * .4)`;
+  span.className = (wrap as HTMLElement).className || 'app-icon';
+  const spheres = ['violet', 'lemon', 'coral', 'mint', 'sky', 'peach'];
+  const sphere = spheres[(img.dataset.initial ?? 'A').charCodeAt(0) % spheres.length];
+  span.style.cssText = `${(wrap as HTMLElement).getAttribute('style') ?? ''};display:grid;place-items:center;font-family:var(--font-display);font-weight:800;color:#fff;background:var(--sphere-${sphere});font-size:calc(var(--icon-size) * .42)`;
   span.textContent = img.dataset.initial ?? '';
   span.setAttribute('aria-hidden', 'true');
   wrap.replaceWith(span);

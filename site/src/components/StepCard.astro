@@ -1,0 +1,9 @@
+---
+interface Props { n: number | string; title: string; html?: string; class?: string }
+const { n, title, html, class: cls = '' } = Astro.props;
+---
+<li class:list={['step-card', cls]}>
+  <span class="step-card__n" aria-hidden="true">{n}</span>
+  <h3 class="step-card__t">{title}</h3>
+  {html ? <p class="step-card__d" set:html={html} /> : <p class="step-card__d"><slot /></p>}
+</li>

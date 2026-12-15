@@ -35,10 +35,9 @@ const { lang, path, rules } = Astro.props;
   </div>
 </footer>
 <style>
-  .ftr { background: var(--color-surface-2); padding-block: var(--space-7) calc(var(--space-5) + 4rem + env(safe-area-inset-bottom)); margin-block-start: var(--space-7); }
+  .ftr { background: transparent; padding-block: var(--space-7) calc(var(--space-5) + 4rem + env(safe-area-inset-bottom)); margin-block-start: var(--space-7); }
   .ftr__cols { display: grid; gap: var(--space-6); }
-  .wm { font-size: 22px; font-weight: var(--weight-black); letter-spacing: var(--tracking-tight); }
-  .wm__app { background: var(--wordmark-app); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .wm { font-size: 22px; }
   .ftr__h { font-size: var(--text-sm); font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
   .ftr__list { display: grid; gap: var(--space-1); }
   .ftr__list a:not([hreflang]) { display: inline-flex; gap: 4px; min-block-size: var(--tap-min); align-items: center; color: var(--color-text-2); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }

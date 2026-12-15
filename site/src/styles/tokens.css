@@ -1,89 +1,120 @@
 /*
- * APPerò design tokens (Phase 0). Owner: ux-boutique. Spec: docs/design/.
+ * APPerò design tokens: direction "Meraviglia" (chosen 15/12/2026). Owner: ux-boutique.
+ * Spec: docs/design/PRINCIPI.md, COMPONENTI.md, PAGINE.md.
  *
- * Fonts (self-hosted, SIL OFL 1.1, redistribution allowed), install:
- *   npm i @fontsource-variable/inter @fontsource-variable/fraunces
- * Import once in the base layout (Astro), latin + latin-ext subsets only:
- *   import '@fontsource-variable/inter';          // family "Inter Variable", wght 100-900
- *   import '@fontsource-variable/fraunces';       // family "Fraunces Variable", wght 100-900
- * Preload only the Inter latin woff2 (the one used above the fold).
+ * Fonts (self-hosted, SIL OFL 1.1): @fontsource-variable/unbounded (display) and
+ * @fontsource-variable/dm-sans (text). @font-face rules in fonts.css (latin + latin-ext),
+ * preload of the two latin woff2 in layouts/Layout.astro.
  *
  * Contrast ratios (WCAG 2.x, computed) are written next to each text/UI color:
  * "bg" = --color-bg, "sf" = --color-surface, "s2" = --color-surface-2.
  *
  * Breakpoints (custom properties do not work in media queries, use literals):
- *   base   360px+  (mobile first, design reference width 360)
- *   md     48rem   (768px)   @media (min-width: 48rem)
- *   lg     64rem   (1024px)  @media (min-width: 64rem)  two-pane admin only
- *   xl     80rem   (1280px)  @media (min-width: 80rem)
+ *   base   360px+  (mobile first, design reference width 360/390)
+ *   md     48rem   (768px)
+ *   lg     64rem   (1024px)  two-pane admin, app stage two columns
+ *   xl     80rem   (1280px)
  */
 
 :root {
   color-scheme: light dark;
 
-  /* ---------- Brand constants (from docs/assets/banner.svg) ---------- */
-  --brand-ink: #0b0f24;
-  --brand-indigo: #17123f;
-  --brand-plum: #2a0f3a;
-  --brand-gold: #ffd27a;
-  --brand-coral: #ff7a59;
-  --brand-violet: #6c5cff;
-  /* Decorative only (wordmark "APP" on dark, seal). Never for text on light bg. */
-  --brand-gradient: linear-gradient(90deg, var(--brand-gold), var(--brand-coral));
-  --brand-night: linear-gradient(135deg, #0b0f24 0%, #17123f 55%, #2a0f3a 100%);
+  /* ---------- Brand constants (same in both themes) ---------- */
+  --brand-ink: #23103a;           /* plum ink */
+  --brand-indigo: #23103a;        /* legacy alias: text on gold/lemon, toast bg */
+  --brand-plum: #3b1670;
+  --brand-violet: #6a2cff;
+  --brand-gold: #ffd447;          /* medal gold; ink on it 12.23 */
+  --brand-coral: #ff7a66;
+  --brand-lemon: #fff1a6;
+  /* Pastels: backgrounds, step numbers, chip dots, tints. Ink on each >= 11.6:1. */
+  --pastel-lilac: #d9ccff;        /* ink 11.63 */
+  --pastel-peach: #ffd3bc;        /* ink 12.68 */
+  --pastel-mint: #b8f2dd;         /* ink 13.91 */
+  --pastel-lemon: #fff1a6;        /* ink 15.24 */
+  --pastel-sky: #c7e3ff;          /* ink 13.14 */
+  /* Decorative gradients (never behind small text without a glass panel) */
+  --brand-gradient: linear-gradient(90deg, #6a2cff, #ff7a66);
+  /* Night card (featured, developers AI box, CTA band): plum -> violet, both themes.
+     #f5f1ea on it >= 12.15, #c4b5dd >= 7.17, gold #ffd447 >= 9.62. */
+  --brand-night:
+    radial-gradient(60% 80% at 100% 0%, rgb(106 44 255 / 0.55) 0, transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgb(255 122 102 / 0.22) 0, transparent 70%),
+    linear-gradient(150deg, #2a1150 0%, #23103a 50%, #3b1670 100%);
+
+  /* Glossy spheres (pure CSS "3D" shapes): highlight top-left, deep tone bottom-right */
+  --sphere-violet: radial-gradient(circle at 32% 28%, #fff 0, #b89cff 22%, #6a2cff 70%, #3f12b0 100%);
+  --sphere-lemon: radial-gradient(circle at 30% 28%, #fff 0, #fff2a8 30%, #f5c518 80%);
+  --sphere-coral: radial-gradient(circle at 30% 28%, #fff 0, #ffb4a6 28%, #ff6b5a 75%, #d94a3a 100%);
+  --sphere-mint: radial-gradient(circle at 30% 25%, #fff 0, #c8f5e5 30%, #38c99a 90%);
+  --sphere-sky: radial-gradient(circle at 30% 28%, #fff 0, #cfe6ff 30%, #2f80ed 100%);
+  --sphere-peach: radial-gradient(circle at 30% 28%, #fff 0, #ffd3bc 30%, #ff8a6a 100%);
+  /* The medal (score). Ink number on it: 12.23 (center) / 7.91 (darkest edge). */
+  --medal: radial-gradient(circle at 32% 26%, #fff 0, #fff4b8 26%, #ffd447 60%, #e2a400 100%);
+  --medal-ink: #23103a;
 
   /* ---------- Color: light (default) ---------- */
-  --color-bg: #fbf8f3;            /* "carta": warm paper */
-  --color-surface: #ffffff;       /* cards, sheets */
-  --color-surface-2: #f3eee6;     /* wells, screenshot frame bg, skeleton */
-  --color-text: #17123f;          /* 16.59 bg / 17.58 sf / 15.22 s2 */
-  --color-text-2: #57536b;        /* muted: 6.94 bg / 7.36 sf / 6.37 s2 */
-  --color-accent: #a8401f;        /* terracotta links: 5.80 bg / 6.14 sf / 5.32 s2 */
-  --color-accent-hover: #8c3216;  /* 7.67 bg */
-  --color-accent-soft: #f8e6de;   /* accent text on it: 5.08 */
-  --color-primary: #17123f;       /* primary button bg */
-  --color-primary-hover: #2b2560; /* white on it: 13.67 */
-  --color-on-primary: #ffffff;    /* on primary: 17.58 */
-  --color-border: #e6ded2;        /* decorative hairline only (1.26 bg) */
-  --color-border-strong: #8a8170; /* input/control boundary: 3.63 bg / 3.85 sf (>= 3:1) */
-  --color-focus: #5b4be0;         /* focus ring: 5.62 bg / 5.95 sf */
-  --color-success: #1d6f48;       /* 5.80 bg; on success-soft 5.37 */
-  --color-success-soft: #e5f3eb;
-  --color-warning: #8a5300;       /* 5.97 bg; on warning-soft 5.56 */
-  --color-warning-soft: #fbefd9;
-  --color-danger: #b3261e;        /* 6.17 bg; on danger-soft 5.50 */
-  --color-danger-soft: #fbe7e5;
-  --color-info: #3b5ba9;          /* "tip" level: 6.09 bg; on info-soft 5.45 */
-  --color-info-soft: #e7ecf8;
-  --color-scrim: rgb(11 15 36 / 0.48);
-  --wordmark-app: var(--color-accent); /* light: solid terracotta "APP" + text "erò" */
-  /* Score ring arc (the seal). Light: ochre -> terracotta, >= 3.28:1 on bg/sf/s2 (non-text 3:1). */
-  --seal-from: #b8741a;
-  --seal-to: #a8401f;
+  --color-bg: #fbf9ff;            /* lilac-white */
+  --color-surface: #ffffff;
+  --color-surface-2: #f3eeff;     /* wells, skeleton, chips */
+  --color-text: #23103a;          /* 16.65 bg / 17.40 sf / 15.32 s2 */
+  --color-text-2: #5b4a70;        /* 7.56 bg / 7.90 sf / 6.95 s2 / 5.55 on gold */
+  --color-accent: #6a2cff;        /* violet links: 5.88 bg / 6.15 sf / 5.41 s2 */
+  --color-accent-hover: #5a1fe6;  /* 7.2 bg */
+  --color-accent-soft: #eee6ff;   /* accent on it: 5.09 */
+  --color-primary: #6a2cff;       /* primary button */
+  --color-primary-hover: #5a1fe6; /* white on it: 7.57 */
+  --color-on-primary: #ffffff;    /* on primary: 6.15 */
+  --color-border: #e9e2f5;        /* decorative hairline only */
+  --color-border-strong: #8e80a6; /* control boundary: 3.47 bg / 3.63 sf (>= 3:1) */
+  --color-focus: #6a2cff;         /* 5.88 bg / 6.15 sf */
+  --color-success: #137a52;       /* 5.11 bg; on soft 4.74 */
+  --color-success-soft: #e3f6ec;
+  --color-warning: #8a5300;       /* 6.06 bg; on soft 5.61 */
+  --color-warning-soft: #fdf0d5;
+  --color-danger: #c0262d;        /* 5.65 bg; on soft 5.00 */
+  --color-danger-soft: #fde7e8;
+  --color-info: #2f5fc4;          /* 5.65 bg; on soft 5.06 */
+  --color-info-soft: #e6eefc;
+  --color-scrim: rgb(35 16 58 / 0.44);
+  --color-glass: rgb(255 255 255 / 0.82);   /* nav pill, app-card panel, try bar */
+  --color-glass-edge: rgb(255 255 255 / 0.9);
+  --wordmark-app: linear-gradient(90deg, #6a2cff, #a02cff); /* >= 5.9 on bg */
+  /* Score ring arc: violet -> raspberry, >= 4.06 on bg/sf/s2 (non-text 3:1 met) */
+  --seal-from: #6a2cff;
+  --seal-to: #d6336c;
+  --tint-mix: 34%;                /* app-card tint strength over white */
+  /* Page backdrop (body, top 60rem): soft pastel mesh */
+  --mesh:
+    radial-gradient(40% 50% at 12% 18%, #ffd3bc 0, transparent 70%),
+    radial-gradient(38% 46% at 88% 10%, #d9ccff 0, transparent 70%),
+    radial-gradient(36% 40% at 70% 70%, #b8f2dd 0, transparent 70%),
+    radial-gradient(30% 36% at 20% 80%, #fff1a6 0, transparent 70%);
 
   /* ---------- Typography ---------- */
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded Variable", "Unbounded", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
-  /* size / line-height pairs. Fluid only for display + h1. */
-  --text-xs: 0.75rem;   --leading-xs: 1rem;      /* 12/16 caption, legal */
+  /* size / line-height pairs (DM Sans unless noted). Fluid only for display + h1 + h2. */
+  --text-xs: 0.75rem;   --leading-xs: 1rem;      /* 12/16 caption */
   --text-sm: 0.875rem;  --leading-sm: 1.25rem;   /* 14/20 meta, labels */
-  --text-md: 1rem;      --leading-md: 1.5rem;    /* 16/24 body (min for body text) */
-  --text-lg: 1.125rem;  --leading-lg: 1.75rem;   /* 18/28 lead, descriptions */
-  --text-xl: 1.25rem;   --leading-xl: 1.75rem;   /* 20/28 h4, app name in rows */
-  --text-2xl: 1.5rem;   --leading-2xl: 2rem;     /* 24/32 h3 */
-  --text-3xl: 1.875rem; --leading-3xl: 2.25rem;  /* 30/36 h2 */
-  --text-4xl: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);    /* h1: 32 -> 44 */
-  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4rem);   /* hero: 40 -> 64, Fraunces */
-  --leading-tight: 1.1;
+  --text-md: 1rem;      --leading-md: 1.5rem;    /* 16/24 body */
+  --text-lg: 1.125rem;  --leading-lg: 1.75rem;   /* 18/28 lead */
+  --text-xl: 1.25rem;   --leading-xl: 1.75rem;   /* 20/28 Unbounded h4, card names */
+  --text-2xl: 1.5rem;   --leading-2xl: 1.9rem;   /* 24 Unbounded h3 */
+  --text-3xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem); --leading-3xl: 1.1; /* 26 -> 38 Unbounded h2 */
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);   /* 36 -> 68 Unbounded h1 (app name) */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);  /* 44 -> 96 Unbounded hero */
+  --leading-tight: 1.04;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
-  --weight-black: 800;          /* wordmark only */
-  --tracking-tight: -0.02em;    /* h1, h2, display */
-  --tracking-caps: 0.08em;      /* eyebrow labels, uppercase, text-xs/sm */
+  --weight-black: 800;            /* Unbounded display + wordmark */
+  --tracking-tight: -0.035em;     /* Unbounded h2/h3 */
+  --tracking-display: -0.045em;   /* Unbounded display/h1 */
+  --tracking-caps: 0.08em;        /* eyebrow */
 
   /* ---------- Spacing (4px grid) ---------- */
   --space-1: 0.25rem;  /* 4 */
@@ -95,104 +126,154 @@
   --space-7: 3rem;     /* 48 */
   --space-8: 4rem;     /* 64 */
   --space-9: 6rem;     /* 96 */
-  --gutter: var(--space-4);               /* 16 @360, 24 @md, 40 @xl (see below) */
+  --gutter: var(--space-4);               /* 16 @360, 24 @md, 40 @xl */
   --section-gap: var(--space-7);          /* 48 -> 64 @md -> 96 @xl */
   --content-max: 75rem;                   /* 1200 */
-  --prose-max: 40rem;                     /* 640, long text */
+  --prose-max: 40rem;
   --header-h: 3.5rem;                     /* 56 -> 64 @md */
-  --tap-min: 2.75rem;                     /* 44 px minimum target */
+  --tap-min: 2.75rem;                     /* 44 px */
 
-  /* ---------- Radii ---------- */
-  --radius-xs: 0.375rem;  /* 6  chips, inputs inner */
-  --radius-sm: 0.625rem;  /* 10 buttons small, inputs */
-  --radius-md: 0.875rem;  /* 14 cards */
-  --radius-lg: 1.25rem;   /* 20 sheets, hero card */
-  --radius-xl: 1.75rem;   /* 28 featured panel (matches banner) */
-  --radius-pill: 999px;   /* buttons, badges */
-  --radius-icon: 22.5%;   /* app icon squircle fallback, see base.css .app-icon */
+  /* ---------- Radii (soft, generous) ---------- */
+  --radius-xs: 0.5rem;    /* 8  code, small wells */
+  --radius-sm: 0.75rem;   /* 12 inputs, menu items */
+  --radius-md: 1.25rem;   /* 20 rows, tiles, findings, grades */
+  --radius-lg: 1.75rem;   /* 28 cards, sheets, panels */
+  --radius-xl: 2.25rem;   /* 36 app cards, featured, CTA band */
+  --radius-2xl: 2.75rem;  /* 44 app stage */
+  --radius-pill: 999px;
+  --radius-icon: 28%;     /* app icon squircle, see base.css .app-icon */
 
-  /* ---------- Shadows (warm-tinted, low) ---------- */
-  --shadow-1: 0 1px 2px rgb(23 18 63 / 0.06), 0 1px 1px rgb(23 18 63 / 0.04);
-  --shadow-2: 0 4px 12px rgb(23 18 63 / 0.08), 0 1px 3px rgb(23 18 63 / 0.06);
-  --shadow-3: 0 16px 40px rgb(23 18 63 / 0.14), 0 4px 12px rgb(23 18 63 / 0.08); /* sheets, dialogs */
-  --shadow-icon: 0 1px 2px rgb(23 18 63 / 0.10), inset 0 0 0 0.5px rgb(23 18 63 / 0.10);
+  /* ---------- Shadows and glows (violet-tinted) ---------- */
+  --shadow-1: 0 2px 6px rgb(73 40 140 / 0.06), 0 1px 1px rgb(35 16 58 / 0.04);
+  --shadow-2: 0 10px 30px rgb(73 40 140 / 0.10);
+  --shadow-3: 0 30px 60px rgb(73 40 140 / 0.16), 0 6px 16px rgb(35 16 58 / 0.08);
+  --shadow-float: 0 24px 40px rgb(35 16 58 / 0.18), inset 0 4px 0 rgb(255 255 255 / 0.6);
+  --shadow-icon: 0 2px 6px rgb(35 16 58 / 0.10), inset 0 0 0 0.5px rgb(35 16 58 / 0.10);
+  --glow-primary: 0 10px 24px rgb(106 44 255 / 0.35);
+  --glow-medal: 0 6px 14px rgb(226 164 0 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.12);
+  --gloss: inset 0 -3px 0 rgb(0 0 0 / 0.18), inset 0 2px 0 rgb(255 255 255 / 0.25); /* glossy button */
 
   /* ---------- Motion ---------- */
-  --dur-instant: 80ms;   /* press feedback */
-  --dur-fast: 140ms;     /* hover, color, focus */
-  --dur-base: 220ms;     /* toasts, tabs indicator, small reveals */
-  --dur-slow: 320ms;     /* sheet/dialog enter */
-  --dur-slower: 600ms;   /* score ring draw */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --dur-slower: 600ms;    /* ring draw, medal pop */
+  --dur-float: 6s;        /* floating icons/spheres, alternate */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);   /* enter */
-  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);    /* exit (use dur * 0.75) */
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* playful overshoot: buttons, medal, sticker */
 
   /* ---------- Focus ---------- */
-  --focus-width: 2px;
+  --focus-width: 3px;
   --focus-offset: 2px;
   --focus-ring: 0 0 0 var(--focus-offset) var(--color-bg), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--color-focus);
 
   /* ---------- Z-index ---------- */
+  --z-deco: -1;
   --z-header: 10;
+  --z-trybar: 20;
   --z-sheet: 50;
   --z-toast: 60;
 }
 
-/* ---------- Color: dark ---------- */
+/* ---------- Color: dark ("notte prugna": deep plum night, glowing pastels) ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg: #0b0f24;
-    --color-surface: #141936;
-    --color-surface-2: #1c2245;
-    --color-text: #f5f1ea;          /* 16.83 bg / 15.26 sf / 13.67 s2 */
-    --color-text-2: #b6b1cf;        /* 9.19 bg / 8.33 sf / 7.46 s2 */
-    --color-accent: #ff9a7a;        /* 9.17 bg / 8.31 sf / 7.44 s2 */
-    --color-accent-hover: #ffbda6;  /* 11.81 bg */
-    --color-accent-soft: #3a2028;   /* accent on it: 7.17 */
-    --color-primary: #ffd27a;       /* gold button */
-    --color-primary-hover: #ffe0a3; /* ink on it: 13.76 */
-    --color-on-primary: #17123f;    /* on primary: 12.35 */
-    --color-border: #2a3160;        /* decorative only */
-    --color-border-strong: #7a80ae; /* 4.99 bg / 4.52 sf */
-    --color-focus: #a99cff;         /* 8.02 bg / 7.27 sf */
-    --color-success: #5fd49f;       /* 10.29 bg; on soft 7.70 */
-    --color-success-soft: #12302a;
-    --color-warning: #ffc45c;       /* 12.01 bg; on soft 9.17 */
-    --color-warning-soft: #33280f;
-    --color-danger: #ff8f87;        /* 8.60 bg; on soft 7.16 */
-    --color-danger-soft: #3a1820;
-    --color-info: #9db6ff;          /* 9.54 bg; on soft 7.73 */
-    --color-info-soft: #18224a;
-    --color-scrim: rgb(0 0 0 / 0.6);
-    --wordmark-app: var(--brand-gradient);
-    --seal-from: #ffd27a;           /* 10.81+ on dark surfaces */
-    --seal-to: #ff7a59;             /* 6.00+ on dark surfaces */
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.45);
-    --shadow-3: 0 16px 40px rgb(0 0 0 / 0.55);
-    --shadow-icon: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+    color-scheme: dark;
+    --color-bg: #140a24;            /* "notte prugna": deep plum night */
+    --color-surface: #1f1236;       /* cards, sheets */
+    --color-surface-2: #2a1a47;     /* wells, skeleton, chips */
+    --color-text: #f6f0ff;          /* 17.14 bg / 15.71 sf / 14.08 s2 */
+    --color-text-2: #c4b5dd;        /* 10.01 bg / 9.18 sf / 8.23 s2 */
+    --color-accent: #b9a0ff;        /* glowing lilac links: 8.68 bg / 7.96 sf / 7.13 s2 */
+    --color-accent-hover: #d3c4ff;  /* 11.93 bg */
+    --color-accent-soft: #2e1c55;   /* accent on it: 6.75 */
+    --color-primary: #b9a0ff;       /* glowing lilac button */
+    --color-primary-hover: #c9b6ff; /* ink on it: 10.27 */
+    --color-on-primary: #1a0b2e;    /* on primary: 8.43 */
+    --color-border: #3a2960;        /* decorative only */
+    --color-border-strong: #7a6a9e; /* 3.99 bg / 3.66 sf (>= 3:1) */
+    --color-focus: #ffe27a;         /* lemon ring: 14.94 bg / 13.70 sf */
+    --color-success: #6ee7b7;       /* 12.54 bg; on soft 8.15 */
+    --color-success-soft: #173a33;
+    --color-warning: #ffc870;       /* 12.51 bg; on soft 9.05 */
+    --color-warning-soft: #3a2a12;
+    --color-danger: #ff9aa2;        /* 9.46 bg; on soft 7.47 */
+    --color-danger-soft: #3f1a2a;
+    --color-info: #9cc2ff;          /* 10.54 bg; on soft 8.09 */
+    --color-info-soft: #1c2550;
+    --color-scrim: rgb(8 3 16 / 0.66);
+    --color-glass: rgb(31 18 54 / 0.86);      /* nav pill, app-card panel, try bar (text >= 9:1 over any tint; 0.86 so text scrolling under the header does not show through) */
+    --color-glass-edge: rgb(255 255 255 / 0.10);
+    --wordmark-app: linear-gradient(90deg, #c9b6ff, #ffe27a);
+    /* Score ring arc: lilac -> lemon, >= 7:1 on dark surfaces */
+    --seal-from: #b9a0ff;
+    --seal-to: #ffe27a;
+    /* Pastels glow on the night: same hues, used as light sources (alpha) or as small solid accents */
+    --tint-mix: 26%;                /* app-card tint strength over --color-surface */
+    --mesh:
+      radial-gradient(40% 50% at 12% 18%, rgb(255 122 102 / 0.20) 0, transparent 70%),
+      radial-gradient(38% 46% at 88% 10%, rgb(140 100 255 / 0.30) 0, transparent 70%),
+      radial-gradient(36% 40% at 70% 70%, rgb(56 201 154 / 0.16) 0, transparent 70%),
+      radial-gradient(30% 36% at 20% 80%, rgb(245 197 24 / 0.12) 0, transparent 70%);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45);
+    --shadow-2: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-3: 0 30px 60px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    --shadow-float: 0 24px 44px rgb(0 0 0 / 0.55), 0 0 40px rgb(140 100 255 / 0.25);
+    --shadow-icon: 0 2px 6px rgb(0 0 0 / 0.5), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+    --glow-primary: 0 0 0 1px rgb(201 182 255 / 0.5), 0 10px 32px rgb(150 110 255 / 0.45);
+    --glow-medal: 0 0 24px rgb(255 212 71 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.14);
   }
 }
 
-/* Explicit override hook (not exposed in Phase 0 UI; system preference wins by default). */
+/* Explicit override hook (system preference wins by default). Keep identical to the block above. */
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #0b0f24; --color-surface: #141936; --color-surface-2: #1c2245;
-  --color-text: #f5f1ea; --color-text-2: #b6b1cf;
-  --color-accent: #ff9a7a; --color-accent-hover: #ffbda6; --color-accent-soft: #3a2028;
-  --color-primary: #ffd27a; --color-primary-hover: #ffe0a3; --color-on-primary: #17123f;
-  --color-border: #2a3160; --color-border-strong: #7a80ae; --color-focus: #a99cff;
-  --color-success: #5fd49f; --color-success-soft: #12302a;
-  --color-warning: #ffc45c; --color-warning-soft: #33280f;
-  --color-danger: #ff8f87; --color-danger-soft: #3a1820;
-  --color-info: #9db6ff; --color-info-soft: #18224a;
-  --color-scrim: rgb(0 0 0 / 0.6);
-  --wordmark-app: var(--brand-gradient);
-  --seal-from: #ffd27a; --seal-to: #ff7a59;
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.45);
-  --shadow-3: 0 16px 40px rgb(0 0 0 / 0.55);
-  --shadow-icon: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 0 0 0.5px rgb(255 255 255 / 0.12);
+    color-scheme: dark;
+    --color-bg: #140a24;            /* "notte prugna": deep plum night */
+    --color-surface: #1f1236;       /* cards, sheets */
+    --color-surface-2: #2a1a47;     /* wells, skeleton, chips */
+    --color-text: #f6f0ff;          /* 17.14 bg / 15.71 sf / 14.08 s2 */
+    --color-text-2: #c4b5dd;        /* 10.01 bg / 9.18 sf / 8.23 s2 */
+    --color-accent: #b9a0ff;        /* glowing lilac links: 8.68 bg / 7.96 sf / 7.13 s2 */
+    --color-accent-hover: #d3c4ff;  /* 11.93 bg */
+    --color-accent-soft: #2e1c55;   /* accent on it: 6.75 */
+    --color-primary: #b9a0ff;       /* glowing lilac button */
+    --color-primary-hover: #c9b6ff; /* ink on it: 10.27 */
+    --color-on-primary: #1a0b2e;    /* on primary: 8.43 */
+    --color-border: #3a2960;        /* decorative only */
+    --color-border-strong: #7a6a9e; /* 3.99 bg / 3.66 sf (>= 3:1) */
+    --color-focus: #ffe27a;         /* lemon ring: 14.94 bg / 13.70 sf */
+    --color-success: #6ee7b7;       /* 12.54 bg; on soft 8.15 */
+    --color-success-soft: #173a33;
+    --color-warning: #ffc870;       /* 12.51 bg; on soft 9.05 */
+    --color-warning-soft: #3a2a12;
+    --color-danger: #ff9aa2;        /* 9.46 bg; on soft 7.47 */
+    --color-danger-soft: #3f1a2a;
+    --color-info: #9cc2ff;          /* 10.54 bg; on soft 8.09 */
+    --color-info-soft: #1c2550;
+    --color-scrim: rgb(8 3 16 / 0.66);
+    --color-glass: rgb(31 18 54 / 0.86);      /* nav pill, app-card panel, try bar (text >= 9:1 over any tint; 0.86 so text scrolling under the header does not show through) */
+    --color-glass-edge: rgb(255 255 255 / 0.10);
+    --wordmark-app: linear-gradient(90deg, #c9b6ff, #ffe27a);
+    /* Score ring arc: lilac -> lemon, >= 7:1 on dark surfaces */
+    --seal-from: #b9a0ff;
+    --seal-to: #ffe27a;
+    /* Pastels glow on the night: same hues, used as light sources (alpha) or as small solid accents */
+    --tint-mix: 26%;                /* app-card tint strength over --color-surface */
+    --mesh:
+      radial-gradient(40% 50% at 12% 18%, rgb(255 122 102 / 0.20) 0, transparent 70%),
+      radial-gradient(38% 46% at 88% 10%, rgb(140 100 255 / 0.30) 0, transparent 70%),
+      radial-gradient(36% 40% at 70% 70%, rgb(56 201 154 / 0.16) 0, transparent 70%),
+      radial-gradient(30% 36% at 20% 80%, rgb(245 197 24 / 0.12) 0, transparent 70%);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45);
+    --shadow-2: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-3: 0 30px 60px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    --shadow-float: 0 24px 44px rgb(0 0 0 / 0.55), 0 0 40px rgb(140 100 255 / 0.25);
+    --shadow-icon: 0 2px 6px rgb(0 0 0 / 0.5), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+    --glow-primary: 0 0 0 1px rgb(201 182 255 / 0.5), 0 10px 32px rgb(150 110 255 / 0.45);
+    --glow-medal: 0 0 24px rgb(255 212 71 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.14);
 }
 :root[data-theme="light"] { color-scheme: light; }
 
@@ -210,5 +291,6 @@
     --dur-base: 1ms;
     --dur-slow: 1ms;
     --dur-slower: 1ms;
+    --ease-spring: var(--ease-standard);
   }
 }

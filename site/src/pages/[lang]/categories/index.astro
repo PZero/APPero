@@ -20,7 +20,7 @@ const waiting = top.filter((c) => countOf(c.id) === 0);
 ---
 <Layout lang={lang} path="categories/" title={t(lang, 'cats.title')} description={t(lang, 'meta.categories.desc')} active="categories">
   <div class="container page">
-    <h1>{t(lang, 'cats.title')}</h1>
+    <h1 class="h1">{t(lang, 'cats.title')}</h1>
     {withApps.length === 0 && <p class="lead">{t(lang, 'cats.soon')}</p>}
     {withApps.length > 0 && (
       <section class="section-s" aria-labelledby="with-h">
@@ -30,23 +30,17 @@ const waiting = top.filter((c) => countOf(c.id) === 0);
     )}
     <section class="section-s" aria-labelledby="wait-h">
       <h2 id="wait-h" class="h3">{t(lang, 'cats.waiting')}</h2>
-      <ul role="list" class="grid grid--links">
-        {waiting.map((c) => (
-          <li><a class="link-plain wl" href={url(lang, `categories/${c.id}/`)}><Icon name={categoryIcon(c.id)} size={20} /><span>{c.name[lang]}</span></a></li>
-        ))}
-      </ul>
+      <div class="chips">
+        {waiting.map((c) => <a class="chip chip--quiet" href={url(lang, `categories/${c.id}/`)}><Icon name={categoryIcon(c.id)} size={18} />{c.name[lang]}</a>)}
+      </div>
     </section>
   </div>
 </Layout>
 <style>
-  .page { padding-block-start: var(--space-6); }
+  .page { padding-block-start: var(--space-7); }
   .section-s { margin-block-start: var(--space-6); }
   .section-s h2 { margin-bottom: var(--space-4); }
-  .grid { display: grid; gap: var(--space-3); }
-  .grid--cards { grid-template-columns: 1fr; }
-  .grid--links { grid-template-columns: 1fr; gap: 0; }
-  .wl { display: flex; align-items: center; gap: var(--space-3); min-block-size: var(--tap-min); color: var(--color-text-2); }
-  @media (hover: hover) and (pointer: fine) { .wl:hover { color: var(--color-text); } }
-  @media (min-width: 48rem) { .grid--cards { grid-template-columns: repeat(2, 1fr); } .grid--links { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 80rem) { .grid--cards { grid-template-columns: repeat(3, 1fr); } .grid--links { grid-template-columns: repeat(4, 1fr); } }
+  .grid--cards { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .grid--cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 80rem) { .grid--cards { grid-template-columns: repeat(3, 1fr); } }
 </style>

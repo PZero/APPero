@@ -32,22 +32,27 @@ const levels = [
 const areasNow = ['reachability', 'installability', 'serviceWorker', 'listing'];
 const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'privacy', 'compatibility'];
 ---
-<Layout lang={lang} path="developers/" title={k('dev.meta.title')} description={k('dev.meta.desc')}>
+<Layout cta={false} lang={lang} path="developers/" title={k('dev.meta.title')} description={k('dev.meta.desc')}>
   <div class="container dev">
     <section class="hero">
-      <p class="eyebrow">{k('dev.eyebrow')}</p>
-      <h1 class="display hero__title">{k('dev.title1')} <em class="serif-italic hero__em">{k('dev.title2')}</em></h1>
+      <div class="deco deco--visible" aria-hidden="true">
+        <span class="medal medal--xl hero__medal floaty"><span class="medal__disc">100</span></span>
+        <span class="sphere sphere--coral floaty hs1" style="--s:56px"></span>
+        <span class="sphere sphere--mint floaty hs2" style="--s:34px"></span>
+      </div>
+      <p><span class="sticker">{k('dev.eyebrow')}</span></p>
+      <h1 class="display hero__title">{k('dev.title1')} <em>{k('dev.title2')}</em></h1>
       <p class="lead hero__lead">{k('dev.lead')}</p>
       <div class="cluster hero__actions">
-        <Button href="#steps" {lang}>{k('dev.cta')}</Button>
+        <Button size="lg" href="#steps" {lang}>{k('dev.cta')}</Button>
         <a class="hero__link" href="#how-we-score">{k('dev.cta2')}</a>
       </div>
     </section>
 
     <ul role="list" class="offers">
       {offers.map((o) => (
-        <li class="offer">
-          <span class="offer__ico"><Icon name={o.icon} size={22} /></span>
+        <li class="offer soft-card">
+          <span class="offer__ico" style={`background: var(--pastel-${['lilac', 'lemon', 'mint'][o.n - 1]})`}><Icon name={o.icon} size={22} /></span>
           <h2 class="offer__t">{k(`dev.offer${o.n}.t`)}</h2>
           <p class="meta">{k(`dev.offer${o.n}.d`)}</p>
         </li>
@@ -56,19 +61,17 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
 
     <section id="steps" class="section split" aria-labelledby="steps-h">
       <header class="split__head">
-        <h2 id="steps-h" class="sec-h serif">{k('dev.steps.h')}</h2>
+        <h2 id="steps-h" class="sec-h">{k('dev.steps.h')}</h2>
         <p class="lead">{k('dev.steps.lead')}</p>
       </header>
       <div>
         <ol role="list" class="steps">
           {steps.map((i) => (
-            <li class="step">
-              <span class="step__n serif-italic" aria-hidden="true">{i}</span>
-              <div class="step__body">
-                <h3 class="step__t" set:html={codeify(k(`dev.step${i}.t`))} />
-                <p class="step__d" set:html={codeify(k(`dev.step${i}.d`))} />
-              </div>
-              <p class="step__w caption">{k(`dev.step${i}.w`)}</p>
+            <li class="step-card step">
+              <span class="step-card__n" aria-hidden="true">{i}</span>
+              <h3 class="step-card__t step__t" set:html={codeify(k(`dev.step${i}.t`))} />
+              <p class="step-card__d step__d" set:html={codeify(k(`dev.step${i}.d`))} />
+              <p class="step__w"><span class="tag tag--glass">{k(`dev.step${i}.w`)}</span></p>
             </li>
           ))}
         </ol>
@@ -78,7 +81,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
 
     <section class="section ai" aria-labelledby="ai-h">
       <div class="ai__text">
-        <h2 id="ai-h" class="ai__h serif">{k('dev.ai.h')}</h2>
+        <h2 id="ai-h" class="ai__h">{k('dev.ai.h')}</h2>
         <p class="ai__d">{k('dev.ai.d')}</p>
       </div>
       <div class="ai__box" data-copy-root>
@@ -90,15 +93,15 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
     </section>
 
     <section class="section" aria-labelledby="paths-h">
-      <h2 id="paths-h" class="sec-h serif">{k('dev.paths.h')}</h2>
+      <h2 id="paths-h" class="sec-h">{k('dev.paths.h')}</h2>
       <div class="paths">
-        <article class="path">
+        <article class="path soft-card">
           <span class="path__ico"><Icon name="plus" size={22} /></span>
           <h3 class="h4">{k('dev.path1.t')}</h3>
           <p class="meta path__d" set:html={codeify(k('dev.path1.d'))} />
           <Button variant="secondary" href={STARTER_URL} external {lang}>{k('dev.path1.cta')}</Button>
         </article>
-        <article class="path">
+        <article class="path soft-card">
           <span class="path__ico"><Icon name="wrench" size={22} /></span>
           <h3 class="h4">{k('dev.path2.t')}</h3>
           <p class="meta path__d">{k('dev.path2.d')}</p>
@@ -109,7 +112,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
 
     <section id="how-we-score" class="section split" aria-labelledby="score-h">
       <header class="split__head">
-        <h2 id="score-h" class="sec-h serif">{k('dev.score.h')}</h2>
+        <h2 id="score-h" class="sec-h">{k('dev.score.h')}</h2>
         <p class="lead">{k('dev.score.lead')}</p>
       </header>
       <div class="score">
@@ -117,7 +120,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
           <h3 class="sub-h">{k('dev.score.levels')}</h3>
           <ul role="list" class="levels">
             {levels.map((l) => (
-              <li class={`level level--${l.id}`}>
+              <li class={`level soft-card level--${l.id}`}>
                 <span class="level__ico"><Icon name={l.icon} size={20} /></span>
                 <div><p class="level__t">{k(`level.${l.id}`)}</p><p class="meta">{k(`dev.level.${l.id}.d`)}</p></div>
               </li>
@@ -140,7 +143,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
 
     <section id="guide" class="section guide-sec" aria-labelledby="guide-h">
       <header class="guide-head">
-        <h2 id="guide-h" class="sec-h serif">{k('dev.guide.h')}</h2>
+        <h2 id="guide-h" class="sec-h">{k('dev.guide.h')}</h2>
         {lang === 'it' && <p class="guide-note"><Icon name="globe" size={18} /> <span>{k('dev.guide.note')}</span></p>}
         <div class="md-link meta" data-copy-root>
           <span>{k('dev.guide.md')}</span>
@@ -194,36 +197,39 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
 
 <style>
   .dev { --split-gap: var(--space-5); }
-  .hero { padding-block-start: var(--space-7); max-inline-size: 47.5rem; }
-  .hero__title { margin-block: var(--space-3) var(--space-4); }
-  .hero__em { color: var(--color-accent); font-weight: 500; }
+  .hero { position: relative; isolation: isolate; padding-block-start: var(--space-8); max-inline-size: 47.5rem; }
+  .hero__title { margin-block: var(--space-4); }
+  .hero__medal { position: absolute; display: none; inset-block-start: 5rem; inset-inline-end: -14rem; transform: rotate(8deg); }
+  .hs1 { position: absolute; inset-block-start: 3.5rem; inset-inline-end: 4%; }
+  .hs2 { position: absolute; inset-block-start: 9rem; inset-inline-end: 22%; }
   .hero__actions { margin-block-start: var(--space-5); --cluster: var(--space-5); }
   .hero__link { display: inline-flex; align-items: center; min-block-size: var(--tap-min); font-weight: var(--weight-medium); }
 
-  .sec-h { font-size: var(--text-3xl); line-height: var(--leading-3xl); letter-spacing: -0.01em; margin-bottom: var(--space-3); }
+  .sec-h { font-size: var(--text-3xl); line-height: var(--leading-3xl); letter-spacing: var(--tracking-tight); margin-bottom: var(--space-3); }
   .sub-h { font-size: var(--text-md); line-height: var(--leading-md); font-weight: var(--weight-semibold); margin-bottom: var(--space-3); }
   .step__t :global(code), .step__d :global(code), .path__d :global(code) { font-size: 0.9em; padding: 0.05em 0.35em; border-radius: var(--radius-xs); background: var(--color-surface-2); }
   [id], .guide :global([id]) { scroll-margin-block-start: calc(var(--header-h) + var(--space-4)); }
 
   /* Offer: three quiet promises under the hero. */
-  .offers { display: grid; gap: var(--space-5); margin-block-start: var(--space-7); padding-block-start: var(--space-6); border-block-start: 1px solid var(--color-border); }
+  .offers { display: grid; gap: var(--space-4); margin-block-start: var(--space-7); }
   .offer { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-4); row-gap: var(--space-1); }
   .offer > :not(.offer__ico) { grid-column: 2; }
-  .offer__ico, .path__ico { grid-row: span 2; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--radius-sm); background: var(--color-accent-soft); color: var(--color-accent); }
-  .offer__t { font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .offer__ico, .path__ico { grid-row: span 2; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 1rem; color: var(--brand-ink); }
+  .path__ico { background: var(--pastel-lilac); }
+  .offer__t { font-family: var(--font-display); font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: var(--weight-bold); letter-spacing: -0.02em; }
 
   /* Split sections: heading column + content column from 1280. */
   .split { display: grid; gap: var(--split-gap); }
   .split__head .lead { max-inline-size: 34rem; }
 
-  /* Steps: a numbered ladder with a hairline spine. */
-  .steps { display: grid; }
-  .step { position: relative; display: grid; grid-template-columns: 2.75rem 1fr; column-gap: var(--space-4); padding-block: var(--space-4); }
-  .step + .step { border-block-start: 1px solid var(--color-border); }
-  .step__n { font-size: 2.25rem; line-height: 1; color: var(--color-accent); text-align: center; padding-block-start: 0.1rem; }
-  .step__t { font-size: var(--text-xl); line-height: var(--leading-xl); font-weight: var(--weight-semibold); letter-spacing: 0; }
-  .step__d { margin-block-start: var(--space-1); color: var(--color-text-2); }
-  .step__w { grid-column: 2; margin-block-start: var(--space-2); justify-self: start; align-self: start; white-space: nowrap; padding: 0.125rem var(--space-2); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--color-border-strong); font-weight: var(--weight-medium); }
+  /* Steps: step cards stacked, tag under the text. */
+  .steps { display: grid; gap: var(--space-3); }
+  .step { grid-template-columns: auto minmax(0, 1fr); }
+  .step .step-card__n { grid-row: span 3; }
+  .step__t { font-size: var(--text-lg); }
+  .step__d { margin-block-start: var(--space-1); }
+  .step__w { grid-column: 2; margin-block-start: var(--space-2); justify-self: start; }
+  .step__w .tag { box-shadow: inset 0 0 0 1px var(--color-border-strong); }
   .next { display: flex; gap: var(--space-2); align-items: flex-start; margin-block-start: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-success-soft); color: var(--color-success); font-weight: var(--weight-medium); }
   .next :global(.i) { flex: none; margin-block-start: 0.0625rem; }
 
@@ -242,7 +248,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
 
   /* Two paths. */
   .paths { display: grid; gap: var(--space-4); }
-  .path { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-4); row-gap: var(--space-2); align-content: start; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-1); }
+  .path { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-4); row-gap: var(--space-2); align-content: start; padding: var(--space-5); border-radius: var(--radius-lg); }
   .path > :not(.path__ico) { grid-column: 2; }
   .path__ico { grid-row: span 2; }
   .path :global(.btn) { justify-self: start; margin-block-start: var(--space-3); }
@@ -250,7 +256,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   /* Scoring. */
   .score { display: grid; gap: var(--space-6); }
   .levels { display: grid; gap: var(--space-3); }
-  .level { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+  .level { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); }
   .level__ico { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 50%; }
   .level__t { font-weight: var(--weight-semibold); }
   .level--blocking .level__ico { background: var(--color-danger-soft); color: var(--color-danger); }
@@ -261,7 +267,7 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .areas__h:not(:first-child) { margin-block-start: var(--space-2); }
   .area-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .area-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0.25rem 0.75rem; border-radius: var(--radius-pill); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-medium); background: var(--color-success-soft); color: var(--color-success); }
-  .area-chip--soon { background: transparent; color: var(--color-text-2); border: 1px dashed var(--color-border-strong); } /* dashed: "not yet", and not mistaken for a button */
+  .area-chip--soon { background: transparent; color: var(--color-text-2); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
   .honest { margin-block-start: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-border-strong); }
 
   /* Guide. */
@@ -276,12 +282,12 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .toc ol { display: grid; counter-reset: toc; }
   .toc li { counter-increment: toc; }
   .toc a { display: flex; gap: var(--space-2); align-items: baseline; min-block-size: var(--tap-min); padding-block: 0.625rem; color: var(--color-text); text-decoration: none; font-size: var(--text-sm); line-height: var(--leading-sm); }
-  .toc a::before { content: counter(toc); flex: none; inline-size: 1.25rem; font-family: var(--font-display); font-style: italic; color: var(--color-accent); }
+  .toc a::before { content: counter(toc); flex: none; inline-size: 1.5rem; block-size: 1.5rem; display: grid; place-items: center; border-radius: 50%; font-family: var(--font-display); font-weight: var(--weight-black); font-size: var(--text-xs); background: var(--pastel-lilac); color: var(--brand-ink); }
   @media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--color-accent); } }
 
   .guide { min-inline-size: 0; max-inline-size: 45rem; font-size: var(--text-md); line-height: 1.65; }
   .guide :global(> * + *) { margin-block-start: var(--space-4); }
-  .guide :global(h3) { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); line-height: var(--leading-2xl); letter-spacing: -0.01em; margin-block-start: var(--space-8); }
+  .guide :global(h3) { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-2xl); line-height: var(--leading-2xl); letter-spacing: -0.03em; margin-block-start: var(--space-8); }
   .guide :global(h3:first-of-type) { margin-block-start: var(--space-6); }
   .guide :global(h4) { font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: var(--weight-semibold); margin-block-start: var(--space-6); }
   .guide :global(h3 + *), .guide :global(h4 + *) { margin-block-start: var(--space-3); }
@@ -326,14 +332,14 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
     .offer { display: block; }
     .offer__ico { margin-bottom: var(--space-3); }
     .offer__t { margin-bottom: var(--space-1); }
-    .step { grid-template-columns: 3.5rem 1fr auto; padding-block: var(--space-5); }
-    .step__n { font-size: 2.75rem; }
-    .step__w { grid-column: 3; grid-row: 1; margin: 0.2rem 0 0 var(--space-4); }
+    .step { display: grid; padding: var(--space-4) var(--space-5); }
+    .step .step-card__n { inline-size: 3.25rem; block-size: 3.25rem; border-radius: 1.125rem; font-size: var(--text-xl); margin: 0; }
     .ai { grid-template-columns: 1fr 1.2fr; align-items: center; padding: var(--space-7) var(--space-6); }
     .paths { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
     .path { padding: var(--space-6); }
     .score { grid-template-columns: 1fr 1fr; }
   }
+  @media (min-width: 64rem) { .hero__medal { display: inline-flex; } }
   @media (min-width: 80rem) {
     .split { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); column-gap: var(--space-9); }
     .split__head { position: sticky; inset-block-start: calc(var(--header-h) + var(--space-6)); align-self: start; }

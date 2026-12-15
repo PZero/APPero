@@ -4,31 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF9FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140A24" media="(prefers-color-scheme: dark)">
 <title>Offline · APPerò</title>
 <style>
-  :root { color-scheme: light dark; --bg:#fbf8f3; --text:#17123f; --muted:#57536b; --accent:#a8401f; --primary:#17123f; --on:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0b0f24; --text:#f5f1ea; --muted:#b6b1cf; --accent:#ff9a7a; --primary:#ffd27a; --on:#17123f; } }
+  :root { color-scheme: light dark; --bg:#FBF9FF; --text:#1A0B2E; --muted:#5B4A70; --primary:#6A2CFF; --on:#fff; --soft:#EFE8FF; --soft-text:#1A0B2E;
+    --mesh: radial-gradient(60% 50% at 12% 0%, #e3d8ff 0, transparent 70%), radial-gradient(50% 40% at 100% 10%, #fff1a6 0, transparent 65%), radial-gradient(50% 50% at 90% 90%, #b8f2dd 0, transparent 70%), radial-gradient(50% 40% at 0% 100%, #ffd3bc 0, transparent 70%); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#140A24; --text:#F6F0FF; --muted:#C4B5DD; --primary:#CBB8FF; --on:#1A0B2E; --soft:#2A1647; --soft-text:#F6F0FF;
+    --mesh: radial-gradient(60% 50% at 12% 0%, rgb(106 44 255 / .35) 0, transparent 70%), radial-gradient(50% 40% at 100% 10%, rgb(245 197 24 / .12) 0, transparent 65%), radial-gradient(50% 50% at 90% 90%, rgb(56 201 154 / .14) 0, transparent 70%), radial-gradient(50% 40% at 0% 100%, rgb(255 107 90 / .14) 0, transparent 70%); } }
   * { box-sizing: border-box; margin: 0; }
-  body { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text); font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+  body { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--mesh), var(--bg); color: var(--text); font: 16px/1.5 "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
   main { max-width: 26rem; display: grid; gap: 16px; justify-items: center; }
-  .wm { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); } .wm b { color: var(--accent); }
-  svg { color: var(--muted); }
-  h1 { font-family: "Fraunces Variable", ui-serif, Georgia, serif; font-weight: 500; font-size: 1.875rem; line-height: 1.2; }
+  .wm { display: inline-flex; align-items: center; font-family: "Unbounded Variable", system-ui, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.04em; color: var(--text); }
+  .wm::before { content: ""; width: 26px; height: 26px; margin-right: 7px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0, #b89cff 22%, #6a2cff 70%, #3f12b0 100%); box-shadow: 0 4px 10px rgb(106 44 255 / .4); }
+  .wm b { color: var(--primary); }
+  .art { position: relative; width: 150px; height: 84px; margin: 8px 0; }
+  .art i { position: absolute; border-radius: 50%; }
+  .art i:nth-child(1) { width: 60px; height: 60px; left: 10px; top: 14px; background: radial-gradient(circle at 32% 28%, #fff 0, #b89cff 22%, #6a2cff 70%, #3f12b0 100%); box-shadow: 0 14px 26px rgb(106 44 255 / .3); }
+  .art i:nth-child(2) { width: 38px; height: 38px; left: 78px; top: 0; background: radial-gradient(circle at 30% 28%, #fff 0, #fff2a8 30%, #f5c518 80%); box-shadow: 0 10px 20px rgb(245 197 24 / .35); }
+  .art i:nth-child(3) { width: 48px; height: 48px; left: 92px; top: 34px; background: radial-gradient(circle at 30% 28%, #fff 0, #ffb4a6 28%, #ff6b5a 75%, #d94a3a 100%); box-shadow: 0 12px 24px rgb(255 107 90 / .3); }
+  h1 { font-family: "Unbounded Variable", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: 1.75rem; line-height: 1.15; }
   p { color: var(--muted); }
-  button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
-  button.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--muted); }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on); font: inherit; font-weight: 700; cursor: pointer; }
+  button.ghost { background: var(--soft); color: var(--soft-text); }
+  button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
   hr { width: 48px; border: 0; border-top: 1px solid var(--muted); opacity: .4; }
 </style>
 </head>
 <body>
 <main>
   <p class="wm"><b>APP</b>erò</p>
-  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>
+  <div class="art" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1 lang="it">Sei offline.</h1>
   <p lang="it">Le pagine che hai già visto restano disponibili. Le app si aprono quando torna la rete.</p>
   <hr>
-  <h1 lang="en" style="font-size:1.5rem">You're offline.</h1>
+  <h1 lang="en" style="font-size:1.25rem">You're offline.</h1>
   <p lang="en">Pages you've already seen stay available. Apps open when you're back online.</p>
   <button type="button" onclick="location.reload()">Riprova · Try again</button>
   <button type="button" class="ghost" onclick="history.length > 1 ? history.back() : (location.href = './')">Torna indietro · Go back</button>

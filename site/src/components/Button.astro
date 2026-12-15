@@ -4,7 +4,7 @@ import { t } from '../i18n';
 import type { Lang } from '../data/types';
 interface Props {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-  size?: 'md' | 'sm';
+  size?: 'md' | 'sm' | 'lg';
   href?: string;
   external?: boolean;
   icon?: string;
@@ -19,7 +19,7 @@ interface Props {
   [key: string]: unknown;
 }
 const { variant = 'primary', size = 'md', href, external, icon, iconOnly, label, fullWidth, loading, disabled, lang = 'it', class: cls = '', onDark, ...rest } = Astro.props;
-const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', iconOnly && 'btn--icon', fullWidth && 'btn--full', onDark && (variant === 'ghost' ? 'btn--ghost-on-dark' : 'btn--on-dark'), cls];
+const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', size === 'lg' && 'btn--lg', iconOnly && 'btn--icon', fullWidth && 'btn--full', onDark && (variant === 'ghost' ? 'btn--ghost-on-dark' : 'btn--on-dark'), cls];
 const Tag = href ? 'a' : 'button';
 const attrs: Record<string, unknown> = { ...rest };
 if (href) { attrs.href = href; if (external) { attrs.target = '_blank'; attrs.rel = 'noopener'; } }

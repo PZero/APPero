@@ -47,3 +47,15 @@ export function miniMarkdown(src: string): string {
 }
 
 export { t };
+
+/** Returns the colour only if it is a plain #rgb / #rrggbb hex (it ends up in an inline style). */
+export function validTint(c?: string): string | undefined {
+  return c && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : undefined;
+}
+
+const MOODS: Record<string, string> = {
+  games: 'violet', entertainment: 'violet', 'health-fitness': 'mint', medical: 'mint', productivity: 'lemon', business: 'lemon',
+  finance: 'lemon', 'food-drink': 'coral', education: 'sky', books: 'sky', kids: 'sky',
+};
+/** Sphere colour for a category dot (one colour per macro area, "peach" for the rest). */
+export const moodOf = (id: string): string => MOODS[id] ?? 'peach';
