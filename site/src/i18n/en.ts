@@ -87,6 +87,7 @@ export const en: Record<keyof typeof it, string> = {
   'app.more': 'More',
   'app.less': 'Less',
   'app.onlyIn': 'Only available in {lang}',
+  'app.langTag': 'In {lang}',
   'app.curator': 'Why it wowed us',
   'app.whatsnew': 'What\'s new',
   'app.versionAgo': 'Version {tag} · {when}',

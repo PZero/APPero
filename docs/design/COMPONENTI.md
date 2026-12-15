@@ -37,6 +37,7 @@ Nuovo componente `AppCard.astro`. Props: `app`, `lang`, `category?`, `showShot` 
 ```
 - **Tinta**: `--app-tint` = `listing.themeColor` se è un esadecimale valido `#rgb`/`#rrggbb` (validare al build con regex, altrimenti niente stile inline → fallback `--pastel-lilac`). Il CSS mescola la tinta col bianco (34%) di giorno e con la superficie prugna (26%) di notte (`color-mix(in oklab)`): qualunque colore, anche nerissimo o fluo, diventa un pastello. Il testo sta **solo** sul pannello di vetro (`--color-glass`): chiaro ≥ 15:1, scuro ≥ 9:1.
 - Schermata: prima `narrow`, ruotata ±4° (alternata), cornice bianca 5 px; se manca la card resta tinta con il pannello in basso e `app-card--compact`.
+- **Lingua dell'app**: se l'app non è disponibile nella lingua della pagina (`listing.languages`), tag `tag--glass app-card__tag` in alto a sinistra "In inglese" / "In Italian" (`app.langTag`); il sottotitolo in lingua diversa resta marcato con `lang`. Stessa informazione come `caption` nella App row.
 - Due target: il nome è un link "stirato" su tutto il pannello (pagina app), "Provala" è un pulsante separato sopra (apre l'app). Focus visibile sull'intera card.
 - Griglia `.app-cards`: 1 colonna < 768, 2 da 768, 3 da 1024. Altezza minima 384–416 px.
 
@@ -44,7 +45,7 @@ Nuovo componente `AppCard.astro`. Props: `app`, `lang`, `category?`, `showShot` 
 Markup in `pages/[lang]/app/[slug].astro`, vedi PAGINE §6. Classi: `.stage` (con `--app-tint`), `.stage__l`, `.stage__icon` (sull'`img.app-icon`), `.stage__sub`, `.stage__meta`, `.stage__r`, `.stage__shot` (max 2), `.bubble.stage__bubble`.
 
 ## Try bar ("Provala" fissa su mobile) [nuovo]
-`<div class="try-bar">` **dentro** `<main>`, come ultimo figlio (il CSS aggiunge spazio in fondo al main con `:has`). Contiene icona 44, `p.try-bar__t` (nome + `<span>` "Voto 96 · Da applauso"), `btn btn--primary` "Provala" esterno. Visibile solo < 768 px, sopra la tab bar, vetro sfocato. Ha `role="region"` con `aria-label` = nome app; è un duplicato visivo, quindi il pulsante ha lo stesso testo accessibile del primario in testata.
+`<div class="try-bar">` **dentro** `<main>`, come ultimo figlio (il CSS aggiunge spazio in fondo al main con `:has`). Contiene icona 44, `p.try-bar__t` (nome + `<span>` "Voto 96 · Da applauso"), `btn btn--primary` "Provala" esterno. Visibile solo < 768 px, sopra la tab bar, vetro sfocato, e solo dopo che "Provala ora" della testata è uscito dallo schermo (`.is-on` da `client/app-page.ts`, IntersectionObserver; senza JS sempre visibile). Ha `role="region"` con `aria-label` = nome app; è un duplicato visivo, quindi il pulsante ha lo stesso testo accessibile del primario in testata.
 
 ## Decorazioni [nuovo]
 - `.deco` contenitore assoluto `aria-hidden="true"` dietro al contenuto (`z-index:-1`, `overflow:hidden`; `.deco--visible` per farle uscire). Il genitore deve avere `position:relative; isolation:isolate`.

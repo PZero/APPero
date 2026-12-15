@@ -2,7 +2,7 @@
 import AppIcon from './AppIcon.astro';
 import Medal from './Medal.astro';
 import Button from './Button.astro';
-import { t } from '../i18n';
+import { t, LANG_NAME_IN } from '../i18n';
 import { url } from '../lib/routes';
 import { pickLocalized, validTint } from '../lib/format';
 import type { AppDoc, Category, Lang } from '../data/types';
@@ -11,10 +11,13 @@ const { app, lang, category, showShot = true, compact = false, wide = false } = 
 const l = app.listing;
 const sub = pickLocalized(lang, l.subtitle);
 const tint = validTint(l.themeColor);
+// The app itself is not in the page language (e.g. an English-only app on the Italian store): say so, honestly.
+const otherLang = l.languages.length > 0 && !l.languages.includes(lang) ? (l.languages.includes('en') ? 'en' : l.languages.includes('it') ? 'it' : '') : '';
 const shot = showShot && !compact ? (l.screenshots.find((s) => s.formFactor === 'narrow') ?? l.screenshots[0]) : undefined;
 ---
 <li class:list={['app-card', (compact || !shot) && 'app-card--compact', wide && 'app-card--wide']} style={tint ? `--app-tint:${tint}` : undefined}>
   {category && <span class="tag tag--glass app-card__cat">{category.name[lang]}</span>}
+  {otherLang && <span class="tag tag--glass app-card__tag">{t(lang, 'app.langTag', { lang: LANG_NAME_IN[lang][otherLang as Lang] })}</span>}
   {shot && <img class="app-card__shot" src={shot.url} width={shot.width} height={shot.height} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
   <div class="app-card__panel">
     <AppIcon src={l.iconUrl} size={56} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />

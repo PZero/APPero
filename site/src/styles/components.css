@@ -348,6 +348,7 @@ body:has(.try-bar) .toast-region { inset-block-end: calc(4rem + 5.5rem + env(saf
   box-shadow: 0 20px 50px rgb(73 40 140 / 0.10);
 }
 .app-card--compact { min-block-size: 0; }
+.app-card--compact:has(.app-card__cat, .app-card__tag) { padding-block-start: 3.5rem; } /* room for the tags above the panel */
 .app-card__cat { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); z-index: 2; }
 .app-card__tag { position: absolute; inset-block-start: var(--space-4); inset-inline-start: var(--space-4); z-index: 2; }
 .app-card__shot { position: absolute; z-index: -1; inset-block-start: 2rem; inset-inline-start: 50%; inline-size: 48%; block-size: auto; transform: translateX(-50%) rotate(-4deg); border-radius: 1.5rem; border: 5px solid #fff; box-shadow: 0 30px 50px rgb(35 16 58 / 0.25); pointer-events: none; }
@@ -369,7 +370,7 @@ body:has(.try-bar) .toast-region { inset-block-end: calc(4rem + 5.5rem + env(saf
 .app-cards { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 @media (min-width: 48rem) { .app-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
 @media (min-width: 64rem) { .app-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 29.99rem) { .app-card { min-block-size: 24rem; } .app-card__shot { inline-size: 44%; } }
+@media (max-width: 29.99rem) { .app-card:not(.app-card--compact) { min-block-size: 24rem; } .app-card__shot { inline-size: 44%; } }
 
 /* ---------- App stage (NEW: app page hero) ----------
  * <section class="stage" style="--app-tint:…"><div class="stage__l">icon, h1, sub, medal+chips, CTA</div>
@@ -417,6 +418,10 @@ body:has(.try-bar) .toast-region { inset-block-end: calc(4rem + 5.5rem + env(saf
 }
 .try-bar__t { flex: 1; min-inline-size: 0; font-weight: var(--weight-bold); line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .try-bar__t span { display: block; font-weight: var(--weight-medium); color: var(--color-text-2); font-size: var(--text-xs); }
+/* With JS the bar appears only once "Provala ora" in the stage has scrolled away (client/app-page.ts adds .is-on):
+ * at first load the stage's own buttons ("Provala ora", "Come si installa") are never covered. Without JS it is always on. */
+.js .try-bar { transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-standard), visibility 0s linear 0s; }
+.js .try-bar:not(.is-on) { transform: translateY(calc(100% + var(--space-3))); opacity: 0; visibility: hidden; pointer-events: none; transition: transform var(--dur-base) var(--ease-in), opacity var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base); }
 body:has(.try-bar) > main { padding-block-end: 5.5rem; }
 @media (min-width: 48rem) { .try-bar { display: none; } body:has(.try-bar) > main { padding-block-end: 0; } }
 
@@ -435,10 +440,17 @@ body:has(.try-bar) > main { padding-block-end: 5.5rem; }
   .step-card__t { margin-block-end: var(--space-1); }
 }
 .cta-band { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); padding: var(--space-6) var(--space-5); border-radius: var(--radius-xl); background: var(--brand-night); color: #f6f0ff; }
-.cta-band h2 { color: #f6f0ff; max-inline-size: 18ch; }
-.cta-band p { color: #c4b5dd; } /* 7.17+ */
+.cta-band h2 { color: #f6f0ff; max-inline-size: 18ch; text-wrap: balance; }
+.cta-band p { color: #c4b5dd; margin-block-start: var(--space-2); max-inline-size: 40ch; } /* 7.17+ */
 .cta-band > .deco .sphere { position: absolute; }
-@media (min-width: 48rem) { .cta-band { padding: var(--space-7); } }
+/* Spheres stay in the corners, never behind the title or touching the button. */
+.cta-band > .deco .sphere--violet { inset-block-start: -96px; inset-inline-end: -84px; }
+.cta-band > .deco .sphere--lemon { inset-block-end: 20px; inset-inline-end: 20px; }
+@media (min-width: 48rem) {
+  .cta-band { padding: var(--space-7); }
+  .cta-band > .deco .sphere--violet { inset-block-start: -48px; inset-inline-end: -30px; }
+  .cta-band > .deco .sphere--lemon { inset-block-end: 18px; inset-inline-end: 34%; }
+}
 
 /* ---------- Empty state (designed moment: glossy shapes, never dashed) ---------- */
 .empty { position: relative; max-inline-size: 32rem; margin-inline: auto; padding: var(--space-7) 0; text-align: center; display: grid; justify-items: center; gap: var(--space-4); }

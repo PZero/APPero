@@ -40,6 +40,18 @@ if (dlg) {
   for (const p of $$<HTMLElement>('[data-keep]')) p.hidden = p.dataset.keep !== mine;
 }
 
+// ---------- Try bar: shown once the stage's "Provala ora" has scrolled out of view ----------
+{
+  const bar = $('.try-bar');
+  const primary = $('.stage [data-open-app]');
+  if (bar && primary && 'IntersectionObserver' in window) {
+    // Top margin = the floating header pill: a button hidden under it counts as gone.
+    new IntersectionObserver(([e]) => {
+      bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < window.innerHeight / 2);
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(primary);
+  } else bar?.classList.add('is-on');
+}
+
 // ---------- Screenshot rails ----------
 for (const wrap of $$('[data-rail-wrap]')) {
   const rail = $('.shot-rail', wrap)!;

@@ -85,6 +85,7 @@ export const it = {
   'app.more': 'Altro',
   'app.less': 'Meno',
   'app.onlyIn': 'Disponibile solo in {lang}',
+  'app.langTag': 'In {lang}',
   'app.curator': 'Perché ci ha stupito',
   'app.whatsnew': 'Novità',
   'app.versionAgo': 'Versione {tag} · {when}',

@@ -11,8 +11,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  /* The header pill floats 12/18 px below the top edge: clear its visual bottom, plus breathing room. */
+  scroll-padding-top: calc(var(--header-h) + 0.625rem + var(--space-5));
+  /* < 48rem: keyboard focus and anchors never land under the tab bar (and the app page try bar). */
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom) + var(--space-4));
 }
+html:has(.try-bar) { scroll-padding-bottom: calc(4rem + 5rem + env(safe-area-inset-bottom) + var(--space-4)); }
+@media (min-width: 48rem) { html, html:has(.try-bar) { scroll-padding-bottom: 0; } }
 body {
   min-height: 100dvh;
   /* Pastel mesh on the top 60rem of every page, fading into --color-bg. Pure CSS, no image. */
@@ -141,6 +146,7 @@ a > .i:last-child { display: inline-flex; vertical-align: -0.1em; margin-inline-
   left: var(--space-4);
   top: var(--space-2);
   z-index: calc(var(--z-header) + 1);
+  display: inline-flex; align-items: center; min-block-size: var(--tap-min);
   padding: var(--space-2) var(--space-4);
   background: var(--color-primary);
   color: var(--color-on-primary);

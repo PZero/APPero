@@ -61,7 +61,7 @@ Obiettivo: decidere in 10 secondi e provarla.
 5. **Novità**, **Informazioni**: invariati nei contenuti, dentro `soft-card`.
 6. **Tienila sul telefono** (`app.keep`): tre `step-card` con i passi del dispositivo rilevato (stessi testi dell'Install sheet, 3 passi) + link "Altri dispositivi" che apre lo sheet.
 
-**Try bar** (< 768): `.try-bar` come ultimo figlio del `<main>`: icona 44, nome + `app.tryBar` ("Voto 96 · Da applauso"), "Provala" (`app.try`). Compare sempre (è il punto d'azione a portata di pollice); il toast si sposta sopra da solo.
+**Try bar** (< 768): `.try-bar` come ultimo figlio del `<main>`: icona 44, nome + `app.tryBar` ("Voto 96 · Da applauso"), "Provala" (`app.try`). Compare (scorrendo dal basso, ferma con movimento ridotto) solo quando "Provala ora" della testata è uscito dallo schermo o è finito sotto l'header: al primo caricamento non copre mai "Come si installa" né la testata. Senza JS resta sempre visibile. Il toast si sposta sopra da solo; `scroll-padding-bottom` tiene focus e ancore sopra tab bar e try bar.
 **SEO/a11y/Installa**: invariati (JSON-LD, alt delle schermate, Install sheet con menu nativo dispositivi). Ordine focus: Provala ora → Come si installa → card → schermate → … → try bar.
 
 ## 7. Sviluppatori

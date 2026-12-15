@@ -205,7 +205,7 @@
     --color-info: #9cc2ff;          /* 10.54 bg; on soft 8.09 */
     --color-info-soft: #1c2550;
     --color-scrim: rgb(8 3 16 / 0.66);
-    --color-glass: rgb(31 18 54 / 0.78);      /* nav pill, app-card panel, try bar (text >= 9:1 over any tint) */
+    --color-glass: rgb(31 18 54 / 0.86);      /* nav pill, app-card panel, try bar (text >= 9:1 over any tint; 0.86 so text scrolling under the header does not show through) */
     --color-glass-edge: rgb(255 255 255 / 0.10);
     --wordmark-app: linear-gradient(90deg, #c9b6ff, #ffe27a);
     /* Score ring arc: lilac -> lemon, >= 7:1 on dark surfaces */
@@ -254,7 +254,7 @@
     --color-info: #9cc2ff;          /* 10.54 bg; on soft 8.09 */
     --color-info-soft: #1c2550;
     --color-scrim: rgb(8 3 16 / 0.66);
-    --color-glass: rgb(31 18 54 / 0.78);      /* nav pill, app-card panel, try bar (text >= 9:1 over any tint) */
+    --color-glass: rgb(31 18 54 / 0.86);      /* nav pill, app-card panel, try bar (text >= 9:1 over any tint; 0.86 so text scrolling under the header does not show through) */
     --color-glass-edge: rgb(255 255 255 / 0.10);
     --wordmark-app: linear-gradient(90deg, #c9b6ff, #ffe27a);
     /* Score ring arc: lilac -> lemon, >= 7:1 on dark surfaces */

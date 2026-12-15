@@ -2,7 +2,7 @@
 import AppIcon from './AppIcon.astro';
 import Medal from './Medal.astro';
 import Button from './Button.astro';
-import { t } from '../i18n';
+import { t, LANG_NAME_IN } from '../i18n';
 import { url } from '../lib/routes';
 import { pickLocalized } from '../lib/format';
 import type { AppDoc, Category, Lang } from '../data/types';
@@ -10,13 +10,14 @@ interface Props { app: AppDoc; lang: Lang; category?: Category; showAction?: boo
 const { app, lang, category, showAction = true } = Astro.props;
 const l = app.listing;
 const sub = pickLocalized(lang, l.subtitle);
+const otherLang = l.languages.length > 0 && !l.languages.includes(lang) ? (l.languages.includes('en') ? 'en' : l.languages.includes('it') ? 'it' : '') : '';
 ---
 <li class="row">
   <AppIcon src={l.iconUrl} size={48} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
   <div class="row__text">
     <a class="row__name link-plain" href={url(lang, `app/${app.slug}/`)}>{l.name}</a>
     <span class="meta row__sub" lang={sub.lang}>{sub.text}</span>
-    <span class="row__tags"><Medal score={app.quality.score} {lang} size="sm" />{category && <span class="caption">{category.name[lang]}</span>}</span>
+    <span class="row__tags"><Medal score={app.quality.score} {lang} size="sm" />{category && <span class="caption">{category.name[lang]}</span>}{otherLang && <span class="caption">{t(lang, 'app.langTag', { lang: LANG_NAME_IN[lang][otherLang as Lang] })}</span>}</span>
   </div>
   {showAction && <div class="row__action"><Button variant="secondary" size="sm" href={`${app.url}?ref=appero`} external {lang}>{t(lang, 'app.open')}</Button></div>}
 </li>
