@@ -53,12 +53,15 @@ APPerò è una **boutique di Progressive Web App**. Non è un catalogo infinito:
 
 ### 🛠️ Per chi sviluppa
 
-Entrare nello store richiede quattro passi, e i primi due li hai già fatti se la tua app è una PWA:
+Lo store **trova da solo** le app pronte: niente moduli, niente registrazione. Il repo deve essere pubblico e avere:
 
 1. **App online** su HTTPS, con manifest completo e service worker.
-2. **Un file `pwastore.json`** nella root del repo, solo con quello che il manifest non dice.
-3. **L'App GitHub di APPerò** installata sul repo, con un click.
-4. **Una GitHub Release** per ogni nuova versione: le note di rilascio diventano la sezione “Novità”.
+2. **Un file `appero.json`** nella root del repo, solo con quello che il manifest non dice.
+3. **Il workflow `.github/workflows/appero.yml`**: a ogni push esegue il motore di qualità e ti mostra il report.
+4. **Il topic `appero-pwa`** sul repo.
+5. **Una GitHub Release** per ogni nuova versione: le note di rilascio diventano la sezione “Novità”.
+
+Per prepararlo c'è una guida unica, **`APPERO.md`**, che va bene per progetti nuovi e già avviati e che puoi far seguire anche alla tua AI: *“Segui APPERO.md e prepara questo progetto per APPerò”*. Se parti da zero, il repo modello **`APPero-starter`** ha già tutto: basta “Use this template”.
 
 ```json
 {
@@ -76,14 +79,14 @@ flowchart LR
     A([Nuova release]) --> B[Controlli automatici]
     B --> C{Bloccanti?}
     C -- no --> D[Revisione umana]
-    C -- sì --> R[Report e issue sul repo]
+    C -- sì --> R[Report nel workflow e sullo store]
     D --> E{Approvata?}
     E -- sì --> V([⭐ In vetrina])
     E -- no --> R
     R -. correggi e rilascia .-> A
 ```
 
-Riceverai anche lo **stato di qualità su ogni commit** (es. `APPerò Quality: 86/100`), una **pagina sviluppatore** e, se vuoi, una **vetrina brandizzata** con layout disegnati dallo store.
+Grazie al workflow riceverai anche lo **stato di qualità su ogni commit** (es. `APPerò Quality: 86/100`), una **pagina sviluppatore** e, se vuoi, una **vetrina brandizzata** con layout disegnati dallo store.
 
 ### 🔬 Il motore di qualità
 
@@ -106,21 +109,20 @@ Ogni area ha un punteggio da 0 a 100 e un minimo da superare. Le regole hanno un
 ```mermaid
 flowchart LR
     subgraph Dev[Progetto candidato]
-        R[Repo GitHub<br/>pwastore.json · release]
+        R[Repo GitHub<br/>appero.json · topic · release]
         L[App pubblicata<br/>HTTPS · service worker]
     end
     subgraph GH[GitHub · lato store]
-        GA[App GitHub]
+        DS[Scoperta notturna<br/>GitHub Actions]
         AC[GitHub Actions<br/>motore di qualità]
         GP[GitHub Pages<br/>store statico IT/EN]
     end
     subgraph FB[Firebase]
-        CF[Cloud Functions]
         FS[(Firestore)]
         ST[(Cloud Storage)]
         US[Auth · App Check · FCM]
     end
-    R --> GA --> CF --> AC
+    R -- topic appero-pwa --> DS --> AC
     AC --> L
     AC --> FS
     AC --> ST
@@ -133,7 +135,7 @@ flowchart LR
 ### 🗺️ Roadmap
 
 - [x] **Progettazione funzionale** · architettura, flussi, motore di qualità, vetrine e piani
-- [ ] **Fase 0 · Fondamenta** · Firebase, GitHub Pages, Auth, modello dati, App GitHub
+- [ ] **Fase 0 · Fondamenta** · Firebase, GitHub Pages, Auth, modello dati, auto-discovery e Kit APPerò
 - [ ] **Fase 1 · MVP** · prime app in vetrina, motore di qualità base, pagine IT/EN indicizzate
 - [ ] **Fase 2 · Apertura agli sviluppatori** · report completo, revisione, recensioni, vetrina Studio
 - [ ] **Fase 3 · Esperienza boutique** · tutti i layout, editor visivo, badge verificati, collezioni, notifiche
@@ -178,12 +180,15 @@ APPerò is a **Progressive Web App boutique**. It is not an endless catalogue: o
 
 ### 🛠️ For developers
 
-Getting into the store takes four steps, and you have already done the first two if your app is a PWA:
+The store **finds ready apps on its own**: no forms, no sign-up. The repo must be public and have:
 
 1. **Your app online** over HTTPS, with a complete manifest and a service worker.
-2. **A `pwastore.json` file** at the root of the repo, with only what the manifest doesn't say.
-3. **The APPerò GitHub App** installed on the repo, in one click.
-4. **A GitHub Release** for every new version: the release notes become the “What's new” section.
+2. **An `appero.json` file** at the root of the repo, with only what the manifest doesn't say.
+3. **The `.github/workflows/appero.yml` workflow**: it runs the quality engine on every push and shows you the report.
+4. **The `appero-pwa` topic** on the repo.
+5. **A GitHub Release** for every new version: the release notes become the “What's new” section.
+
+One guide, **`APPERO.md`**, covers both new and existing projects, and your AI can follow it too: *“Follow APPERO.md and get this project ready for APPerò”*. Starting from scratch? The **`APPero-starter`** template repo has everything: just “Use this template”.
 
 ```json
 {
@@ -201,14 +206,14 @@ flowchart LR
     A([New release]) --> B[Automated checks]
     B --> C{Blocking issues?}
     C -- no --> D[Human review]
-    C -- yes --> R[Report and issue on the repo]
+    C -- yes --> R[Report in the workflow and on the store]
     D --> E{Approved?}
     E -- yes --> V([⭐ In the showcase])
     E -- no --> R
     R -. fix and release .-> A
 ```
 
-You also get a **quality status on every commit** (e.g. `APPerò Quality: 86/100`), a **developer page** and, if you like, a **branded storefront** with layouts designed by the store.
+Thanks to the workflow you also get a **quality status on every commit** (e.g. `APPerò Quality: 86/100`), a **developer page** and, if you like, a **branded storefront** with layouts designed by the store.
 
 ### 🔬 The quality engine
 
@@ -231,21 +236,20 @@ Each area has a score from 0 to 100 and a minimum to pass. Rules are versioned, 
 ```mermaid
 flowchart LR
     subgraph Dev[Candidate project]
-        R[GitHub repo<br/>pwastore.json · releases]
+        R[GitHub repo<br/>appero.json · topic · releases]
         L[Live app<br/>HTTPS · service worker]
     end
     subgraph GH[GitHub · store side]
-        GA[GitHub App]
+        DS[Nightly discovery<br/>GitHub Actions]
         AC[GitHub Actions<br/>quality engine]
         GP[GitHub Pages<br/>static store IT/EN]
     end
     subgraph FB[Firebase]
-        CF[Cloud Functions]
         FS[(Firestore)]
         ST[(Cloud Storage)]
         US[Auth · App Check · FCM]
     end
-    R --> GA --> CF --> AC
+    R -- topic appero-pwa --> DS --> AC
     AC --> L
     AC --> FS
     AC --> ST
@@ -258,7 +262,7 @@ flowchart LR
 ### 🗺️ Roadmap
 
 - [x] **Functional design** · architecture, flows, quality engine, storefronts and plans
-- [ ] **Phase 0 · Foundations** · Firebase, GitHub Pages, Auth, data model, GitHub App
+- [ ] **Phase 0 · Foundations** · Firebase, GitHub Pages, Auth, data model, auto-discovery and APPerò Kit
 - [ ] **Phase 1 · MVP** · first apps in the showcase, core quality engine, indexed IT/EN pages
 - [ ] **Phase 2 · Opening to developers** · full report, review, ratings, Studio storefront
 - [ ] **Phase 3 · Boutique experience** · all layouts, visual editor, verified badges, collections, notifications

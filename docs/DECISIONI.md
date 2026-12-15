@@ -28,3 +28,8 @@
 | 15/12/2026 | Motore di qualità open source (codice e regole pubblici) | Il punteggio è visibile a tutti, quindi le regole devono esserlo; gli sviluppatori possono verificare l'app prima di inviarla |
 | 15/12/2026 | Store generalista: qualsiasi tipo di app, purché di qualità | Richiesta dell'utente; la personalità si deciderà dopo aver visto le prime app |
 | 15/12/2026 | Indirizzo gratuito di GitHub Pages: `pzero.github.io/APPero` | Richiesta dell'utente; costo zero, un dominio proprio si può collegare in seguito senza rifare nulla |
+| 15/12/2026 | Auto-discovery: lo store trova da solo i repo pubblici con topic `appero-pwa` + `appero.json` + Release (ricerca notturna con GitHub Actions). Sostituisce l'App GitHub obbligatoria del 14/12 | Lo sviluppatore si propone in autonomia, senza installare nulla; gratuito, non serve il piano Blaze. Topic e file li può aggiungere solo chi controlla il repo |
+| 15/12/2026 | App GitHub rimandata a dopo il lancio, solo per aggiornamenti in tempo reale | Richiede Cloud Functions, quindi il piano Blaze |
+| 15/12/2026 | Il file per lo store si chiama `appero.json` (non più `pwastore.json`) | Coerenza con il nome del progetto |
+| 15/12/2026 | Kit APPerò: guida unica `APPERO.md` per persone e AI (progetto nuovo e progetto maturo) + repo modello `APPero-starter` | Una sola soluzione per tutti i casi; il caso "da zero" diventa un clic |
+| 15/12/2026 | Il workflow `appero.yml` nel repo dello sviluppatore esegue il motore di qualità a ogni push | Report prima della candidatura, senza permessi dello store sul repo; possibile grazie al motore open source |
