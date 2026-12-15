@@ -38,8 +38,10 @@ export async function getGuide(lang: 'it' | 'en'): Promise<Guide> {
     // Checklist: decorative boxes instead of disabled inputs.
     .replace(/<input type="checkbox" disabled>\s*/g, '<span class="tick" aria-hidden="true"></span>')
     // External links open in a new tab, announced.
-    .replace(/<a href="(https?:\/\/[^"]+)">([\s\S]*?)<\/a>/g, (_m, href, text) =>
-      `<a href="${href}" target="_blank" rel="noopener">${text}<span class="visually-hidden"> ${L.ext}</span></a>`);
+    // The raw kit (APPERO.md) is text for AI agents, not a page for people: show its address, don't link it.
+    .replace(/<a href="(https?:\/\/[^"]+)">([\s\S]*?)<\/a>/g, (_m, href, text) => /\/APPERO\.md$/i.test(href)
+      ? `<code>${text}</code>`
+      : `<a href="${href}" target="_blank" rel="noopener">${text}<span class="visually-hidden"> ${L.ext}</span></a>`);
 
   const toc = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text.replace(/^\d+\.\s*/, '') }));
   const pathB = headings.find((h) => /path b/i.test(h.text))?.slug ?? 'guide';

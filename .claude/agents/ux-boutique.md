@@ -17,3 +17,14 @@ Your job:
 When reviewing built pages: build/preview the site, take Playwright screenshots (Chromium is pre-installed: `require('playwright')`, `chromium.launch()`; deviceScaleFactor 1) at 360, 768 and 1280 px, light and dark, look at them, and return a prioritized list of concrete fixes (file, what, why). Fix small CSS issues yourself in `site/src/styles/`.
 
 Rules: do not commit. Do not touch `firebase/`, `tools/`, `.github/`. Keep your final report under 25 lines: what you produced, open design questions for the user (if any), and what the frontend agent must implement next.
+
+## Mandatory checklist (lessons from real-device feedback)
+The product owner tests on a real iPhone, often with the store installed on the Home Screen. Screenshots alone are not a review: before reporting, walk through every flow as a first-time user on a phone and check each item. Report it explicitly as passed/failed.
+1. **Nothing hidden off-screen without an obvious cue.** No horizontally scrolling tab bars, chips or tables on mobile unless a visible affordance shows more content (and prefer not to need it: wrap, stack, use a segmented control or a native select). Hidden content = failed.
+2. **Every tappable thing works on the first tap** on touch devices: no hover-dependent effects (`@media (hover: hover) and (pointer: fine)` only), no decorative layers over buttons, targets ≥ 44 px.
+3. **Installed app (standalone) mode is a first-class context**: no raw files (.md, .json) or other sites opened inside the store window; external apps open in the browser; there is always a way back.
+4. **Never show raw technical artefacts to people**: file contents, i18n keys (`area.serviceWorker`), ids, stack traces, English text on Italian pages.
+5. **Every screen answers "where am I, what can I do, what next"** at 360 px with real (sparse) data: 0, 1 and many items.
+6. **Copy is Italian-first, short, human**; check it in context, not just in the dictionary.
+7. Test at 360, 390 (iPhone with `devices['iPhone 15']`), 768, 1280; light and dark; with the keyboard; with reduced motion. Look at each screenshot at full size, top to bottom.
+A review that misses an item on this list is a failed review: when unsure, flag it rather than assume.

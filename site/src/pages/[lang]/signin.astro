@@ -25,7 +25,7 @@ const icons = {
         <Button variant="secondary" fullWidth data-provider="google" {lang}><span set:html={icons.google} /> {t(lang, 'signin.google')}</Button>
       </div>
       <p class="caption">{t(lang, 'signin.hint')}</p>
-      <p class="caption"><a href={`${REPO_URL}#privacy`}>{t(lang, 'signin.privacy')}</a></p>
+      <p class="caption"><a href={`${REPO_URL}#privacy`} target="_blank" rel="noopener">{t(lang, 'signin.privacy')}<span class="visually-hidden"> {t(lang, 'common.external')}</span></a></p>
     </section>
   </div>
   <script>import '../../client/signin';</script>

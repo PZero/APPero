@@ -116,11 +116,10 @@
 .chip::after { content: ""; position: absolute; inset-inline: 0; inset-block: -0.25rem; }
 @media (hover: hover) and (pointer: fine) { .chip:hover { background: var(--color-surface-2); color: var(--color-text); } }
 .chip[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.chip--quiet { color: var(--color-text-2); border-color: var(--color-border); }
 .chip__count { color: var(--color-text-2); font-variant-numeric: tabular-nums; }
 .chip[aria-current="page"] .chip__count { color: inherit; opacity: 0.8; }
-.chips { display: flex; gap: var(--space-2); overflow-x: auto; padding-block: var(--space-1); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
-@media (min-width: 48rem) { .chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); padding-block: var(--space-1); } /* wraps everywhere: no hidden chips */
 
 .tabs { display: flex; gap: var(--space-5); overflow-x: auto; border-bottom: 1px solid var(--color-border); scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
@@ -266,7 +265,7 @@ dialog.dlg--full[open] { display: grid; }
 .finding__title { flex: 1; font-weight: var(--weight-semibold); }
 .finding__body { padding: 0 var(--space-4) var(--space-4); display: grid; gap: var(--space-3); font-size: var(--text-sm); }
 .finding__body h5 { font-size: var(--text-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-2); margin-bottom: var(--space-1); }
-.finding__body pre { background: var(--color-surface-2); padding: var(--space-3); border-radius: var(--radius-xs); overflow-x: auto; font-size: var(--text-sm); }
+.finding__body pre { background: var(--color-surface-2); padding: var(--space-3); border-radius: var(--radius-xs); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-sm); }
 .finding__body p { max-inline-size: var(--prose-max); }
 .finding__id { font-family: var(--font-mono); }
 
@@ -276,6 +275,14 @@ dialog.dlg--full[open] { display: grid; }
 .field textarea, .field input[type="text"] {
   inline-size: 100%; padding: var(--space-3); background: var(--color-surface);
   border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); resize: vertical; min-block-size: 6rem;
+}
+.field select {
+  inline-size: 100%; min-block-size: var(--tap-min); padding-inline: var(--space-3) var(--space-7);
+  font-size: var(--text-md); background-color: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+  -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat;
 }
 .field__help { font-size: var(--text-xs); color: var(--color-text-2); }
 .field__err { font-size: var(--text-sm); color: var(--color-danger); }
@@ -295,6 +302,25 @@ dialog.dlg--full[open] { display: grid; }
 @media (hover: hover) and (pointer: fine) { .acc-menu a:hover, .acc-menu button:hover { background: var(--color-surface-2); color: var(--color-text); } }
 
 /* ---------- Review panel (markup rendered by client/admin.ts) ---------- */
+/* Status navigation: every status visible at once (3 x 2 on phones, 6 in a row from 48rem). No horizontal scroll. */
+.stabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin-block: var(--space-4) var(--space-5); }
+.stab {
+  position: relative; display: grid; gap: 2px; justify-items: start; align-content: center; text-align: start;
+  min-block-size: 3.5rem; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
+  background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text);
+  transition: background-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.stab__n { font-size: var(--text-lg); line-height: 1.1; font-weight: var(--weight-bold); }
+.stab__l { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-semibold); color: var(--color-text-2); overflow-wrap: anywhere; }
+.stab--zero { background: transparent; box-shadow: inset 0 0 0 1px var(--color-border); }
+.stab--zero .stab__n, .stab--zero .stab__l { color: var(--color-text-2); font-weight: var(--weight-medium); }
+.stab[aria-selected="true"] { background: var(--color-accent-soft); box-shadow: inset 0 0 0 2px var(--color-accent); }
+.stab[aria-selected="true"] .stab__l { color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) { .stab:not([aria-selected="true"]):hover { box-shadow: inset 0 0 0 1px var(--color-border-strong); } }
+@media (min-width: 48rem) { .stabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .stabs { margin-block-end: var(--space-6); } }
+.rcount--none { color: var(--color-text-2); }
 .rlist { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
 .rrow { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); min-block-size: 72px; align-items: start; transition: background-color var(--dur-fast) var(--ease-standard); }
 @media (hover: hover) and (pointer: fine) { .rrow:hover { background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); } }
@@ -340,3 +366,9 @@ legend { padding: 0; }
   .lift:hover { transform: translateY(-2px); }
   .panel-link:hover { transform: translateY(-1px); }
 }
+
+/* Breadcrumbs: 44px touch area without changing the line height. */
+.crumbs a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
+.dlg__actions { justify-content: flex-end; }
+.dlg__actions > .btn { flex: 1 1 auto; }
+@media (min-width: 30rem) { .dlg__actions > .btn { flex: 0 0 auto; } }

@@ -55,7 +55,7 @@ function iconImg(a: AppDoc, size: number) {
 }
 
 function countsHtml(c: Record<FindingLevel, number>) {
-  const parts = LEVELS.filter((l) => c[l] > 0 || l === 'blocking').map((l) => `<span class="rcount rcount--${l}"><span class="i">${icon(LEVEL_ICON[l], 14)}</span>${c[l]} ${esc(c[l] === 1 && l !== 'improve' ? T(`level.${l}` as Key).toLowerCase() : T(`level.${l}.n` as Key))}</span>`);
+  const parts = LEVELS.filter((l) => c[l] > 0 || l === 'blocking').map((l) => `<span class="rcount rcount--${c[l] ? l : 'none'}"><span class="i">${icon(LEVEL_ICON[l], 14)}</span>${c[l]} ${esc(c[l] === 1 && l !== 'improve' ? T(`level.${l}` as Key).toLowerCase() : T(`level.${l}.n` as Key))}</span>`);
   return `<span class="rcounts">${parts.slice(0, 2).join('')}</span>`;
 }
 
@@ -72,6 +72,14 @@ function areaBar(area: string, score: number) {
   return `<div class="area-bar" style="--bar-color:${bandColor(bandOf(score))}"><span class="area-bar__name" aria-hidden="true">${esc(name)}</span><meter min="0" max="100" low="70" high="90" optimum="100" value="${score}" aria-label="${esc(name)}">${score}</meter><span class="area-bar__value">${score}</span></div>`;
 }
 
+// Findings link the raw kit (APPERO.md#…): people get the rendered guide on the developers page instead.
+const GUIDE_ANCHOR: Record<string, string> = { url: 'step-1-hosting-over-https', manifest: 'step-2-web-app-manifest', icons: '6-apperojson', screenshots: '6-apperojson', description: '6-apperojson', languages: '6-apperojson' };
+function docsHref(u: string) {
+  const m = /\/APPERO\.md(?:#([\w-]+))?$/i.exec(u);
+  if (!m) return safeUrl(u);
+  return `${route('developers/')}#${GUIDE_ANCHOR[m[1] ?? ''] ?? 'guide'}`;
+}
+
 function findingCard(f: Finding) {
   const lvl = f.level;
   return `<details class="finding finding--${lvl}" ${lvl === 'blocking' ? 'open' : ''}>
@@ -80,7 +88,7 @@ function findingCard(f: Finding) {
     <div><h5>${esc(T('finding.why'))}</h5><p>${esc(f.why)}</p></div>
     ${f.evidence ? `<div><h5>${esc(T('finding.evidence'))}</h5><pre>${esc(f.evidence)}</pre></div>` : ''}
     <div><h5>${esc(T('finding.fix'))}</h5><div class="prose">${miniMarkdown(f.fix ?? '')}</div></div>
-    <p class="cluster">${f.docsUrl ? `<a href="${safeUrl(f.docsUrl)}" target="_blank" rel="noopener">${esc(T('finding.docs'))}<span class="visually-hidden"> ${esc(T('common.external'))}</span><span class="i">${icon('arrow-up-right', 14)}</span></a>` : ''}<code class="caption finding__id">${esc(f.id)}</code></p>
+    <p class="cluster">${f.docsUrl ? `<a href="${docsHref(f.docsUrl)}" target="_blank" rel="noopener">${esc(T('finding.docs'))}<span class="visually-hidden"> ${esc(T('common.external'))}</span><span class="i">${icon('arrow-up-right', 14)}</span></a>` : ''}<span class="caption">${esc(T('finding.ruleId'))} <code class="finding__id">${esc(f.id)}</code></span></p>
   </div></details>`;
 }
 
@@ -113,7 +121,7 @@ function rowHtml(a: AppDoc) {
   return `<li role="presentation"><a class="rrow link-plain" href="?${q}" data-id="${esc(a.id)}" role="option" aria-selected="${sel}" ${sel ? 'aria-current="true"' : ''}>
     ${iconImg(a, 40)}
     <span class="rrow__t"><span class="rrow__name">${esc(a.listing.name)}</span><span class="meta">${esc(store.orgName(a.orgId))} · ${esc(T('admin.release', { tag: a.release?.tag ?? '-', when: relativeDate(lang(), timeOf(a)) }))}</span>
-      <span class="rrow__tags">${statusBadge(a.status)}${scoreBadge(a.quality?.score)}${countsHtml(counts(a, c))}</span></span></a></li>`;
+      <span class="rrow__tags">${scoreBadge(a.quality?.score)}${countsHtml(counts(a, c))}</span></span></a></li>`;
 }
 
 function listHtml() {
@@ -128,15 +136,16 @@ function render() {
   const mode = wide.matches ? 'both' : app ? 'detail' : 'list';
   const tabsHtml = TABS.map((s) => {
     const n = apps.filter((a) => a.status === s).length;
-    return `<button type="button" class="tab" role="tab" id="t-${s}" aria-selected="${s === tab}" tabindex="${s === tab ? 0 : -1}" data-tab="${s}">${esc(T(`admin.tab.${s}` as Key))} <span class="badge">${n}</span></button>`;
+    const label = T(`admin.tab.${s}` as Key);
+    return `<button type="button" class="stab${n ? '' : ' stab--zero'}" role="tab" id="t-${s}" aria-selected="${s === tab}" aria-controls="adm-panel" tabindex="${s === tab ? 0 : -1}" data-tab="${s}" aria-label="${esc(`${label}: ${n}`)}"><span class="stab__n tabular" aria-hidden="true">${n}</span><span class="stab__l" aria-hidden="true">${esc(label)}</span></button>`;
   }).join('');
   const showList = mode !== 'detail';
   root.innerHTML = `
     ${DEMO ? `<p class="alert" style="background:var(--color-info-soft);color:var(--color-info);margin-bottom:var(--space-3)">${esc(T('admin.demo'))}</p>` : ''}
     ${mode === 'detail' ? '' : `<h1>${esc(T('admin.title'))}</h1>`}
-    ${showList ? `<div class="tabs" role="tablist" aria-label="${esc(T('admin.title'))}" style="margin-block:var(--space-4)">${tabsHtml}</div>` : ''}
+    ${showList ? `<div class="stabs" role="tablist" aria-label="${esc(T('admin.statusNav'))}">${tabsHtml}</div>` : ''}
     <div class="adm adm--${mode}">
-      ${showList ? `<div class="adm__list" role="tabpanel" aria-labelledby="t-${tab}">${listHtml()}</div>` : ''}
+      ${showList ? `<div class="adm__list" role="tabpanel" id="adm-panel" aria-labelledby="t-${tab}" tabindex="-1">${listHtml()}</div>` : ''}
       ${mode !== 'list' ? `<div class="adm__detail">${app ? detailHtml(app) : `<p class="meta">${esc(T('admin.selectHint'))}</p>`}</div>` : ''}
     </div>`;
   bind(app);
@@ -191,16 +200,17 @@ function detailHtml(a: AppDoc) {
     <section class="stack" aria-labelledby="pv-h"><h2 id="pv-h" class="h4">${esc(T('admin.preview'))}</h2>${previewHtml(a)}</section>
     ${canDecide ? `<section class="dec stack" aria-labelledby="dc-h" style="--stack:var(--space-4)"><h2 id="dc-h" class="h4">${esc(T('admin.decision'))}</h2>
       <div class="field"><label for="dn">${esc(T('admin.notes'))}</label>
-        <textarea id="dn" rows="4" maxlength="1000" aria-describedby="dn-h dn-c" placeholder="${esc(T('admin.notePlaceholder'))}">${esc(draft.notes ?? '')}</textarea>
+        <p class="field__err" id="dn-e" role="alert" hidden>${esc(T('admin.notesRequired'))}</p>
+        <textarea id="dn" rows="4" maxlength="1000" aria-describedby="dn-e dn-h dn-c" placeholder="${esc(T('admin.notePlaceholder'))}">${esc(draft.notes ?? '')}</textarea>
         <div style="display:flex;justify-content:space-between"><span class="field__help" id="dn-h">${esc(T('admin.notesHelp'))}</span><span class="field__help tabular" id="dn-c">${esc(T('admin.chars', { n: (draft.notes ?? '').length }))}</span></div>
-        <p class="field__err" id="dn-e" role="alert" hidden>${esc(T('admin.notesRequired'))}</p></div>
+</div>
       <div class="field"><span class="label">${esc(T('admin.publicNote'))}</span><span class="field__help">${esc(T('admin.publicNoteHelp'))}</span>
         <label class="caption" for="pn-it">Italiano</label><textarea id="pn-it" rows="2" maxlength="300">${esc(draft.it ?? '')}</textarea>
         <label class="caption" for="pn-en">English</label><textarea id="pn-en" rows="2" maxlength="300">${esc(draft.en ?? '')}</textarea></div>
       ${blocking > 0 ? `<p class="field__err" id="blk">${esc(T('admin.blockingExplain'))}</p>` : ''}
       <div class="dec__actions"><button type="button" class="btn btn--danger" data-reject>${esc(T('admin.reject'))}</button>
         <button type="button" class="btn btn--primary" data-approve ${blocking > 0 ? 'aria-disabled="true" aria-describedby="blk"' : ''}>${esc(T('admin.approve'))}</button></div>
-    </section>` : `<p class="meta">${esc(a.review ? T('admin.decided', { decision: a.review.decision }) : T('admin.onlyInReview'))}</p>`}
+    </section>` : `<p class="meta">${esc(a.review ? T('admin.decided', { decision: T(`admin.decision.${a.review.decision}` as Key) }) : T('admin.onlyInReview'))}</p>`}
     ${canModerate ? `<section class="stack" aria-labelledby="mod-h"><h2 id="mod-h" class="h4">${esc(T('admin.moderation'))}</h2>
       ${a.status === 'published' ? `<button type="button" class="btn btn--danger" data-suspend>${esc(T('admin.suspend'))}</button>` : `<button type="button" class="btn btn--secondary" data-republish>${esc(T('admin.publishAgain'))}</button>`}</section>` : ''}
   </article>`;
@@ -213,7 +223,10 @@ function bind(app?: AppDoc) {
     b.addEventListener('keydown', (e) => {
       const tabs = $$<HTMLButtonElement>('[data-tab]', root);
       const i = tabs.indexOf(b);
-      const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      const cols = getComputedStyle(b.parentElement!).gridTemplateColumns.split(' ').length || tabs.length;
+      const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+        : e.key === 'ArrowDown' ? (i + cols < tabs.length ? i + cols : i) : e.key === 'ArrowUp' ? (i - cols >= 0 ? i - cols : i)
+        : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
       if (n >= 0) { e.preventDefault(); tabs[n].click(); $<HTMLButtonElement>(`[data-tab="${TABS[n]}"]`, root)?.focus(); }
     });
   }
@@ -227,7 +240,7 @@ function bind(app?: AppDoc) {
       if (next) { go({ app: next.dataset.id! }); $<HTMLAnchorElement>(`[data-id="${CSS.escape(next.dataset.id!)}"]`, root)?.focus(); }
     });
   }
-  $('[data-back]', root)?.addEventListener('click', () => go({ app: null }));
+  $('[data-back]', root)?.addEventListener('click', () => { go({ app: null }); window.scrollTo({ top: 0 }); });
   if (!app) return;
   const notes = $<HTMLTextAreaElement>('#dn', root);
   const pnIt = $<HTMLTextAreaElement>('#pn-it', root);
@@ -238,6 +251,7 @@ function bind(app?: AppDoc) {
     $('#dn-c', root)!.textContent = T('admin.chars', { n: notes.value.length });
   };
   for (const el of [notes, pnIt, pnEn]) el?.addEventListener('input', saveDraft);
+  notes?.addEventListener('input', () => { if (notes.value.trim()) { $('#dn-e', root)!.hidden = true; notes.removeAttribute('aria-invalid'); } });
   const blocking = blockingOf(app, checkCache.get(app.id) ?? null);
 
   $('[data-approve]', root)?.addEventListener('click', () => {
@@ -245,15 +259,15 @@ function bind(app?: AppDoc) {
     confirmDialog(T('admin.confirmApprove', { name: app.listing.name }), T('admin.approve'), 'primary', () => decide(app, 'approved'));
   });
   $('[data-reject]', root)?.addEventListener('click', () => {
-    if (!notes?.value.trim()) { $('#dn-e', root)!.hidden = false; notes?.setAttribute('aria-invalid', 'true'); notes?.focus(); return; }
+    if (!notes?.value.trim()) { $('#dn-e', root)!.hidden = false; notes?.setAttribute('aria-invalid', 'true'); notes?.focus({ preventScroll: true }); $('#dn-e', root)!.scrollIntoView({ block: 'center' }); return; }
     confirmDialog(T('admin.confirmReject', { name: app.listing.name }), T('admin.reject'), 'danger', () => decide(app, 'rejected'));
   });
   $('[data-suspend]', root)?.addEventListener('click', () => confirmDialog(T('admin.confirmSuspend', { name: app.listing.name }), T('admin.suspend'), 'danger', async () => {
-    try { await store.setStatus(app, 'suspended'); showToast({ message: T('admin.suspended', { name: app.listing.name }), variant: 'success' }); go({ app: null }, true); }
+    try { await store.setStatus(app, 'suspended'); showToast({ message: T('admin.suspended', { name: app.listing.name }), variant: 'success' }); go({ app: null }, true); window.scrollTo({ top: 0 }); }
     catch { showToast({ message: T('admin.writeError'), variant: 'error' }); }
   }));
   $('[data-republish]', root)?.addEventListener('click', async () => {
-    try { await store.setStatus(app, 'published'); showToast({ message: T('admin.republished', { name: app.listing.name }), variant: 'success' }); go({ app: null }, true); }
+    try { await store.setStatus(app, 'published'); showToast({ message: T('admin.republished', { name: app.listing.name }), variant: 'success' }); go({ app: null }, true); window.scrollTo({ top: 0 }); }
     catch { showToast({ message: T('admin.writeError'), variant: 'error' }); }
   });
 }
@@ -275,6 +289,7 @@ async function decide(app: AppDoc, decision: 'approved' | 'rejected') {
   showToast({ message: T(decision === 'approved' ? 'admin.approved' : 'admin.rejected', { name: app.listing.name }), variant: 'success' });
   const remaining = inTab(tab).filter((a) => a.id !== app.id);
   go({ app: wide.matches ? remaining[0]?.id ?? null : null }, true);
+  window.scrollTo({ top: 0 });
 }
 
 function confirmDialog(text: string, actionLabel: string, kind: 'primary' | 'danger', onOk: () => void | Promise<void>) {
@@ -282,7 +297,7 @@ function confirmDialog(text: string, actionLabel: string, kind: 'primary' | 'dan
   d.className = 'dlg dlg--center';
   d.setAttribute('aria-labelledby', 'cf-t');
   d.innerHTML = `<div class="dlg__body stack" style="padding-block:var(--space-5)"><h2 class="dlg__title" id="cf-t">${esc(text)}</h2>
-    <div class="cluster" style="justify-content:flex-end"><button type="button" class="btn btn--secondary" data-cancel autofocus>${esc(T('common.cancel'))}</button><button type="button" class="btn btn--${kind}" data-ok>${esc(actionLabel)}</button></div></div>`;
+    <div class="cluster dlg__actions"><button type="button" class="btn btn--secondary" data-cancel autofocus>${esc(T('common.cancel'))}</button><button type="button" class="btn btn--${kind}" data-ok>${esc(actionLabel)}</button></div></div>`;
   document.body.append(d);
   const opener = document.activeElement as HTMLElement | null;
   d.addEventListener('close', () => { d.remove(); opener?.focus?.(); });

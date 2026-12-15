@@ -25,7 +25,7 @@ const sub = pickLocalized(lang, l.subtitle);
   .row__text { display: grid; gap: 2px; min-inline-size: 0; }
   .row__name { font-size: var(--text-md); font-weight: var(--weight-semibold); }
   .row__name::after { content: ""; position: absolute; inset: 0; }
-  .row__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row__sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .row__tags { display: flex; align-items: center; gap: var(--space-2); margin-top: 2px; }
   .row__action { position: relative; z-index: 1; }
   .row:has(.row__name:focus-visible) { outline: var(--focus-width) solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }

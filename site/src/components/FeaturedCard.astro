@@ -10,7 +10,9 @@ interface Props { app: AppDoc; lang: Lang }
 const { app, lang } = Astro.props;
 const l = app.listing;
 const sub = pickLocalized(lang, l.subtitle);
+// The curator speaks the page's language: a note missing in this language is not shown (no fallback).
 const note = pickLocalized(lang, app.review?.publicNote);
+if (note.fallback) note.text = '';
 const shot = l.screenshots.find((s) => s.formFactor === 'narrow') ?? l.screenshots[0];
 ---
 <section class="feat" aria-labelledby="feat-name">

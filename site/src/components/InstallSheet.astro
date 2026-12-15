@@ -25,11 +25,14 @@ const openUrl = `${app.url}?ref=appero`;
       <AppIcon src={l.iconUrl} size={48} maskable={l.iconMaskable !== false} name={l.name} bg={l.backgroundColor} />
       <div><p class="inst__name">{l.name}</p><p class="meta">{domainOf(app.url)}</p></div>
     </div>
-    <div class="tabs tabs--segmented tabs--fade" role="tablist" aria-label={t(lang, 'install.device')} data-device-tabs>
-      {DEVICES.map((d) => <button type="button" class="tab" role="tab" id={`tab-${d.id}`} aria-controls={`panel-${d.id}`} aria-selected="false" tabindex="-1" data-device={d.id} data-installable={String(d.installable)}>{t(lang, `install.device.${d.id}` as Key)}</button>)}
+    <div class="field inst__device">
+      <label for="install-device">{t(lang, 'install.device')}</label>
+      <select id="install-device" data-device-select>
+        {DEVICES.map((d) => <option value={d.id} data-installable={String(d.installable)}>{t(lang, `install.device.${d.id}` as Key)}</option>)}
+      </select>
     </div>
     {DEVICES.map((d) => (
-      <div role="tabpanel" id={`panel-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden data-panel={d.id}>
+      <div id={`panel-${d.id}`} hidden data-panel={d.id} aria-live="polite">
         <InstallSteps {lang} device={d} />
       </div>
     ))}
@@ -52,5 +55,5 @@ const openUrl = `${app.url}?ref=appero`;
   .inst__done { display: flex; gap: var(--space-1); align-items: center; color: var(--color-success); }
   .inst__fallback { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); margin-block: var(--space-4); }
   .inst__fallback section { margin-top: var(--space-4); }
-  [data-device-tabs] { overflow-x: auto; }
+  .inst__device select { inline-size: 100%; }
 </style>
