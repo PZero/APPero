@@ -19,3 +19,4 @@
 | 14/12/2026 | Le app appartengono all'organizzazione | Le app restano all'azienda se una persona se ne va |
 | 14/12/2026 | Nome del progetto: APPerò | Gioco di parole app + "ah però!": lo stupore davanti a una cosa fatta bene, coerente con la boutique |
 | 14/12/2026 | README bilingue IT/EN con banner e diagrammi Mermaid | Richiesta dell'utente: vetrina del progetto su GitHub |
+| 15/12/2026 | Piano Blaze di Firebase solo dopo il lancio | Richiesta dell'utente; si parte dal piano gratuito Spark |
