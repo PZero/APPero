@@ -5,7 +5,14 @@ Nome: app + "ah però!", lo stupore davanti a una cosa fatta bene.
 Store di Progressive Web App in stile "boutique": in vetrina solo app che superano controlli tecnici automatici molto severi e una revisione umana. Gli sviluppatori ricevono un report dettagliato su cosa migliorare.
 Lingua: rispondere all'utente in **italiano**; codice e commenti in inglese; README bilingue IT/EN (banner in `docs/assets/banner.svg`, diagrammi Mermaid); lo store è bilingue IT/EN.
 
-**Fase attuale: progettazione funzionale.** Non iniziare a sviluppare finché l'utente non lo chiede.
+**Fase attuale: Fase 0, fondamenta** (dal 15/12/2026). Cancello: un'app di prova attraversa tutto il flusso (scoperta → verifica → revisione → pagina pubblicata).
+
+## Sviluppo
+- Monorepo npm workspaces, Node 22: `site/` store Astro statico (GitHub Pages, `base: /APPero`), `firebase/` regole, indici, configurazione ed emulatori, `tools/` script Node (scoperta, verifiche base, seed, ruoli), `kit/` file pubblici per gli sviluppatori (schema `appero.json`, categorie, starter).
+- Contratto dati: `docs/MODELLO-DATI.md` (si modifica prima del codice). Categorie: `kit/categories.json`.
+- Niente login Firebase dal container: pubblicazione e scritture reali solo da GitHub Actions con il segreto `FIREBASE_SERVICE_ACCOUNT`. In locale si usano gli emulatori. Passi manuali dell'utente: `docs/SETUP.md`.
+- Coordinamento: la chat principale coordina; i sottoagenti in `.claude/agents/` lavorano ognuno nelle proprie cartelle, non fanno commit e riportano un riepilogo breve. Il commit lo fa il coordinatore.
+- UX da boutique: ogni schermata passa dall'agente `ux-boutique`; principi e token in `docs/design/`.
 
 ## Documenti
 - Documento di architettura completo (Claude Docs): https://claude.ai/artifact/7sA7dDZnZar7eeL55ag1xZ — fonte di riferimento per visione, flussi, motore di qualità, vetrine, piani, modello dati e roadmap.

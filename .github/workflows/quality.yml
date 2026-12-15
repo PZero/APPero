@@ -1,0 +1,75 @@
+name: APPerò Quality (reusable)
+
+# Used by developers from their own repository:
+#   jobs:
+#     quality:
+#       uses: PZero/APPero/.github/workflows/quality.yml@v1
+# Needs no secrets. Reads the caller's public repository and public app.
+
+on:
+  workflow_call:
+    inputs:
+      url:
+        description: Public HTTPS address of the app. Default is the "url" in appero.json.
+        type: string
+        required: false
+        default: ''
+      path:
+        description: Folder of the caller repository that contains appero.json.
+        type: string
+        required: false
+        default: '.'
+      fail-on-blocking:
+        description: Fail the job when there are blocking issues.
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: APPerò quality report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the quality engine (this repository, at the called version)
+        uses: actions/checkout@v4
+        with:
+          repository: PZero/APPero
+          ref: ${{ github.job_workflow_sha || 'main' }}
+          path: .appero-engine
+          sparse-checkout: |
+            tools
+            kit
+            package.json
+            package-lock.json
+            site/package.json
+            firebase/package.json
+
+      - name: Check out your repository
+        uses: actions/checkout@v4
+        with:
+          path: .appero-app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .appero-engine/package-lock.json
+
+      - name: Install the engine
+        working-directory: .appero-engine
+        run: npm ci --workspace=tools --include-workspace-root=false --ignore-scripts --no-audit --no-fund
+
+      - name: Run the checks
+        env:
+          APP_URL: ${{ inputs.url }}
+          APP_PATH: ${{ inputs.path }}
+          FAIL_ON_BLOCKING: ${{ inputs.fail-on-blocking }}
+        run: |
+          args=(--repo-path "$GITHUB_WORKSPACE/.appero-app/$APP_PATH" --summary "$GITHUB_STEP_SUMMARY")
+          if [ -n "$APP_URL" ]; then args+=(--url "$APP_URL"); fi
+          if [ "$FAIL_ON_BLOCKING" != "true" ]; then args+=(--no-fail); fi
+          node .appero-engine/tools/check/index.js "${args[@]}"

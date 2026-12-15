@@ -1,0 +1,19 @@
+{
+  "name": "@appero/tools",
+  "private": true,
+  "type": "module",
+  "description": "APPerò automation: discovery, basic checks, admin scripts",
+  "scripts": {
+    "test": "node --test",
+    "admin:seed": "node admin/seed.mjs",
+    "admin:set-role": "node admin/set-role.mjs",
+    "discover": "node discover/index.js",
+    "check": "node check/index.js",
+    "starter:assets": "node scripts/make-starter-assets.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "firebase-admin": "^13.5.1"
+  }
+}

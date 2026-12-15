@@ -1,0 +1,21 @@
+{
+  "name": "appero",
+  "private": true,
+  "description": "APPerò, a boutique store of Progressive Web Apps",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "site",
+    "firebase",
+    "tools"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w site",
+    "build": "npm run build -w site",
+    "test": "npm run test --workspaces --if-present",
+    "emulators": "npm run emulators -w firebase",
+    "admin:seed": "npm run admin:seed -w tools",
+    "admin:set-role": "npm run admin:set-role -w tools --"
+  }
+}

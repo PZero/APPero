@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Phase 0: Storage is not used by the contract (docs/MODELLO-DATI.md).
+// Everything is denied until a path is added to the contract first.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

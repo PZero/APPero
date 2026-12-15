@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pzero.github.io/APPero/schema/appero.v1.json",
+  "title": "APPerò appero.json (v1)",
+  "description": "What the APPerò store needs to know about your app beyond its web app manifest. Guide: https://pzero.github.io/APPero/APPERO.md",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "url",
+    "category",
+    "subtitle",
+    "description",
+    "languages",
+    "privacyPolicy"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Public HTTPS address of the app"
+    },
+    "category": {
+      "enum": [
+        "books",
+        "business",
+        "developer-tools",
+        "education",
+        "entertainment",
+        "finance",
+        "food-drink",
+        "games",
+        "graphics-design",
+        "health-fitness",
+        "kids",
+        "lifestyle",
+        "magazines-newspapers",
+        "medical",
+        "music",
+        "navigation",
+        "news",
+        "photo-video",
+        "productivity",
+        "reference",
+        "shopping",
+        "social-networking",
+        "sports",
+        "travel",
+        "utilities",
+        "weather"
+      ],
+      "description": "Primary category"
+    },
+    "secondaryCategory": {
+      "enum": [
+        "books",
+        "business",
+        "developer-tools",
+        "education",
+        "entertainment",
+        "finance",
+        "food-drink",
+        "games",
+        "graphics-design",
+        "health-fitness",
+        "kids",
+        "lifestyle",
+        "magazines-newspapers",
+        "medical",
+        "music",
+        "navigation",
+        "news",
+        "photo-video",
+        "productivity",
+        "reference",
+        "shopping",
+        "social-networking",
+        "sports",
+        "travel",
+        "utilities",
+        "weather"
+      ],
+      "description": "Optional secondary category"
+    },
+    "gameGenre": {
+      "enum": [
+        "action",
+        "adventure",
+        "arcade",
+        "board",
+        "card",
+        "casual",
+        "educational",
+        "family",
+        "music",
+        "puzzle",
+        "racing",
+        "role-playing",
+        "simulation",
+        "sports",
+        "strategy",
+        "trivia",
+        "word"
+      ],
+      "description": "Game subcategory, only with category \"games\""
+    },
+    "subtitle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "en"
+      ],
+      "properties": {
+        "it": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        }
+      },
+      "description": "Up to 30 characters, in Italian and English"
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "en"
+      ],
+      "properties": {
+        "it": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\:]+\\.md$",
+          "maxLength": 200
+        },
+        "en": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\:]+\\.md$",
+          "maxLength": 200
+        }
+      },
+      "description": "Relative paths to the Markdown descriptions"
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+      },
+      "description": "Languages the app itself supports"
+    },
+    "privacyPolicy": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Public URL of the privacy policy"
+    },
+    "support": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Where users can ask for help"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "gameGenre"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": {
+            "const": "games"
+          }
+        }
+      }
+    }
+  ]
+}

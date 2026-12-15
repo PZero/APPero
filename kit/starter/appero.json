@@ -1,0 +1,17 @@
+{
+  "$schema": "https://pzero.github.io/APPero/schema/appero.v1.json",
+  "url": "https://pzero.github.io/APPero-starter/",
+  "category": "health-fitness",
+  "secondaryCategory": "lifestyle",
+  "subtitle": {
+    "it": "Respira meglio, anche offline",
+    "en": "Breathe better, even offline"
+  },
+  "description": {
+    "it": "store/description.it.md",
+    "en": "store/description.en.md"
+  },
+  "languages": ["it", "en"],
+  "privacyPolicy": "https://pzero.github.io/APPero-starter/privacy.html",
+  "support": "https://github.com/PZero/APPero-starter/issues"
+}

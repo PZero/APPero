@@ -1,0 +1,106 @@
+name: Firebase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firebase/**'
+      - 'tools/admin/**'
+      - '.github/workflows/firebase.yml'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to run'
+        type: choice
+        required: true
+        default: seed
+        options: [seed, set-role]
+      email:
+        description: 'set-role: user email (or use uid)'
+        required: false
+      uid:
+        description: 'set-role: user uid (or use email)'
+        required: false
+      role:
+        description: 'set-role: role to assign'
+        type: choice
+        required: false
+        default: admin
+        options: [admin, reviewer, none]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase
+  cancel-in-progress: false
+
+env:
+  FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID || 'appero-store' }}
+
+jobs:
+  test-and-deploy:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - name: Rules tests (emulators)
+        run: npm test -w firebase
+      - name: Deploy Firestore rules and indexes
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is missing (see docs/SETUP.md)"; exit 1
+          fi
+          KEY_FILE="$(mktemp)"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$KEY_FILE"
+          export GOOGLE_APPLICATION_CREDENTIALS="$KEY_FILE"
+          cd firebase
+          npx firebase deploy --only firestore:rules,firestore:indexes --project "$FIREBASE_PROJECT_ID" --non-interactive
+
+  admin-task:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Run admin script
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          ACTION: ${{ inputs.action }}
+          IN_EMAIL: ${{ inputs.email }}
+          IN_UID: ${{ inputs.uid }}
+          IN_ROLE: ${{ inputs.role }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is missing (see docs/SETUP.md)"; exit 1
+          fi
+          KEY_FILE="$(mktemp)"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$KEY_FILE"
+          export GOOGLE_APPLICATION_CREDENTIALS="$KEY_FILE"
+          if [ "$ACTION" = "seed" ]; then
+            npm run admin:seed
+          else
+            ARGS=(--role "$IN_ROLE")
+            [ -n "$IN_EMAIL" ] && ARGS+=(--email "$IN_EMAIL")
+            [ -n "$IN_UID" ] && ARGS+=(--uid "$IN_UID")
+            npm run admin:set-role -- "${ARGS[@]}"
+          fi
