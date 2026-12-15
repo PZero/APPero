@@ -6,7 +6,7 @@ name: Pages
 #   the one of the live site (build.json). Rebuild only if different (or if the site is older
 #   than 24 hours, so relative dates stay fresh). This is how approvals made in the admin
 #   panel reach the static pages without Cloud Functions.
-# Setup: docs/SETUP.md. Repository variables PUBLIC_FIREBASE_* (public), secret FIREBASE_SERVICE_ACCOUNT.
+# Setup: docs/SETUP.md. Web config in site/src/firebase.config.ts (public), secret FIREBASE_SERVICE_ACCOUNT.
 
 on:
   push:
@@ -89,12 +89,6 @@ jobs:
       - name: Build
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}
-          PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.PUBLIC_FIREBASE_AUTH_DOMAIN }}
-          PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.PUBLIC_FIREBASE_PROJECT_ID }}
-          PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ vars.PUBLIC_FIREBASE_STORAGE_BUCKET }}
-          PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
-          PUBLIC_FIREBASE_APP_ID: ${{ vars.PUBLIC_FIREBASE_APP_ID }}
         run: npm run build -w site
       - uses: actions/upload-pages-artifact@v3
         with:
