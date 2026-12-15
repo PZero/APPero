@@ -9,7 +9,9 @@ import { init } from './lib.mjs';
 export const ROLES = ['admin', 'reviewer', 'none'];
 
 export async function setRole(auth, { email, uid, role }) {
+  email = email?.trim() || undefined; uid = uid?.trim() || undefined;
   if (!ROLES.includes(role)) throw new Error(`--role must be one of: ${ROLES.join(', ')}`);
+  if (uid && uid.includes('@')) { email = email || uid; uid = undefined; } // an email typed in the uid field
   if (!email && !uid) throw new Error('Provide --email or --uid');
   const user = uid ? await auth.getUser(uid) : await auth.getUserByEmail(email);
   const claims = { ...(user.customClaims || {}) };

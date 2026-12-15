@@ -111,6 +111,7 @@ export const en: Record<keyof typeof it, string> = {
   'score.of': '/100',
 
   'area.reachability': 'Reachability',
+  'area.serviceWorker': 'Service worker',
   'area.installability': 'Installability',
   'area.offline': 'Offline',
   'area.performance': 'Performance',
