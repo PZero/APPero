@@ -44,9 +44,9 @@ jobs:
       - name: Always build on push and manual runs
         if: github.event_name != 'schedule'
         run: echo "FORCE=true" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: github.event_name == 'schedule'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: github.event_name == 'schedule'
         with:
           node-version-file: .nvmrc
@@ -78,8 +78,8 @@ jobs:
     if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
