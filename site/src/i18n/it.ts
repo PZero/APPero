@@ -109,6 +109,7 @@ export const it = {
   'score.of': '/100',
 
   'area.reachability': 'Raggiungibilità',
+  'area.serviceWorker': 'Service worker',
   'area.installability': 'Installabilità',
   'area.offline': 'Offline',
   'area.performance': 'Prestazioni',

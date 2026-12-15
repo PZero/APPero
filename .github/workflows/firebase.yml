@@ -19,7 +19,7 @@ on:
         description: 'set-role: user email (or use uid)'
         required: false
       uid:
-        description: 'set-role: user uid (or use email)'
+        description: 'set-role: user uid (leave empty when using email)'
         required: false
       role:
         description: 'set-role: role to assign'
