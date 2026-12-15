@@ -25,3 +25,5 @@
 | 15/12/2026 | Licenza a pagamento rimandata | Richiesta dell'utente; non serve prima di avere sviluppatori esterni |
 | 15/12/2026 | Una sola approvazione; per ora l'unico admin e revisore è l'utente | Richiesta dell'utente; regola da rivedere quando arriveranno altri revisori |
 | 15/12/2026 | Repository rinominato in `PZero/APPero` | GitHub non accetta la ò; il nome senza trattino finale è più pulito |
+| 15/12/2026 | Motore di qualità open source (codice e regole pubblici) | Il punteggio è visibile a tutti, quindi le regole devono esserlo; gli sviluppatori possono verificare l'app prima di inviarla |
+| 15/12/2026 | Store generalista: qualsiasi tipo di app, purché di qualità | Richiesta dell'utente; la personalità si deciderà dopo aver visto le prime app |

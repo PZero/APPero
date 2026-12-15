@@ -13,7 +13,7 @@
 - Repository `PZero/APPero` (rinominato da `APPer-`), con README bilingue e banner.
 
 ## Prossimi passi
-1. Scegliere il dominio e chiudere le altre domande aperte in `docs/DOMANDE-APERTE.md`.
+1. Scegliere il dominio (unica domanda aperta in `docs/DOMANDE-APERTE.md`).
 2. Fase 0 della roadmap (fondamenta), solo quando l'utente decide di iniziare a sviluppare.
 
 ## In pausa
@@ -25,3 +25,4 @@
 - 2026-12-14: nome scelto (APPerò), progettazione funzionale completa, repo con README bilingue, documento di architettura, comandi di sessione.
 - 2026-12-15: piano Blaze rimandato a dopo il lancio; repo rinominato in `PZero/APPero`.
 - 2026-12-15: soglie severe da subito (test sulle app dell'utente), punteggio visibile a tutti, una sola approvazione.
+- 2026-12-15: motore di qualità open source, store generalista.
