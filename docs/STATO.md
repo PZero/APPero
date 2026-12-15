@@ -20,7 +20,9 @@
 ## In pausa
 - Monetizzazione: solo prevista nel modello dati.
 - Piano Blaze di Firebase: dopo il lancio.
+- Licenza a pagamento e doppia approvazione: da rivedere più avanti.
 
 ## Registro
 - 2026-12-14: nome scelto (APPerò), progettazione funzionale completa, repo con README bilingue, documento di architettura, comandi di sessione.
 - 2026-12-15: piano Blaze rimandato a dopo il lancio; rinomina del repo in `APPero` da fare a mano.
+- 2026-12-15: soglie severe da subito (test sulle app dell'utente), punteggio visibile a tutti, una sola approvazione.

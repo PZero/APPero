@@ -20,3 +20,7 @@
 | 14/12/2026 | Nome del progetto: APPerò | Gioco di parole app + "ah però!": lo stupore davanti a una cosa fatta bene, coerente con la boutique |
 | 14/12/2026 | README bilingue IT/EN con banner e diagrammi Mermaid | Richiesta dell'utente: vetrina del progetto su GitHub |
 | 15/12/2026 | Piano Blaze di Firebase solo dopo il lancio | Richiesta dell'utente; si parte dal piano gratuito Spark |
+| 15/12/2026 | Soglie di qualità severe da subito, tarate provandole sulle app dell'utente | Richiesta dell'utente; si capisce sul campo se sono giuste |
+| 15/12/2026 | Punteggio di qualità visibile a tutti | Richiesta dell'utente; trasparenza della boutique |
+| 15/12/2026 | Licenza a pagamento rimandata | Richiesta dell'utente; non serve prima di avere sviluppatori esterni |
+| 15/12/2026 | Una sola approvazione; per ora l'unico admin e revisore è l'utente | Richiesta dell'utente; regola da rivedere quando arriveranno altri revisori |
