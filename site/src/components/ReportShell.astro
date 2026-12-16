@@ -1,0 +1,40 @@
+---
+// Static shell of the review report. The island (client/report.ts) reads the app id from the URL
+// (pretty `/{lang}/report/{appId}/`, or `?app=` after the 404.html redirect) and loads the rounds from Firestore.
+import Button from './Button.astro';
+import { getData } from '../data/store';
+import { t } from '../i18n';
+import controlsFile from '../../../kit/review/controls.json';
+import type { Lang } from '../data/types';
+import '../styles/report.css';
+
+interface Props { lang: Lang; appId?: string }
+const { lang, appId = '' } = Astro.props;
+const { apps } = await getData();
+// Only the controls the AI reviewer judges (kind ai/device): titles and rule text, IT/EN.
+const controls = Object.fromEntries(controlsFile.controls.filter((c) => c.kind !== 'auto').map((c) => [c.id, { a: c.area, t: c.title, e: c.titleEn, w: c.what, we: c.whatEn ?? '' }]));
+// Public fields of the published apps (Firestore hides unpublished apps from anonymous readers).
+const known = Object.fromEntries(apps.map((a) => [a.id, { name: a.listing.name, icon: a.listing.iconUrl, slug: a.slug, maskable: a.listing.iconMaskable !== false, bg: a.listing.backgroundColor ?? '', tint: a.listing.themeColor ?? '' }]));
+---
+<div class="container rp" id="report-root" data-app-id={appId} aria-busy="true">
+  <p class="visually-hidden" role="status">{t(lang, 'report.loading')}</p>
+  <section class="rp-hero soft-card" aria-hidden="true">
+    <div class="rp-hero__id"><span class="skeleton skeleton--icon" style="--sk-size:72px"></span><div style="flex:1"><div class="skeleton skeleton--text skeleton--w60"></div><div class="skeleton skeleton--text skeleton--w80" style="block-size:2rem"></div></div></div>
+    <div class="skeleton skeleton--text" style="margin-top:1.5rem"></div>
+    <div class="skeleton skeleton--text skeleton--w80"></div>
+  </section>
+  <div class="rp-grid" aria-hidden="true">
+    <section class="soft-card"><div class="skeleton skeleton--text skeleton--w60"></div><div class="skeleton" style="block-size:12rem;border-radius:var(--radius-md);margin-top:1rem"></div></section>
+    <section class="soft-card"><div class="skeleton skeleton--text skeleton--w60"></div><div class="skeleton" style="block-size:12rem;border-radius:var(--radius-md);margin-top:1rem"></div></section>
+  </div>
+</div>
+<dialog class="dlg dlg--full rp-lb" id="rp-lightbox" aria-labelledby="rp-lb-cap">
+  <figure class="rp-lb__fig">
+    <img alt="" class="rp-lb__img" />
+    <figcaption id="rp-lb-cap" class="rp-lb__cap"></figcaption>
+  </figure>
+  <Button variant="secondary" iconOnly icon="x" label={t(lang, 'report.close')} data-lb-close class="rp-lb__close" {lang} />
+</dialog>
+<script type="application/json" id="rp-controls" set:html={JSON.stringify(controls)} />
+<script type="application/json" id="rp-known" set:html={JSON.stringify(known)} />
+<script>import '../client/report';</script>

@@ -121,3 +121,20 @@ Il CSS è già pronto: con il solo CSS le pagine sono già Meraviglia e nulla si
 24. `pages/404.astro`: §10 (`.wm`, bubble, tessera "?", niente stili inline).
 25. `public/offline.html`: §10.
 26. `pages/index.astro` (scelta lingua): usa `.wm` e i nuovi pulsanti (già da CSS).
+
+---
+## 11. Report di revisione (16/12/2026)
+Rotta `/{lang}/report/{appId}/`, `noindex`, senza CTA band. Dati: `apps/{appId}/reviews` (lettura pubblica) + campi pubblici dell'app (schede pubblicate dal build; per le altre `apps/{appId}` solo se chi legge è membro o staff, altrimenti "La tua app"). Demo: `PUBLIC_DEMO_ADMIN=true` o `?demo=1` (fixture `site/src/data/fixtures/review-demo.json`).
+**Rotta dinamica su GitHub Pages**: le app pubblicate hanno la pagina generata al build (200). Per ogni altro id GitHub Pages serve `404.html`, il cui script inline (prima del disegno) reindirizza a `/{lang}/report/?app={appId}`; lo shell legge l'id e rimette l'URL bello con `history.replaceState` (anche il link di lingua). Id ammessi: `[a-z0-9][a-z0-9._-]*`.
+Ordine (mobile, una colonna; @1024 due colonne):
+1. **Testata** `soft-card` tinta col `themeColor`: icona 72, eyebrow, `h1` nome; Medal lg (voto del giro mostrato + "Giro N · data"); pillola del giro più recente ("Giro 2 di 2 gratuiti" / "Giro 3 · In attesa di approvazione" / "In corso…" / "Non riuscito: motivo", solo IT per il motivo) + "Versione · data"; se il giro recente non è finito, riquadro d'attesa e "qui sotto l'ultimo giro completato"; verdetto (bloccanti = fondo rosso tenue con icona; altrimenti menta); "In breve" = riassunto del revisore AI + "Decide sempre una persona".
+2. **Grafici** (metodo dataviz; colori `--viz-*` in `styles/report.css`, validati chiaro e scuro):
+   - *Esiti*: barra segmentata sottile (14 px, varco 2 px) + legenda con icona, nome e numero: è una parte-del-tutto con ≤ 5 parti, la legenda porta le cifre. "Non si applica" in una riga di testo.
+   - *Area per area*: lista di misuratori (un solo colore, valore a fine riga in Unbounded, linea tratteggiata "Minimo 60"; sotto 60 etichetta rossa con icona). Barra sotto il nome < 768, sulla stessa riga da 768. Aree non valutate in una riga di testo.
+   - *Giro dopo giro* (solo con ≥ 2 giri completati): linea 2 px con punti e valori, riferimento tratteggiato "Buona · 70", tabella "Vedi i numeri".
+   Tooltip solo col mouse; ogni valore è anche testo.
+3. **Da sistemare prima**: filtri Area ed Esito (select nativi, uno sotto l'altro su telefono); di base bloccanti → da migliorare → consigli; le voci "da verificare a mano" dietro un pulsante. Ogni voce: Cosa abbiamo visto (motivazione AI), Perché conta (per area), Cosa chiediamo (regola della lista, solo IT), Le prove (miniature → lightbox, rete e cookie con l'inventario, testo/struttura), certezza con tre puntini, codice della voce. I bloccanti sono aperti.
+4. **Cosa va già bene**: superati per area, chiusi. 5. **Cosa abbiamo visto al primo avvio**: servizi esterni, cookie prima del consenso, banner (c'è? Rifiuta/X, Accetta, non ricompare), senza rete, errori console, chiavi salvate (mai valori).
+6. **Come funzionano i giri** (regola + pallini dei giri gratuiti usati) e **E adesso?** (passi, frase per l'assistente AI su card notte, guida, pagina dell'app se pubblicata).
+Stati: skeleton; vuoto ("Il primo giro non è ancora partito"); non trovato; errore con "Riprova". Mai chiavi o JSON a schermo.
+Admin: nel dettaglio app la sezione "Revisore AI" (stato del giro, giri gratuiti usati, ultimo giro completato con anello e conteggi, "Apri il report"); per un giro `awaiting_approval` il pulsante "Approva il giro" (solo admin, con conferma) scrive solo `approval: { by, at }`. Nella lista, tag "Giro da approvare".

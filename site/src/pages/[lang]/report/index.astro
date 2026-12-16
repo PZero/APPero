@@ -1,0 +1,17 @@
+---
+// /{lang}/report/ : shell for any app id (unpublished apps are not known at build time).
+// GitHub Pages serves 404.html for /{lang}/report/{appId}/; its inline script redirects here with ?app={appId}
+// and the island puts the pretty URL back with history.replaceState. See docs/design/PAGINE.md §11.
+import Layout from '../../../layouts/Layout.astro';
+import ReportShell from '../../../components/ReportShell.astro';
+import { t } from '../../../i18n';
+import type { Lang } from '../../../data/types';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'it' } }, { params: { lang: 'en' } }];
+}
+const lang = Astro.params.lang as Lang;
+---
+<Layout lang={lang} path="report/" title={t(lang, 'report.title')} description={t(lang, 'report.desc')} noindex noAlternates cta={false}>
+  <ReportShell {lang} />
+</Layout>

@@ -14,6 +14,16 @@ import { t } from '../i18n';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>404 · APPerò</title>
+    {/* Report pages of apps not known at build time: /{lang}/report/{appId}/ -> the report shell with ?app= (it restores the pretty URL). */}
+    <script is:inline define:vars={{ base: asset('') }}>
+      (function () {
+        var m = location.pathname.slice(base.length - 1).match(/^\/(it|en)\/report\/([a-z0-9][a-z0-9._-]{0,200})\/?$/i);
+        if (!m) return;
+        document.documentElement.style.visibility = 'hidden';
+        var q = new URLSearchParams(location.search); q.set('app', m[2].toLowerCase());
+        location.replace(base + m[1] + '/report/?' + q + location.hash);
+      })();
+    </script>
     <link rel="icon" href={asset('icons/icon.svg')} type="image/svg+xml" />
   </head>
   <body>

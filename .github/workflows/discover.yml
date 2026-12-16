@@ -56,6 +56,13 @@ jobs:
           if [ -n "$ONLY_REPO" ]; then args+=(--repo "$ONLY_REPO"); fi
           npm run discover -w tools -- "${args[@]}"
 
+      # Apps that just reached "in_review" get their first AI review round (2 free per app); due rounds are started.
+      - name: Start AI review rounds
+        if: ${{ !inputs.dry_run }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run review:enqueue -w tools
+
       - name: Remove credentials
         if: always()
         run: rm -f "$RUNNER_TEMP/firebase-sa.json"

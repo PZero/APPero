@@ -26,7 +26,7 @@ There are **two entrances**. GitHub is not required.
 1. **Add the APPerò connector once** to your assistant: `https://appero-store.web.app/mcp`. In Claude: Settings → Connectors → Add custom connector. ChatGPT, Cursor and other assistants that support remote MCP servers work the same way.
 2. In the conversation about your app, say: **"Propose this app to APPerò"**. The assistant reads the store guide and does the rest: it checks the live app, tells you what to fix, and asks before anything that publishes.
 3. It gives you a small file to publish at **`https://<your-domain>/.well-known/appero.json`** (the site root, even if the app lives in a sub-folder). It proves the site is yours: nothing in it is secret and the assistant never asks for passwords or keys.
-4. The assistant submits the app. A person reviews it, then it is in the showcase.
+4. The assistant submits the app. An AI reviewer examines it (the first two review rounds are free and start immediately; from the third we approve them as soon as possible), then a person decides and it is in the showcase. `get_status` gives the link to the detailed report.
 
 The app must be an **installable PWA served from its own https origin**: a Claude artifact, or a page on somebody else's domain, cannot be submitted as is. Turn it into a PWA first (manifest, service worker, icons, offline page), deploy it on a host you control (Firebase Hosting, GitHub Pages, Netlify, Cloudflare Pages…), then propose it. Your assistant can do all of this with you.
 
@@ -189,8 +189,9 @@ Done. The store finds the app within 24 hours.
 
 1. **Discovery**: within one night, the store finds the new release.
 2. **Automatic checks**: the same engine as your workflow, run by the store.
-3. **Human review**: a person tries the app.
-4. **In the showcase**: the app gets its own page in Italian and English, with its quality score visible to everyone.
+3. **AI review round**: an AI reviewer opens the app in a real browser (phone and desktop, offline, cookie banner included), judges the judgment controls of the [checklist](https://github.com/PZero/APPero/blob/main/docs/qualita/CHECKLIST.md) and writes a detailed report with evidence. **The first two review rounds of each app are free and start by themselves.** From the third round on, we approve each round ourselves, as soon as possible. The counter starts again from zero every time the app is published, so updates get two free rounds too. A new round starts when you call `submit_app` with a new `version` (or when the nightly run sees a new release); submitting the same version again with nothing changed does not spend a round.
+4. **Human review**: a person reads the report, tries the app and decides.
+5. **In the showcase**: the app gets its own page in Italian and English, with its quality score visible to everyone.
 
 To see the status of your apps, sign in to the store with your GitHub account.
 

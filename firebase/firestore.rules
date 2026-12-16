@@ -66,6 +66,25 @@ service cloud.firestore {
           && (!('review' in request.resource.data.diff(resource.data).affectedKeys())
               || request.resource.data.review.by == request.auth.uid));
 
+      // AI review rounds (docs/MODELLO-DATI.md). Results are public data: readable by anyone who knows the appId.
+      // Only the system (Admin SDK) creates and fills a round; the only client write is the admin's approval of a
+      // round that is awaiting approval (the third round onwards), which a Cloud Function then starts.
+      match /reviews/{roundId} {
+        allow read: if true;
+        allow update: if isAdmin()
+          && changedOnly(['approval'])
+          && resource.data.status == 'awaiting_approval'
+          && !('approval' in resource.data)
+          && request.resource.data.approval.keys().hasOnly(['by', 'at'])
+          && request.resource.data.approval.by == request.auth.uid
+          && request.resource.data.approval.at is timestamp;
+
+        // Admin-only part of a round (raw notes, prompt-injection flag): never public.
+        match /private/{doc} {
+          allow read: if isStaff();
+        }
+      }
+
       match /checks/{checkId} {
         allow read: if get(/databases/$(database)/documents/apps/$(appId)).data.status == 'published'
           || isStaff()

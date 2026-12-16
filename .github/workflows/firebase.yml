@@ -86,6 +86,8 @@ jobs:
           export GOOGLE_APPLICATION_CREDENTIALS="$KEY_FILE"
           cd firebase
           npx firebase deploy --only firestore:rules,firestore:indexes --project "$FIREBASE_PROJECT_ID" --non-interactive
+          # Storage rules (public read of the AI review screenshots only). Needs the bucket: docs/SETUP.md, step 10. Not fatal until it exists.
+          npx firebase deploy --only storage --project "$FIREBASE_PROJECT_ID" --non-interactive || echo "::warning::Storage rules not deployed: create the Storage bucket first (docs/SETUP.md, step 10)"
 
   deploy-functions:
     # Needs the Blaze plan. On push it runs only when the repository variable FUNCTIONS_ENABLED is 'true';

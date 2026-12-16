@@ -185,6 +185,14 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
           </div>
           <p class="meta honest">{k('dev.score.honest')}</p>
         </div>
+        <div class="rounds soft-card" id="review-rounds">
+          <span class="level__ico rounds__ico"><Icon name="refresh-cw" size={20} /></span>
+          <div>
+            <h3 class="sub-h">{k('dev.rounds.t')}</h3>
+            <p>{k('report.rules.free')} {k('report.rules.third')} {k('report.rules.reset')}</p>
+            <p class="meta">{k('dev.rounds.d')}</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -344,6 +352,10 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .area-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .area-chip { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0.25rem 0.75rem; border-radius: var(--radius-pill); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-medium); background: var(--color-success-soft); color: var(--color-success); }
   .area-chip--soon { background: transparent; color: var(--color-text-2); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+  .rounds { grid-column: 1 / -1; display: flex; gap: var(--space-4); align-items: flex-start; }
+  .rounds .sub-h { margin-block-end: var(--space-2); }
+  .rounds p + p { margin-block-start: var(--space-2); }
+  .rounds__ico { flex: none; background: var(--pastel-lilac); color: var(--brand-ink); }
   .honest { margin-block-start: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-border-strong); }
 
   /* Guide. */

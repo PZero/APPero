@@ -1,0 +1,4136 @@
+{
+ "_note": "Demo data for the report page and the admin panel (PUBLIC_DEMO_ADMIN=true or ?demo=1). Generated; shapes follow docs/MODELLO-DATI.md \"Revisore AI\".",
+ "apps": {
+  "pzero--respiro": {
+   "reviewRounds": {
+    "used": 2,
+    "freeLimit": 2,
+    "total": 2,
+    "resetAt": null,
+    "latest": {
+     "id": "r0002",
+     "status": "done",
+     "appVersion": "v1.4.0"
+    }
+   },
+   "reviews": [
+    {
+     "id": "r0002",
+     "number": 2,
+     "cycleNumber": 2,
+     "free": true,
+     "trigger": "resubmit",
+     "status": "done",
+     "appVersion": "v1.4.0",
+     "model": "claude",
+     "createdAt": "2026-12-16T08:40:00.000Z",
+     "dispatchedAt": "2026-12-16T08:40:04.000Z",
+     "startedAt": "2026-12-16T08:41:00.000Z",
+     "finishedAt": "2026-12-16T08:49:12.000Z",
+     "results": [
+      {
+       "id": "FUN-13",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "FUN-14",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "FUN-15",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.86,
+       "rationale": {
+        "it": "Il percorso principale (scegli un ritmo, respira, vedi la sessione nel diario) funziona dall'inizio alla fine.",
+        "en": "The main path (pick a rhythm, breathe, see the session in the diary) works end to end."
+       },
+       "evidence": [
+        {
+         "type": "dom",
+         "ref": "dom",
+         "note": "Tre pagine interne raggiunte dai link principali, nessun errore."
+        }
+       ]
+      },
+      {
+       "id": "FUN-16",
+       "area": "FUN",
+       "outcome": "needs_human",
+       "confidence": 0.3,
+       "rationale": {
+        "it": "Dalle prove raccolte non si può dire con certezza: lo guarda una persona.",
+        "en": "The evidence is not enough to be sure: a person will look at it."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-15",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-16",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-17",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-18",
+       "area": "INS",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-19",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "OFF-08",
+       "area": "OFF",
+       "outcome": "improve",
+       "confidence": 0.72,
+       "rationale": {
+        "it": "Senza rete la pagina «Guida» resta vuota: scrivi che il video serve la connessione e lascia il resto leggibile.",
+        "en": "Offline, the \"Guide\" page stays empty: say the video needs a connection and keep the rest readable."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "04-offline.jpg",
+         "note": "Ricarica senza rete: la Guida mostra un riquadro vuoto."
+        },
+        {
+         "type": "text",
+         "ref": "text",
+         "note": "Nessun testo che spieghi il riquadro vuoto."
+        }
+       ]
+      },
+      {
+       "id": "OFF-09",
+       "area": "OFF",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Le sessioni salvate restano anche ricaricando senza rete.",
+        "en": "Saved sessions stay even when reloading offline."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "04-offline.jpg",
+         "note": "Diario visibile senza rete."
+        }
+       ]
+      },
+      {
+       "id": "OFF-13",
+       "area": "OFF",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-02",
+       "area": "ACC",
+       "outcome": "improve",
+       "confidence": 0.76,
+       "rationale": {
+        "it": "Il testo sotto il timer è migliorato (3,9:1) ma non basta ancora: servono 4,5:1. Basta scurire il grigio di un passo.",
+        "en": "The text under the timer is better (3.9:1) but not there yet: it needs 4.5:1. Darken the grey by one step."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "Didascalia «Sessione di oggi»."
+        }
+       ]
+      },
+      {
+       "id": "ACC-03",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-06",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.84,
+       "rationale": {
+        "it": "Il cerchio della respirazione ora è un pulsante: si raggiunge e si avvia con la tastiera.",
+        "en": "The breathing circle is now a button: it can be reached and started by keyboard."
+       },
+       "evidence": [
+        {
+         "type": "dom",
+         "ref": "dom",
+         "note": "button.breath-circle con etichetta «Inizia»."
+        }
+       ]
+      },
+      {
+       "id": "ACC-07",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-08",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-10",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-13",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-15",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-16",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-17",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-19",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-20",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-21",
+       "area": "ACC",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-22",
+       "area": "ACC",
+       "outcome": "tip",
+       "confidence": 0.7,
+       "rationale": {
+        "it": "Una breve dichiarazione di accessibilità (anche una pagina) aiuta chi ha bisogno di sapere cosa aspettarsi.",
+        "en": "A short accessibility statement (even one page) helps people know what to expect."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-11",
+       "area": "SEC",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-13",
+       "area": "SEC",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-14",
+       "area": "SEC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-03",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-04",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-06",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-07",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-08",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-09",
+       "area": "PRIV",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-10",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-11",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-12",
+       "area": "PRIV",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-01",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-02",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-03",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Il banner compare al primo avvio, prima di caricare il video.",
+        "en": "The banner shows at first launch, before the video loads."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "02-cookie-banner.jpg",
+         "note": "Banner al primo avvio."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-04",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.92,
+       "rationale": {
+        "it": "Ora prima del consenso non parte nulla di terzi: il video si carica solo dopo «Accetta» e i font sono ospitati dall'app.",
+        "en": "Now nothing third-party starts before consent: the video loads only after \"Accept\" and the fonts are self-hosted."
+       },
+       "evidence": [
+        {
+         "type": "network",
+         "ref": "network",
+         "note": "Al primo avvio solo richieste all'origine dell'app e a plausible.io (statistiche anonime)."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-05",
+       "area": "PRIV",
+       "outcome": "blocking",
+       "confidence": 0.88,
+       "rationale": {
+        "it": "«Rifiuta» adesso c'è, ma è un link grigio piccolo sotto un grande «Accetta» viola: deve avere la stessa evidenza. Rendilo un pulsante della stessa forma e dimensione.",
+        "en": "\"Reject\" is there now, but it is a small grey link under a large purple \"Accept\": it must stand out just as much. Make it a button of the same shape and size."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "02-cookie-banner.jpg",
+         "note": "«Accetta» 296×48 px, «Rifiuta» link di 13 px."
+        },
+        {
+         "type": "screenshot",
+         "ref": "03-banner-360.jpg",
+         "note": "A 360 px «Rifiuta» finisce sotto la piega."
+        },
+        {
+         "type": "dom",
+         "ref": "dom",
+         "note": "Rifiuta è un <a> senza stile di pulsante; Accetta è un <button>."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-06",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-07",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-08",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-09",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-10",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-11",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-12",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.85,
+       "rationale": {
+        "it": "Dopo «Rifiuta» e una ricarica il banner non ricompare e non parte nulla di terzi.",
+        "en": "After \"Reject\" and a reload the banner does not return and nothing third-party starts."
+       },
+       "evidence": [
+        {
+         "type": "network",
+         "ref": "network",
+         "note": "Nessuna richiesta a youtube.com dopo il rifiuto."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-13",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-14",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-15",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-16",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-17",
+       "area": "PRIV",
+       "outcome": "improve",
+       "confidence": 0.83,
+       "rationale": {
+        "it": "Il banner è ancora in inglese con l'app in italiano.",
+        "en": "The banner is still in English with the app in Italian."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "02-cookie-banner.jpg",
+         "note": "Testo «We use cookies…»."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-18",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-19",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-20",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-21",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-06",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Gli screenshot della scheda corrispondono a quello che si vede aprendo l'app.",
+        "en": "The listing screenshots match what you see when you open the app."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "La prima schermata è la stessa del primo screenshot della scheda."
+        }
+       ]
+      },
+      {
+       "id": "SCH-07",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-09",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-10",
+       "area": "SCH",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-12",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-13",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-14",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-16",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-17",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-01",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-02",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-03",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-04",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-06",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-07",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-08",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-09",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-10",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-11",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-12",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-13",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-14",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-15",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-16",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-17",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-18",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-19",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-20",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-21",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-22",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-23",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-24",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-25",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-26",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-01",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-02",
+       "area": "CUR",
+       "outcome": "needs_human",
+       "confidence": 0.3,
+       "rationale": {
+        "it": "Dalle prove raccolte non si può dire con certezza: lo guarda una persona.",
+        "en": "The evidence is not enough to be sure: a person will look at it."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-03",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-04",
+       "area": "CUR",
+       "outcome": "improve",
+       "confidence": 0.68,
+       "rationale": {
+        "it": "Su schermo largo il contenuto si allunga a tutta pagina: il cerchio diventa enorme e il testo corre su righe lunghissime. Metti una larghezza massima.",
+        "en": "On a wide screen the content stretches across the page: the circle gets huge and the text runs on very long lines. Add a maximum width."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "05-home-desktop.jpg",
+         "note": "A 1280 px le righe superano i 140 caratteri."
+        }
+       ]
+      },
+      {
+       "id": "CUR-05",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-06",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.86,
+       "rationale": {
+        "it": "Ora tutta l'interfaccia segue la lingua del telefono.",
+        "en": "Now the whole interface follows the phone's language."
+       },
+       "evidence": [
+        {
+         "type": "text",
+         "ref": "text",
+         "note": "Etichette «Inizia» e «Diario»."
+        }
+       ]
+      },
+      {
+       "id": "CUR-07",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-08",
+       "area": "CUR",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-09",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-10",
+       "area": "CUR",
+       "outcome": "tip",
+       "confidence": 0.62,
+       "rationale": {
+        "it": "Il tema scuro c'è ma alcune card restano bianche: vale la pena rifinirlo.",
+        "en": "There is a dark theme, but some cards stay white: worth polishing."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "Card del diario chiara anche con il tema scuro del sistema."
+        }
+       ]
+      },
+      {
+       "id": "MAN-08",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-09",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-10",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      }
+     ],
+     "counts": {
+      "pass": 69,
+      "improve": 4,
+      "blocking": 1,
+      "tip": 2,
+      "not_applicable": 18,
+      "needs_human": 12
+     },
+     "areaScores": {
+      "FUN": 100,
+      "INS": 100,
+      "OFF": 90,
+      "ACC": 90,
+      "SEC": 100,
+      "PRIV": 0,
+      "SCH": 100,
+      "ETI": 100,
+      "CUR": 90
+     },
+     "overall": 80,
+     "summary": {
+      "it": "Bel passo avanti: niente più servizi di terzi prima del consenso, il cerchio si usa con la tastiera e l'interfaccia parla italiano. Resta un bloccante: «Rifiuta» deve essere un pulsante evidente quanto «Accetta». Poi contrasto della didascalia, pagina Guida senza rete e banner in italiano.",
+      "en": "A big step forward: no third-party services before consent, the circle works by keyboard and the interface speaks Italian. One blocker left: \"Reject\" must be a button as visible as \"Accept\". Then the caption contrast, the Guide page offline and the banner in Italian."
+     },
+     "screenshots": [
+      {
+       "name": "01-home-mobile.jpg",
+       "path": "/APPero/fixtures/respiro/shot-1.svg",
+       "viewport": "mobile-390",
+       "caption": "Prima schermata a 390x844, prima di qualunque interazione",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 83002
+      },
+      {
+       "name": "02-cookie-banner.jpg",
+       "path": "/APPero/fixtures/respiro/shot-2.svg",
+       "viewport": "mobile-390",
+       "caption": "Banner dei cookie al primo avvio",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 80220
+      },
+      {
+       "name": "03-banner-360.jpg",
+       "path": "/APPero/fixtures/respiro/shot-2.svg",
+       "viewport": "mobile-360",
+       "caption": "Banner a 360x640 (tutti i pulsanti visibili?)",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 70110
+      },
+      {
+       "name": "04-offline.jpg",
+       "path": "/APPero/fixtures/respiro/shot-1.svg",
+       "viewport": "mobile-390",
+       "caption": "Ricarica senza rete",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 61540
+      },
+      {
+       "name": "05-home-desktop.jpg",
+       "path": "/APPero/fixtures/respiro/shot-wide.svg",
+       "viewport": "desktop-1280",
+       "caption": "Prima schermata a 1280x800",
+       "width": 1920,
+       "height": 1080,
+       "bytes": 118900
+      }
+     ],
+     "inventory": {
+      "thirdPartyHosts": [
+       {
+        "host": "plausible.io",
+        "count": 2,
+        "types": [
+         "script",
+         "xhr"
+        ]
+       }
+      ],
+      "cookiesBeforeConsent": [],
+      "storageKeys": {
+       "local": [
+        "respiro.settings",
+        "respiro.sessions",
+        "respiro.consent"
+       ],
+       "session": []
+      },
+      "cookieBanner": {
+       "detected": true,
+       "vendor": null,
+       "hasReject": true,
+       "hasAccept": true,
+       "bannerAfterReload": false
+      },
+      "offline": {
+       "works": true
+      },
+      "consoleErrors": 1
+     },
+     "usage": {
+      "calls": 6,
+      "inputTokens": 182000,
+      "outputTokens": 21400,
+      "cacheReadTokens": 120000,
+      "cacheCreationTokens": 40000,
+      "estimatedCostUsd": 0.69,
+      "tokenCap": 400000,
+      "capReached": false
+     }
+    },
+    {
+     "id": "r0001",
+     "number": 1,
+     "cycleNumber": 1,
+     "free": true,
+     "trigger": "submit",
+     "status": "done",
+     "appVersion": "v1.3.0",
+     "model": "claude",
+     "createdAt": "2026-12-14T09:02:00.000Z",
+     "dispatchedAt": "2026-12-14T09:02:05.000Z",
+     "startedAt": "2026-12-14T09:03:00.000Z",
+     "finishedAt": "2026-12-14T09:11:40.000Z",
+     "results": [
+      {
+       "id": "FUN-13",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "FUN-14",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "FUN-15",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.86,
+       "rationale": {
+        "it": "Il percorso principale (scegli un ritmo, respira, vedi la sessione nel diario) funziona dall'inizio alla fine.",
+        "en": "The main path (pick a rhythm, breathe, see the session in the diary) works end to end."
+       },
+       "evidence": [
+        {
+         "type": "dom",
+         "ref": "dom",
+         "note": "Tre pagine interne raggiunte dai link principali, nessun errore."
+        }
+       ]
+      },
+      {
+       "id": "FUN-16",
+       "area": "FUN",
+       "outcome": "needs_human",
+       "confidence": 0.3,
+       "rationale": {
+        "it": "Dalle prove raccolte non si può dire con certezza: lo guarda una persona.",
+        "en": "The evidence is not enough to be sure: a person will look at it."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-15",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-16",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-17",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-18",
+       "area": "INS",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-19",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "OFF-08",
+       "area": "OFF",
+       "outcome": "improve",
+       "confidence": 0.74,
+       "rationale": {
+        "it": "Senza rete la pagina «Guida» mostra un riquadro vuoto al posto del video, senza spiegare perché.",
+        "en": "Offline, the \"Guide\" page shows an empty box instead of the video, without saying why."
+       },
+       "evidence": [
+        {
+         "type": "text",
+         "ref": "text",
+         "note": "Nessun messaggio visibile nella pagina Guida senza rete."
+        }
+       ]
+      },
+      {
+       "id": "OFF-09",
+       "area": "OFF",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "OFF-13",
+       "area": "OFF",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-02",
+       "area": "ACC",
+       "outcome": "improve",
+       "confidence": 0.78,
+       "rationale": {
+        "it": "Il testo grigio chiaro sotto il timer ha un contrasto di circa 3,1:1; per il testo normale servono 4,5:1.",
+        "en": "The light grey text under the timer has a contrast of about 3.1:1; normal text needs 4.5:1."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "Didascalia «Sessione di oggi» grigio chiaro su bianco."
+        }
+       ]
+      },
+      {
+       "id": "ACC-03",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-06",
+       "area": "ACC",
+       "outcome": "blocking",
+       "confidence": 0.82,
+       "rationale": {
+        "it": "Il cerchio che avvia la respirazione è un div senza ruolo: con la tastiera non si raggiunge. Usa un <button> o aggiungi tabindex e la gestione di Invio e Spazio.",
+        "en": "The circle that starts breathing is a div with no role: it cannot be reached by keyboard. Use a <button>, or add tabindex and Enter/Space handling."
+       },
+       "evidence": [
+        {
+         "type": "dom",
+         "ref": "dom",
+         "note": "div.breath-circle con listener click, senza tabindex né role."
+        }
+       ]
+      },
+      {
+       "id": "ACC-07",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-08",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-10",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-13",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-15",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-16",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-17",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-19",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-20",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-21",
+       "area": "ACC",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-22",
+       "area": "ACC",
+       "outcome": "tip",
+       "confidence": 0.7,
+       "rationale": {
+        "it": "Una breve dichiarazione di accessibilità (anche una pagina) aiuta chi ha bisogno di sapere cosa aspettarsi.",
+        "en": "A short accessibility statement (even one page) helps people know what to expect."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-11",
+       "area": "SEC",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-13",
+       "area": "SEC",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-14",
+       "area": "SEC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-03",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-04",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-06",
+       "area": "PRIV",
+       "outcome": "needs_human",
+       "confidence": 0.3,
+       "rationale": {
+        "it": "Dalle prove raccolte non si può dire con certezza: lo guarda una persona.",
+        "en": "The evidence is not enough to be sure: a person will look at it."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-07",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-08",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-09",
+       "area": "PRIV",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-10",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-11",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-12",
+       "area": "PRIV",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-01",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-02",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-03",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-04",
+       "area": "PRIV",
+       "outcome": "blocking",
+       "confidence": 0.95,
+       "rationale": {
+        "it": "Prima di qualunque scelta l'app carica un video di YouTube e i font di Google: sono servizi di terzi che richiedono il consenso. Caricali solo dopo «Accetta» o ospita i font in locale.",
+        "en": "Before any choice the app loads a YouTube video and Google Fonts: third-party services that need consent. Load them only after \"Accept\", or self-host the fonts."
+       },
+       "evidence": [
+        {
+         "type": "network",
+         "ref": "network",
+         "note": "Richieste a www.youtube.com, i.ytimg.com e fonts.gstatic.com al primo avvio, prima del banner."
+        },
+        {
+         "type": "screenshot",
+         "ref": "02-cookie-banner.jpg",
+         "note": "Il banner è ancora aperto mentre il video è già caricato."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-05",
+       "area": "PRIV",
+       "outcome": "blocking",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Nel banner c'è solo «Accetta»: manca un modo altrettanto facile per rifiutare. Aggiungi «Rifiuta» come pulsante, grande quanto «Accetta».",
+        "en": "The banner only has \"Accept\": there is no equally easy way to say no. Add \"Reject\" as a button, as large as \"Accept\"."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "02-cookie-banner.jpg",
+         "note": "Un solo pulsante nel primo livello del banner."
+        },
+        {
+         "type": "dom",
+         "ref": "dom",
+         "note": "Nel banner c'è un solo elemento button; nessuna X di chiusura."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-06",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-07",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-08",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-09",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-10",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-11",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-12",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-13",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-14",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-15",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-16",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-17",
+       "area": "PRIV",
+       "outcome": "improve",
+       "confidence": 0.84,
+       "rationale": {
+        "it": "Il banner dei cookie è in inglese anche quando l'app è in italiano.",
+        "en": "The cookie banner is in English even when the app is in Italian."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "02-cookie-banner.jpg",
+         "note": "Testo del banner in inglese."
+        }
+       ]
+      },
+      {
+       "id": "PRIV-CK-18",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-19",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-20",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-21",
+       "area": "PRIV",
+       "outcome": "tip",
+       "confidence": 0.55,
+       "rationale": {
+        "it": "Il cookie di YouTube dura 180 giorni: valuta la versione «nocookie» del player.",
+        "en": "The YouTube cookie lasts 180 days: consider the \"nocookie\" player."
+       },
+       "evidence": [
+        {
+         "type": "network",
+         "ref": "network",
+         "note": "VISITOR_INFO1_LIVE su .youtube.com, 180 giorni."
+        }
+       ]
+      },
+      {
+       "id": "SCH-06",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Gli screenshot della scheda corrispondono a quello che si vede aprendo l'app.",
+        "en": "The listing screenshots match what you see when you open the app."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "La prima schermata è la stessa del primo screenshot della scheda."
+        }
+       ]
+      },
+      {
+       "id": "SCH-07",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-09",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-10",
+       "area": "SCH",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-12",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-13",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-14",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-16",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-17",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-01",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-02",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-03",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-04",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-06",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-07",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-08",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-09",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-10",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-11",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-12",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-13",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-14",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-15",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-16",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-17",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-18",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-19",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-20",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-21",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-22",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-23",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-24",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-25",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-26",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-01",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-02",
+       "area": "CUR",
+       "outcome": "needs_human",
+       "confidence": 0.3,
+       "rationale": {
+        "it": "Dalle prove raccolte non si può dire con certezza: lo guarda una persona.",
+        "en": "The evidence is not enough to be sure: a person will look at it."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-03",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-04",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-05",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-06",
+       "area": "CUR",
+       "outcome": "improve",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Con il telefono in italiano alcuni pulsanti restano in inglese («Start», «History»).",
+        "en": "With the phone in Italian some buttons stay in English (\"Start\", \"History\")."
+       },
+       "evidence": [
+        {
+         "type": "text",
+         "ref": "text",
+         "note": "Etichette «Start» e «History» nella barra in basso."
+        },
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "Barra in basso con etichette inglesi."
+        }
+       ]
+      },
+      {
+       "id": "CUR-07",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-08",
+       "area": "CUR",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-09",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-10",
+       "area": "CUR",
+       "outcome": "tip",
+       "confidence": 0.62,
+       "rationale": {
+        "it": "Il tema scuro c'è ma alcune card restano bianche: vale la pena rifinirlo.",
+        "en": "There is a dark theme, but some cards stay white: worth polishing."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "Card del diario chiara anche con il tema scuro del sistema."
+        }
+       ]
+      },
+      {
+       "id": "MAN-08",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-09",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-10",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      }
+     ],
+     "counts": {
+      "pass": 65,
+      "improve": 4,
+      "blocking": 3,
+      "tip": 3,
+      "not_applicable": 18,
+      "needs_human": 13
+     },
+     "areaScores": {
+      "FUN": 100,
+      "INS": 100,
+      "OFF": 90,
+      "ACC": 0,
+      "SEC": 100,
+      "PRIV": 0,
+      "SCH": 100,
+      "ETI": 100,
+      "CUR": 90
+     },
+     "overall": 65,
+     "summary": {
+      "it": "Respiro è chiara, si installa bene e funziona anche senza rete. Prima di tutto va sistemato il consenso: video e font di terzi partono prima della scelta e nel banner manca «Rifiuta». Poi il cerchio della respirazione va reso usabile con la tastiera.",
+      "en": "Respiro is clear, installs well and works offline. First, fix consent: third-party video and fonts start before the choice and the banner has no \"Reject\". Then make the breathing circle usable by keyboard."
+     },
+     "screenshots": [
+      {
+       "name": "01-home-mobile.jpg",
+       "path": "/APPero/fixtures/respiro/shot-1.svg",
+       "viewport": "mobile-390",
+       "caption": "Prima schermata a 390x844, prima di qualunque interazione",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 84211
+      },
+      {
+       "name": "02-cookie-banner.jpg",
+       "path": "/APPero/fixtures/respiro/shot-2.svg",
+       "viewport": "mobile-390",
+       "caption": "Banner dei cookie al primo avvio",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 79102
+      },
+      {
+       "name": "03-home-desktop.jpg",
+       "path": "/APPero/fixtures/respiro/shot-wide.svg",
+       "viewport": "desktop-1280",
+       "caption": "Prima schermata a 1280x800",
+       "width": 1920,
+       "height": 1080,
+       "bytes": 120334
+      }
+     ],
+     "inventory": {
+      "thirdPartyHosts": [
+       {
+        "host": "www.youtube.com",
+        "count": 5,
+        "types": [
+         "script",
+         "xhr"
+        ]
+       },
+       {
+        "host": "fonts.gstatic.com",
+        "count": 3,
+        "types": [
+         "font"
+        ]
+       },
+       {
+        "host": "i.ytimg.com",
+        "count": 2,
+        "types": [
+         "image"
+        ]
+       },
+       {
+        "host": "fonts.googleapis.com",
+        "count": 1,
+        "types": [
+         "stylesheet"
+        ]
+       }
+      ],
+      "cookiesBeforeConsent": [
+       {
+        "name": "VISITOR_INFO1_LIVE",
+        "domain": ".youtube.com",
+        "days": 180
+       },
+       {
+        "name": "YSC",
+        "domain": ".youtube.com",
+        "days": null
+       }
+      ],
+      "storageKeys": {
+       "local": [
+        "respiro.settings",
+        "respiro.sessions"
+       ],
+       "session": []
+      },
+      "cookieBanner": {
+       "detected": true,
+       "vendor": null,
+       "hasReject": false,
+       "hasAccept": true,
+       "bannerAfterReload": null
+      },
+      "offline": {
+       "works": true
+      },
+      "consoleErrors": 3
+     },
+     "usage": {
+      "calls": 6,
+      "inputTokens": 182000,
+      "outputTokens": 21400,
+      "cacheReadTokens": 120000,
+      "cacheCreationTokens": 40000,
+      "estimatedCostUsd": 0.69,
+      "tokenCap": 400000,
+      "capReached": false
+     }
+    }
+   ]
+  },
+  "demo-studio--meteo-oggi": {
+   "reviewRounds": {
+    "used": 2,
+    "freeLimit": 2,
+    "total": 3,
+    "resetAt": null,
+    "latest": {
+     "id": "r0003",
+     "status": "awaiting_approval",
+     "appVersion": "v1.0.2"
+    }
+   },
+   "reviews": [
+    {
+     "id": "r0003",
+     "number": 3,
+     "cycleNumber": 3,
+     "free": false,
+     "trigger": "resubmit",
+     "status": "awaiting_approval",
+     "appVersion": "v1.0.2",
+     "model": null,
+     "createdAt": "2026-12-16T07:10:00.000Z",
+     "startedAt": null,
+     "finishedAt": null
+    },
+    {
+     "id": "r0002",
+     "number": 2,
+     "cycleNumber": 2,
+     "free": true,
+     "trigger": "resubmit",
+     "status": "done",
+     "appVersion": "v1.0.1",
+     "model": "claude",
+     "createdAt": "2026-12-15T16:00:00.000Z",
+     "startedAt": "2026-12-15T16:01:00.000Z",
+     "finishedAt": "2026-12-15T16:08:00.000Z",
+     "results": [
+      {
+       "id": "FUN-13",
+       "area": "FUN",
+       "outcome": "improve",
+       "confidence": 0.7,
+       "rationale": {
+        "it": "Se la previsione non arriva compare una pagina vuota: spiega cosa è successo e offri «Riprova».",
+        "en": "If the forecast does not load you get an empty page: say what happened and offer \"Try again\"."
+       },
+       "evidence": [
+        {
+         "type": "screenshot",
+         "ref": "01-home-mobile.jpg",
+         "note": "Pagina vuota senza messaggio."
+        }
+       ]
+      },
+      {
+       "id": "FUN-14",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "FUN-15",
+       "area": "FUN",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "FUN-16",
+       "area": "FUN",
+       "outcome": "needs_human",
+       "confidence": 0.3,
+       "rationale": {
+        "it": "Dalle prove raccolte non si può dire con certezza: lo guarda una persona.",
+        "en": "The evidence is not enough to be sure: a person will look at it."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-15",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-16",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-17",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-18",
+       "area": "INS",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "INS-19",
+       "area": "INS",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "OFF-08",
+       "area": "OFF",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "OFF-09",
+       "area": "OFF",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "OFF-13",
+       "area": "OFF",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-02",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-03",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-06",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-07",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-08",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-10",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-13",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-15",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-16",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-17",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-19",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-20",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-21",
+       "area": "ACC",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ACC-22",
+       "area": "ACC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-11",
+       "area": "SEC",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-13",
+       "area": "SEC",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SEC-14",
+       "area": "SEC",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-03",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-04",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-06",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-07",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-08",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-09",
+       "area": "PRIV",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-10",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-11",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-12",
+       "area": "PRIV",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-01",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-02",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-03",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-04",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-05",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-06",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-07",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-08",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-09",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-10",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-11",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-12",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-13",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-14",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-15",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-16",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-17",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-18",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-19",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-20",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "PRIV-CK-21",
+       "area": "PRIV",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-06",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-07",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-09",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-10",
+       "area": "SCH",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-12",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-13",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-14",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-16",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "SCH-17",
+       "area": "SCH",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-01",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-02",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-03",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-04",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-06",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-07",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-08",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-09",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-10",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-11",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-12",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-13",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-14",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-15",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-16",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-17",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-18",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-19",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-20",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-21",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-22",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-23",
+       "area": "ETI",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-24",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-25",
+       "area": "ETI",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "ETI-26",
+       "area": "ETI",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-01",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-02",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-03",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-04",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-05",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-06",
+       "area": "CUR",
+       "outcome": "improve",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "La scheda dichiara l'italiano ma l'interfaccia è solo in inglese.",
+        "en": "The listing declares Italian but the interface is English only."
+       },
+       "evidence": [
+        {
+         "type": "text",
+         "ref": "text",
+         "note": "Tutte le etichette in inglese."
+        }
+       ]
+      },
+      {
+       "id": "CUR-07",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-08",
+       "area": "CUR",
+       "outcome": "needs_human",
+       "confidence": 0,
+       "rationale": {
+        "it": "Serve un dispositivo vero: lo verifica una persona prima della decisione.",
+        "en": "This needs a real device: a person checks it before the decision."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-09",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "CUR-10",
+       "area": "CUR",
+       "outcome": "pass",
+       "confidence": 0.8,
+       "rationale": {
+        "it": "Nessun problema osservato.",
+        "en": "No issues observed."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-08",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-09",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      },
+      {
+       "id": "MAN-10",
+       "area": "MAN",
+       "outcome": "not_applicable",
+       "confidence": 0.9,
+       "rationale": {
+        "it": "Non si applica: l'app non ha questa funzione.",
+        "en": "Doesn't apply: the app has no such feature."
+       },
+       "evidence": []
+      }
+     ],
+     "counts": {
+      "pass": 75,
+      "improve": 2,
+      "blocking": 0,
+      "tip": 0,
+      "not_applicable": 18,
+      "needs_human": 11
+     },
+     "areaScores": {
+      "FUN": 90,
+      "INS": 100,
+      "OFF": 100,
+      "ACC": 100,
+      "SEC": 100,
+      "PRIV": 100,
+      "SCH": 100,
+      "ETI": 100,
+      "CUR": 90
+     },
+     "overall": 98,
+     "summary": {
+      "it": "Si apre e si installa bene. Da sistemare: un messaggio quando la previsione non arriva e l'interfaccia in italiano, come dichiara la scheda.",
+      "en": "It opens and installs well. To fix: a message when the forecast does not load, and the Italian interface the listing promises."
+     },
+     "screenshots": [
+      {
+       "name": "01-home-mobile.jpg",
+       "path": "/APPero/fixtures/cielo-sereno/shot-1.svg",
+       "viewport": "mobile-390",
+       "caption": "Prima schermata a 390x844, prima di qualunque interazione",
+       "width": 1080,
+       "height": 1920,
+       "bytes": 70000
+      }
+     ],
+     "inventory": {
+      "thirdPartyHosts": [
+       {
+        "host": "api.open-meteo.com",
+        "count": 3,
+        "types": [
+         "fetch"
+        ]
+       }
+      ],
+      "cookiesBeforeConsent": [],
+      "storageKeys": {
+       "local": [
+        "meteo.city"
+       ],
+       "session": []
+      },
+      "cookieBanner": {
+       "detected": false
+      },
+      "offline": {
+       "works": false
+      },
+      "consoleErrors": 0
+     },
+     "usage": {
+      "calls": 6,
+      "inputTokens": 182000,
+      "outputTokens": 21400,
+      "cacheReadTokens": 120000,
+      "cacheCreationTokens": 40000,
+      "estimatedCostUsd": 0.69,
+      "tokenCap": 400000,
+      "capReached": false
+     }
+    },
+    {
+     "id": "r0001",
+     "number": 1,
+     "cycleNumber": 1,
+     "free": true,
+     "trigger": "submit",
+     "status": "failed",
+     "appVersion": "v1.0.0",
+     "model": null,
+     "createdAt": "2026-12-15T10:00:00.000Z",
+     "startedAt": "2026-12-15T10:01:00.000Z",
+     "finishedAt": "2026-12-15T10:02:00.000Z",
+     "failReason": "l'app non si è aperta entro 30 secondi"
+    }
+   ]
+  },
+  "web--cielo-example-com--root": {
+   "reviewRounds": {
+    "used": 1,
+    "freeLimit": 2,
+    "total": 1,
+    "resetAt": null,
+    "latest": {
+     "id": "r0001",
+     "status": "running",
+     "appVersion": "2.1.0"
+    }
+   },
+   "reviews": [
+    {
+     "id": "r0001",
+     "number": 1,
+     "cycleNumber": 1,
+     "free": true,
+     "trigger": "submit",
+     "status": "running",
+     "appVersion": "2.1.0",
+     "model": "claude",
+     "createdAt": "2026-12-16T09:20:00.000Z",
+     "startedAt": "2026-12-16T09:21:00.000Z",
+     "finishedAt": null
+    }
+   ]
+  }
+ }
+}

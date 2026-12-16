@@ -7,6 +7,8 @@ import { webIds } from './ids.js';
 import { enforce } from './ratelimit.js';
 import { checkLiveUrl, processWebApp, getAppStatus, startVerification } from './web.js';
 import { repoFromUrl, githubAppId, submitGithubRepo } from './githubRoute.js';
+import { requestAndDispatch } from '../../../tools/review/enqueue.js';
+import { freeLimitOf } from '../../../tools/lib/reviewRounds.js';
 
 export const SERVER_INFO = { name: 'appero-store', version: '1.0.0' };
 const url = z.string().min(8).max(2048).describe('Full https:// address of the app (the page users open, for example https://example.com/weather/)');
@@ -26,7 +28,7 @@ export function clientIp(req) {
 export function nextStepFor(status, data) {
   switch (status) {
     case 'rejected': return data.reviewDecision === 'rejected' ? 'A reviewer rejected this version. Read the public note, fix the app, change "version" in the well-known file and call submit_app again.' : 'The automatic checks failed. Fix the blocking findings of lastCheck, redeploy and call submit_app again.';
-    case 'in_review': return 'Waiting for the human review. Nothing to do; call get_status again later.';
+    case 'in_review': return data.reviewRounds?.awaitingApproval ? 'The next AI review round needs our approval (rounds after the free ones). We approve as soon as possible; nothing to do, call get_status again later.' : 'The AI review runs by itself, then the app waits for the human review. Nothing to do; call get_status again later and read reportUrl for the detailed report.';
     case 'published': return data.pendingRelease ? `The new version ${data.pendingRelease.tag} failed the checks: the approved version stays online. Fix the findings and call submit_app again.` : 'The app is live in the store.';
     case 'checking': return 'Checks are running. Call get_status again in a minute.';
     case 'suspended': case 'removed': return 'The app is not in the store. Contact the APPerò team.';
@@ -42,10 +44,22 @@ const OUTCOME_MESSAGES = {
 };
 
 export function createMcpServer(deps, { ip = 'unknown' } = {}) {
-  const { store, fetchFn, githubFetch, now = () => new Date(), githubToken } = deps;
+  const { store, fetchFn, githubFetch, now = () => new Date(), githubToken, dispatchReview } = deps;
   const db = store.db;
   const server = new McpServer(SERVER_INFO, { instructions: INSTRUCTIONS });
   const limited = async (tool, extra) => enforce(db, tool, { ip, ...extra }, now().getTime());
+
+  /** Starts the next AI review round when the app is waiting for review (free rounds run now, later ones wait for approval). */
+  async function startReview(appId, changed) {
+    const app = await store.getApp(appId);
+    if (!app || app.status !== 'in_review') return undefined;
+    const trigger = (app.reviewRounds?.total ?? 0) > 0 ? 'resubmit' : 'submit';
+    try {
+      const cfg = await store.getConfig();
+      const r = await requestAndDispatch({ db, dispatch: dispatchReview, appId, trigger, changed, now: now() });
+      return reviewNote(r, freeLimitOf(cfg));
+    } catch (e) { return { started: false, message: `The AI review could not be scheduled now (${String(e.message).slice(0, 80)}); it will be picked up by the nightly run.` }; }
+  }
 
   server.registerResource('guide', 'appero://guide', { title: 'How to propose an app to APPerò', description: 'Requirements and step by step procedure', mimeType: 'text/markdown' },
     async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: guideMarkdown() }] }));
@@ -134,7 +148,8 @@ export function createMcpServer(deps, { ip = 'unknown' } = {}) {
       try { res = await submitGithubRepo({ store, repo: gh, fetchFn, githubFetch, token: githubToken }); } catch (e) { return fail(`GitHub is not reachable right now (${e.message}). Try again later.`); }
       if (res.outcome === 'processed') {
         const st = await getAppStatus(store, res.appId);
-        return json({ ok: true, entrance: 'github', appId: res.appId, note: res.skipped ? `Nothing to do: ${res.skipped}.` : undefined, errors: res.errors?.length ? res.errors : undefined, status: st, next: st ? nextStepFor(st.status, st) : 'The app was not stored: see errors.' });
+        const review = await startReview(res.appId, undefined);
+        return json({ ok: true, entrance: 'github', appId: res.appId, review, note: res.skipped ? `Nothing to do: ${res.skipped}.` : undefined, errors: res.errors?.length ? res.errors : undefined, status: st, next: st ? nextStepFor(st.status, st) : 'The app was not stored: see errors.' });
       }
       if (gh.via === 'github' || !ids?.ok) return fail(OUTCOME_MESSAGES[res.outcome] || 'Cannot submit this repository.', { entrance: 'github', outcome: res.outcome });
       // *.github.io without a qualifying repository: use the web entrance
@@ -142,7 +157,9 @@ export function createMcpServer(deps, { ip = 'unknown' } = {}) {
     const web = webIds(u);
     if (!web.ok) return fail(web.error);
     const r = await processWebApp({ store, ids: web, fetchFn, now, mode: 'submit' });
-    return json(describeOutcome(r, web));
+    const out = describeOutcome(r, web);
+    if (r.outcome === 'checked') out.review = await startReview(r.appId, r.changed);
+    return json(out);
   });
 
   server.registerTool('get_status', {
@@ -173,6 +190,17 @@ export function createMcpServer(deps, { ip = 'unknown' } = {}) {
   });
 
   return server;
+}
+
+/** Human-readable outcome of a round request, for the developer and their AI. */
+export function reviewNote(r, freeLimit) {
+  if (r.created) {
+    return r.status === 'queued'
+      ? { started: true, roundId: r.roundId, round: r.cycleNumber, freeLimit, message: `AI review round ${r.cycleNumber} of ${freeLimit} free rounds started. The report appears at reportUrl (see get_status) in a few minutes.` }
+      : { started: false, roundId: r.roundId, round: r.cycleNumber, freeLimit, awaitingApproval: true, message: `The first ${freeLimit} review rounds are free and start immediately; this is round ${r.cycleNumber}, so it needs our approval. We approve it as soon as possible.` };
+  }
+  const why = { active: 'A review round is already running or waiting; no new round was created.', unchanged: 'Nothing changed since the last review round. Change "version" (or fix something) before submitting again, so no round is spent.', already_reviewed: 'This version was already reviewed.', not_in_review: 'The app is not waiting for review.' };
+  return { started: false, roundId: r.roundId ?? undefined, message: why[r.reason] || 'No new review round.' };
 }
 
 function describeOutcome(r, ids) {

@@ -96,7 +96,7 @@ const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
             ))}
           </ul>
         )}
-        <p><a href={`${kitUrl(lang)}#how-we-score`}>{t(lang, 'app.howScore')}</a></p>
+        <p class="cluster grades__links"><a class="btn btn--secondary btn--sm" href={url(lang, `report/${app.id}/`)}>{t(lang, 'app.report')}</a><a href={`${kitUrl(lang)}#how-we-score`}>{t(lang, 'app.howScore')}</a></p>
       </section>
 
       {rails.length > 0 && (

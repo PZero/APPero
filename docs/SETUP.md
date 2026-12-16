@@ -144,7 +144,7 @@ Questa è la lista che Google chiede per i deploy da CI; il vero minimo non è v
 ### 9.6 Abilita il deploy e lancialo
 1. GitHub > repo > **Settings > Secrets and variables > Actions > Variables > New repository variable**: nome `FUNCTIONS_ENABLED`, valore `true`. Da ora ogni push su `main` che tocca `firebase/functions/**`, `firebase/firebase.json`, `tools/lib/**`, `kit/schema/**` o `kit/categories.json` pubblica anche funzioni e hosting (i test girano sempre; senza la variabile non succede nulla).
 2. Primo deploy: **Actions > Firebase > Run workflow**, action `deploy-functions`. Deve essere verde. Altrimenti dal tuo computer: `npm ci && cd firebase && npx firebase deploy --only functions,hosting --project appero-store`.
-3. Controlla in console Firebase > **Build > Functions**: devono comparire `mcp`, `clock`, `nightly` e `budgetGuard`, tutte in `europe-west1`.
+3. Controlla in console Firebase > **Build > Functions**: devono comparire `mcp`, `clock`, `nightly`, `budgetGuard`, `reviewApproved` e `appPublished`, tutte in `europe-west1`.
 4. Dopo il primo deploy e dopo aver messo il ruolo di 9.3, in **Cloud Scheduler** premi **Esegui ora** su `firebase-schedule-clock-europe-west1` e controlla in Actions che `Pages` parta.
 
 ### 9.7 Prova il connettore
@@ -153,8 +153,29 @@ Questa è la lista che Google chiede per i deploy da CI; il vero minimo non è v
 3. In una chat chiedi: "Elenca le categorie di APPerò" (usa `list_categories`), poi "Controlla https://pzero.github.io/APPero-starter/ con APPerò" (usa `check_app`).
 4. Per ChatGPT o Cursor aggiungi lo stesso URL come server MCP remoto (Streamable HTTP, senza autenticazione).
 
+## 10. Revisore AI (chiave Anthropic e Storage)
+Il revisore AI propone l'esito dei controlli di giudizio; a te resta solo Approva / Chiedi modifiche. Costo stimato: meno di 1 € per giro; i primi 2 giri per app sono gratuiti e partono da soli, dal terzo serve la tua approvazione.
+
+### 10.1 Attiva Storage
+1. Console Firebase > **Build > Storage > Inizia**, posizione `eur3` o la stessa di Firestore, modalità **Produzione**. Serve il piano Blaze (già attivo).
+2. Apri `https://console.cloud.google.com/iam-admin/iam?project=appero-store`, matita sulla riga `firebase-adminsdk-...` e aggiungi il ruolo **Amministratore oggetti di Storage** (`roles/storage.objectAdmin`). Serve a caricare gli screenshot.
+3. Lancia **Actions > Firebase** (o fai un push su `main` che tocca `firebase/**`): le regole Storage vengono pubblicate (lettura pubblica solo di `reviews/...`).
+4. Se il bucket non si chiama `appero-store.firebasestorage.app`, aggiungi la variabile GitHub `FIREBASE_STORAGE_BUCKET` con il nome reale.
+
+### 10.2 Chiave Anthropic con tetto di spesa (mai in chat)
+1. Vai su https://console.anthropic.com, accedi o crea l'account e aggiungi un metodo di pagamento.
+2. **Settings > Limits** (Limiti): imposta un **tetto di spesa mensile** (consigliato 10-20 €). Quando è raggiunto l'API si ferma da sola e i giri risultano "falliti" senza costi extra.
+3. **Settings > API keys > Create key**, nome `appero-review`, **workspace** dedicato se ti viene chiesto. Copia il valore (si vede una volta sola).
+4. GitHub > repo > **Settings > Secrets and variables > Actions > New repository secret**: Name `ANTHROPIC_API_KEY`, Secret il valore copiato. **Add secret**.
+5. Chiudi la pagina Anthropic. La chiave non va incollata in chat, in un file né committata. Se succede, in console Anthropic elimina la chiave e creane una nuova.
+6. Prova: **Actions > AI review > Run workflow** con un `appId` esistente `in_review` e `roundId` `r0001` (il giro si crea con `submit_app` o con la scoperta notturna). Senza il segreto il giro finisce come "revisore AI non configurato", senza errori rossi.
+
+### 10.3 Approvare un giro dal terzo in poi
+Il pannello admin imposta `approval` sul giro `awaiting_approval`; la funzione `reviewApproved` lo avvia. Finché il pannello non lo mostra, puoi farlo dalla console Firestore: nel documento `apps/{appId}/reviews/{roundId}` aggiungi il campo `approval` (mappa con `by` = il tuo uid, `at` = timestamp).
+
 ### Cosa non va MAI incollato in chat né committato
 - Il **token GitHub** `appero-clock` (9.5) e il valore del segreto `GITHUB_DISPATCH_TOKEN`.
+- La **chiave Anthropic** (10.2) e il valore del segreto `ANTHROPIC_API_KEY`.
 - Il JSON dell'account di servizio (`FIREBASE_SERVICE_ACCOUNT`), il Client secret OAuth, i dati della carta o dell'account di fatturazione.
 - Se per errore succede: GitHub, elimina il token e creane uno nuovo (poi `functions:secrets:set` di nuovo); Google Cloud, elimina la chiave e creane una nuova.
 Si può invece condividere senza rischi: l'URL del connettore, i nomi delle funzioni, i messaggi di errore dei log (senza valori di segreti).
@@ -174,4 +195,4 @@ Sono pubblici per progettazione: finiscono comunque nel sito. Conferma anche l'I
 Servono Node 22 e Java 21. Dalla cartella del repo: `npm install`, poi `npm run emulators` e, in un altro terminale, `npm run seed:emulator -w firebase`. Interfaccia su http://localhost:4000. Utente demo (solo emulatore): `admin@example.test` / `admin1234`. I test delle regole: `npm test -w firebase`.
 
 ## Nota sullo Storage
-Firebase Storage può richiedere il piano Blaze per creare il bucket. In Fase 0 non lo usiamo (le regole negano tutto): non attivarlo, anche dopo il passaggio a Blaze.
+Dal 16/12/2026 Storage serve solo agli screenshot del revisore AI (passo 10). Le regole negano tutto il resto.

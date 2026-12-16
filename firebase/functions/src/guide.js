@@ -10,7 +10,7 @@ export const INSTRUCTIONS = `APPerò is a boutique store of Progressive Web Apps
 - Never ask the developer for passwords, tokens, API keys or private keys. Nothing the store needs is secret: the proof of ownership is a public file on their own site.
 - Do not change or remove existing app features to pass a check: make small changes and list every file you touched.
 - Ask the developer before anything that publishes (deploying a site, pushing, creating a release, calling submit_app).
-Procedure: call get_guide first and follow it. In short: (1) make sure the app is an installable PWA on its own https origin; (2) check_app until there are no blocking findings; (3) start_verification and publish the returned file at /.well-known/appero.json (web entrance) OR use the GitHub entrance; (4) submit_app; (5) get_status, then fix what the checks or the reviewer ask and submit again.`;
+Procedure: call get_guide first and follow it. In short: (1) make sure the app is an installable PWA on its own https origin; (2) check_app until there are no blocking findings; (3) start_verification and publish the returned file at /.well-known/appero.json (web entrance) OR use the GitHub entrance; (4) submit_app (the first two AI review rounds per app are free and start at once; from the third we approve them as soon as possible); (5) get_status, then fix what the checks or the reviewer ask and submit again.`;
 
 const catLine = (c) => `${c.id} (${c.name.en} / ${c.name.it})`;
 const topLevel = categories.categories.filter((c) => !c.parent);
@@ -48,8 +48,11 @@ One site hosts one app (the one in \`url\`).
 ## 2b. GitHub entrance
 Public repository with: \`appero.json\` at the root (same schema, without \`verification\`), the topic \`appero-pwa\`, and a GitHub Release (notes may use \`## IT\` and \`## EN\` headings). The store finds the repository by itself every night; \`submit_app({ url: "https://github.com/owner/repo" })\` makes it immediate once the topic and a release exist. Full guide: ${STORE_URL}APPERO.md
 
-## 3. After submitting
-\`get_status({ url })\` returns status, score, the last check and the reviewer's public note. Statuses: checking, rejected (automatic: read the findings, fix, submit again), in_review (waiting for a human), published (live in the store), suspended/removed. A reviewer rejection needs a new \`version\` before the next submission. A published app stays online if a later update fails the checks.
+## 3. The review rounds (free rules)
+After a successful \`submit_app\` the app enters an **AI review round**: a real browser opens it (phone, desktop, offline, cookie banner) and an AI reviewer judges the checklist controls that need judgment, with evidence; then a person decides. **The first two review rounds of each app are free and start immediately; from the third, we approve them ourselves as soon as possible** (the status says "awaitingApproval"). The counter restarts after every publication, so updates get two free rounds again. A new round starts when the developer calls \`submit_app\` after changing \`version\`; calling it again with nothing changed spends no round. Tell the developer how many free rounds are left (\`get_status\`, field \`reviewRounds\`) and give them \`reportUrl\`, the detailed report with a chart per area, evidence and history. Fix the items marked "blocking" and "improve" before using another round.
+
+## 4. After submitting
+\`get_status({ url })\` returns status, score, the last check, the review rounds (used, free left, awaiting approval), the latest AI review summary, \`reportUrl\` and the reviewer's public note. Statuses: checking, rejected (automatic: read the findings, fix, submit again), in_review (waiting for a human), published (live in the store), suspended/removed. A reviewer rejection needs a new \`version\` before the next submission. A published app stays online if a later update fails the checks.
 
 ## appero.json
 Fields: url (required, https app address), category (required), secondaryCategory, gameGenre (only with category games), subtitle {it, en} (required, max 30 characters each), description {it, en} (required, relative .md paths), languages (required, e.g. ["it","en"]), privacyPolicy (required, https), support (https), version (string, web entrance: change it at every release), verification (web entrance: the token from start_verification).

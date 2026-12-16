@@ -54,6 +54,11 @@ import i51 from 'lucide-static/icons/check.svg?raw';
 import i52 from 'lucide-static/icons/copy.svg?raw';
 import i53 from 'lucide-static/icons/shield-alert.svg?raw';
 import i54 from 'lucide-static/icons/refresh-cw.svg?raw';
+import i55 from 'lucide-static/icons/cookie.svg?raw';
+import i56 from 'lucide-static/icons/bot.svg?raw';
+import i57 from 'lucide-static/icons/terminal.svg?raw';
+import i58 from 'lucide-static/icons/database.svg?raw';
+import i59 from 'lucide-static/icons/image.svg?raw';
 const raw: Record<string, string> = {
   'book-open': i0,
   'briefcase': i1,
@@ -110,6 +115,11 @@ const raw: Record<string, string> = {
   'copy': i52,
   'shield-alert': i53,
   'refresh-cw': i54,
+  'cookie': i55,
+  'bot': i56,
+  'terminal': i57,
+  'database': i58,
+  'image': i59,
 };
 
 export type IconName = string;
