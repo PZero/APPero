@@ -2,10 +2,10 @@
   "name": "@appero/firebase",
   "private": true,
   "type": "module",
-  "description": "APPerò Firebase: rules, indexes, emulators",
+  "description": "APPer\u00f2 Firebase: rules, indexes, emulators, functions",
   "scripts": {
-    "test": "firebase emulators:exec --only firestore,storage --project demo-appero \"node --test tests/*.test.mjs\"",
-    "emulators": "firebase emulators:start --project demo-appero",
+    "test": "npm run build -w @appero/functions && firebase emulators:exec --only firestore,storage,functions --project demo-appero \"node --test --test-concurrency=1 tests/*.test.mjs functions/tests/*.test.mjs\"",
+    "emulators": "npm run build -w @appero/functions && firebase emulators:start --project demo-appero",
     "seed:emulator": "node seed-emulator.mjs"
   },
   "devDependencies": {

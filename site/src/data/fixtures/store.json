@@ -38,9 +38,147 @@
       "plan": "free",
       "bonuses": [],
       "createdAt": "2026-10-16T09:38:57.863Z"
+    },
+    "web--cielo-example-com": {
+      "name": "Cielo Studio",
+      "type": "web",
+      "avatarUrl": "",
+      "plan": "free",
+      "bonuses": [],
+      "createdAt": "2026-12-14T09:00:00.000Z"
     }
   },
   "apps": [
+    {
+      "id": "web--cielo-example-com--root",
+      "orgId": "web--cielo-example-com",
+      "slug": "cielo-sereno",
+      "url": "https://cielo.example.com/",
+      "status": "published",
+      "listing": {
+        "name": "Cielo Sereno",
+        "shortName": "Cielo",
+        "subtitle": {
+          "it": "Il meteo, senza fretta",
+          "en": "The weather, unhurried"
+        },
+        "description": {
+          "it": "Cielo Sereno ti dice che tempo farà, con poche parole e nessuna pubblicità.\n\nFunziona anche offline con l'ultima previsione salvata.\n\n- Previsioni per le prossime 48 ore\n- Nessun account, nessun tracciamento",
+          "en": "Cielo Sereno tells you what the weather will be, in few words and with no ads.\n\nIt works offline with the last saved forecast.\n\n- Forecasts for the next 48 hours\n- No account, no tracking"
+        },
+        "category": "weather",
+        "languages": [
+          "it",
+          "en"
+        ],
+        "iconUrl": "/APPero/fixtures/cielo-sereno/icon.svg",
+        "iconMaskable": true,
+        "screenshots": [
+          {
+            "url": "/APPero/fixtures/cielo-sereno/shot-1.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          },
+          {
+            "url": "/APPero/fixtures/cielo-sereno/shot-2.svg",
+            "width": 1080,
+            "height": 1920,
+            "formFactor": "narrow"
+          },
+          {
+            "url": "/APPero/fixtures/cielo-sereno/shot-wide.svg",
+            "width": 1920,
+            "height": 1080,
+            "formFactor": "wide"
+          }
+        ],
+        "privacyPolicy": "https://cielo.example.com/privacy.html",
+        "support": "https://cielo.example.com/aiuto",
+        "themeColor": "#6C5CFF",
+        "backgroundColor": "#f7f5ff"
+      },
+      "release": {
+        "tag": "1.0.0",
+        "publishedAt": "2026-12-14T09:00:00.000Z",
+        "notes": {
+          "it": "Prima versione su APPerò.",
+          "en": "First release on APPerò."
+        },
+        "url": ""
+      },
+      "quality": {
+        "score": 96,
+        "blocking": 0,
+        "rulesVersion": "2027.1",
+        "checkedAt": "2026-12-11T09:38:57.863Z",
+        "checkId": "chk-cielo-1"
+      },
+      "review": {
+        "decision": "approved",
+        "notes": "Ottima app.",
+        "publicNote": {
+          "it": "Arriva da un sito indipendente, senza GitHub: bella prova per la nuova porta.",
+          "en": "Comes from an independent site, no GitHub: a nice test of the new door."
+        },
+        "by": "fixture-reviewer",
+        "at": "2026-12-12T09:38:57.863Z"
+      },
+      "createdAt": "2026-12-09T09:38:57.863Z",
+      "updatedAt": "2026-12-15T09:00:00.000Z",
+      "publishedAt": "2026-12-15T09:00:00.000Z",
+      "checks": [
+        {
+          "id": "chk-cielo-1",
+          "trigger": "release",
+          "releaseTag": "1.0.0",
+          "startedAt": "2026-12-11T09:38:57.863Z",
+          "finishedAt": "2026-12-11T09:38:57.863Z",
+          "rulesVersion": "2027.1",
+          "result": "pass",
+          "score": 96,
+          "areas": {
+            "reachability": {
+              "score": 100
+            },
+            "installability": {
+              "score": 96
+            },
+            "listing": {
+              "score": 92
+            }
+          },
+          "findings": [
+            {
+              "id": "listing.screenshot-wide",
+              "area": "listing",
+              "level": "tip",
+              "title": "Aggiungi uno screenshot wide",
+              "why": "Gli schermi larghi mostrano l'app anche su desktop.",
+              "evidence": "screenshots[]: 2 narrow, 0 wide",
+              "fix": "Aggiungi in `screenshots[]` un'immagine 1920x1080 con `form_factor: \"wide\"`.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#screenshots"
+            },
+            {
+              "id": "installability.maskable-safe-zone",
+              "area": "installability",
+              "level": "improve",
+              "title": "Icona maskable troppo vicina al bordo",
+              "why": "Su Android l'icona può essere ritagliata e perdere il simbolo.",
+              "evidence": "icons/icon-maskable-512.png: contenuto oltre il 78% centrale",
+              "fix": "Ridisegna il simbolo dentro il cerchio centrale dell'80%.",
+              "docsUrl": "https://pzero.github.io/APPero/APPERO.md#icons"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "type": "web",
+        "origin": "https://cielo.example.com",
+        "startUrl": "https://cielo.example.com/",
+        "manifestUrl": "https://cielo.example.com/manifest.webmanifest"
+      }
+    },
     {
       "id": "pzero--respiro",
       "orgId": "pzero",

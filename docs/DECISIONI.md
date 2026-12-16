@@ -33,3 +33,7 @@
 | 15/12/2026 | Il file per lo store si chiama `appero.json` (non più `pwastore.json`) | Coerenza con il nome del progetto |
 | 15/12/2026 | Kit APPerò: guida unica `APPERO.md` per persone e AI (progetto nuovo e progetto maturo) + repo modello `APPero-starter` | Una sola soluzione per tutti i casi; il caso "da zero" diventa un clic |
 | 15/12/2026 | Il workflow `appero.yml` nel repo dello sviluppatore esegue il motore di qualità a ogni push | Report prima della candidatura, senza permessi dello store sul repo; possibile grazie al motore open source |
+| 16/12/2026 | Piano Blaze attivato subito (anticipa la decisione del 15/12), con budget di 1 € e interruttore automatico che stacca la fatturazione | Serve un server MCP remoto; con le quote gratuite il costo atteso è zero |
+| 16/12/2026 | Connettore MCP remoto di APPerò su Cloud Functions: lo sviluppatore dice alla sua AI "proponi questa app ad APPerò" e l'AI prepara, controlla e candida l'app | Impatto quasi zero per lo sviluppatore; funziona con Claude, ChatGPT, Cursor e altri. MCP locale scartato: richiede installazioni |
+| 16/12/2026 | GitHub non è più obbligatorio: seconda porta d'ingresso per qualsiasi sito https, con prova di proprietà tramite file `/.well-known/appero.json` | Richiesta dell'utente; molte app nascono fuori da GitHub (Firebase Hosting, artefatti) |
+| 16/12/2026 | Resta obbligatorio che l'app sia una PWA installabile sul proprio dominio; un artefatto di Claude va prima trasformato e pubblicato (guida dell'AI) | Richiesta dell'utente; l'installabilità è il cuore dello store |

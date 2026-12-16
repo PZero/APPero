@@ -115,6 +115,7 @@ export async function discover({ github, store, fetchFn = fetch, clock, now = ()
     const listing = buildListing({ appero: result.extracted.appero, extracted: result.extracted, manifest: result.extracted.manifest });
     const next = {
       orgId, slug,
+      source: { type: 'github', owner, repo: name },
       repo: { owner, name, id: item.id, url: item.html_url, defaultBranch },
       url: typeof result.extracted.appero?.url === 'string' ? result.extracted.appero.url : '',
       listing,

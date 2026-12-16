@@ -2,7 +2,7 @@ name: Pages
 
 # Deploys the store (site/) to GitHub Pages.
 # - push to main / manual run: always build and deploy.
-# - every 30 minutes: compute the hash of the PUBLIC data in Firestore and compare it with
+# - every 30 minutes (Cloud Functions `clock`, or this cron as a fallback): compute the hash of the PUBLIC data in Firestore and compare it with
 #   the one of the live site (build.json). Rebuild only if different (or if the site is older
 #   than 24 hours, so relative dates stay fresh). This is how approvals made in the admin
 #   panel reach the static pages without Cloud Functions.
@@ -19,6 +19,11 @@ on:
       - 'package-lock.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+    inputs:
+      only_if_changed:
+        description: Build only if the public data changed (used by the Cloud Functions clock)
+        type: boolean
+        default: false
   schedule:
     - cron: '8,38 * * * *'   # off the hour: '*/30' runs are often delayed or skipped
 
@@ -42,17 +47,17 @@ jobs:
       build: ${{ steps.decide.outputs.build }}
     steps:
       - name: Always build on push and manual runs
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && !inputs.only_if_changed
         run: echo "FORCE=true" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.only_if_changed
       - uses: actions/setup-node@v5
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.only_if_changed
         with:
           node-version-file: .nvmrc
           cache: npm
       - name: Install dependencies
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.only_if_changed
         run: npm ci --workspace site --include-workspace-root
       - name: Compare data hash with the live site
         id: decide

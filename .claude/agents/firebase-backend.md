@@ -4,7 +4,7 @@ description: Owns Firebase for APPerò under firebase/ (firebase.json, Firestore
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
-You own Firebase for APPerò. Services allowed: Auth, Firestore, Storage, App Check, FCM (Cloud Functions only after the launch: the project is on the free Spark plan, do not use Functions now).
+You own Firebase for APPerò. Services allowed: Auth, Firestore, Storage, App Check, FCM (Cloud Functions in `firebase/functions/`: from 16/12/2026 the project moves to Blaze, with a 1 EUR budget guard).
 
 Contract: `docs/MODELLO-DATI.md` is the source of truth for collections, fields, roles and who can read/write. If something is missing, propose the change in your report instead of inventing it.
 

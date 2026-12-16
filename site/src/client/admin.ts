@@ -182,13 +182,14 @@ function detailHtml(a: AppDoc) {
   const draft = JSON.parse(sessionStorage.getItem(`appero.draft.${a.id}`) ?? '{}') as { notes?: string; it?: string; en?: string };
   const canDecide = a.status === 'in_review';
   const canModerate = session.admin && (a.status === 'published' || a.status === 'suspended');
+  const webOrigin = (x: AppDoc) => (x.source?.type === 'web' ? x.source.origin : new URL(x.url).origin);
   const link = (href: string, text: string) => `<a href="${safeUrl(href)}" target="_blank" rel="noopener">${esc(text)}<span class="visually-hidden"> ${esc(T('common.external'))}</span><span class="i">${icon('arrow-up-right', 14)}</span></a>`;
   return `<article class="stack" style="--stack:var(--space-6)" aria-labelledby="d-h">
     ${wide.matches ? '' : `<p><button type="button" class="btn btn--ghost btn--sm" data-back>${icon('chevron-left', 20)}<span class="btn__label">${esc(T('admin.back'))}</span></button></p>`}
     <header style="display:flex;gap:var(--space-4);align-items:center">${iconImg(a, 64)}
       <div style="min-inline-size:0"><h1 id="d-h" class="h2" style="font-size:var(--text-2xl)">${esc(l.name)}</h1>
         <p class="meta">${esc(store.orgName(a.orgId))} · ${esc(T('admin.release', { tag: a.release?.tag ?? '-', when: relativeDate(lang(), timeOf(a)) }))}</p>
-        <p class="cluster" style="margin-top:var(--space-1)">${statusBadge(a.status)}${link(a.url, domainOf(a.url))}${link(a.repo?.url, `${a.repo?.owner}/${a.repo?.name}`)}</p></div>
+        <p class="cluster" style="margin-top:var(--space-1)">${statusBadge(a.status)}${link(a.url, domainOf(a.url))}${a.repo?.url ? link(a.repo.url, `${a.repo.owner}/${a.repo.name}`) : `<span class="tag tag--glass">${esc(T('admin.entranceWeb'))}</span>${link(webOrigin(a), domainOf(webOrigin(a)))}`}</p></div>
     </header>
     <section class="stack" aria-labelledby="ck-h"><h2 id="ck-h" class="h4">${esc(T('admin.checks'))}</h2>
       ${c ? `<div style="display:flex;gap:var(--space-4);align-items:center">${ringHtml(c.score)}<div><p class="h4">${esc(bandLabel(lang(), c.score))}</p><p class="caption">${esc(T('admin.rules', { rules: c.rulesVersion, date: shortDate(lang(), c.finishedAt) }))}</p></div></div>

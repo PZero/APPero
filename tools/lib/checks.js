@@ -25,11 +25,12 @@ const resolve = (href, base) => { try { return new URL(href, base).href; } catch
  * @param {string} [input.url]             overrides the url in appero.json
  * @param {Function} [input.fetchFn]
  * @param {()=>number} [input.clock]
+ * @param {number} [input.maxRedirects]    redirect limit per request (default 5)
  */
-export async function runChecks({ apperoText, readRepoFile, url, fetchFn = fetch, clock = () => performance.now() }) {
+export async function runChecks({ apperoText, readRepoFile, url, fetchFn = fetch, clock = () => performance.now(), maxRedirects }) {
   const findings = [];
   const add = (f) => findings.push(finding(f));
-  const net = { fetchFn, clock };
+  const net = { fetchFn, clock, ...(maxRedirects != null ? { maxRedirects } : {}) };
   const extracted = { appero: null, descriptions: {}, manifest: null, manifestUrl: null, finalUrl: null, timeMs: null };
 
   // ---- appero.json -------------------------------------------------------

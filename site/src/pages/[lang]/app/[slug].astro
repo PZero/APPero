@@ -138,7 +138,7 @@ const missingLang = desc.fallback ? LANG_NAME_IN[lang][desc.lang] : '';
           <div><dt>{t(lang, 'app.site')}</dt><dd><a {...ext(app.url)}>{domainOf(app.url)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>
           {l.privacyPolicy && <div><dt>{t(lang, 'app.privacy')}</dt><dd><a {...ext(l.privacyPolicy)}>{domainOf(l.privacyPolicy)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
           {l.support && <div><dt>{t(lang, 'app.support')}</dt><dd><a {...ext(l.support)}>{domainOf(l.support)}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
-          <div><dt>{t(lang, 'app.source')}</dt><dd><a {...ext(app.repo.url)}>{app.repo.owner}/{app.repo.name}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>
+          {app.repo?.url && <div><dt>{t(lang, 'app.source')}</dt><dd><a {...ext(app.repo.url)}>{app.repo.owner}/{app.repo.name}<span class="visually-hidden"> {t(lang, 'app.newTab')}</span><Icon name="arrow-up-right" size={14} /></a></dd></div>}
         </dl>
       </section>
 

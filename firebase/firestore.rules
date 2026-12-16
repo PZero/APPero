@@ -85,5 +85,14 @@ service cloud.firestore {
     match /discoveryRuns/{runId} {
       allow read: if isAdmin();
     }
+
+    // Server only (Cloud Functions, Admin SDK): ownership tokens and rate-limit counters.
+    // Nobody reads or writes them from a client, not even admins.
+    match /verifications/{siteKey} {
+      allow read, write: if false;
+    }
+    match /rateLimits/{key} {
+      allow read, write: if false;
+    }
   }
 }

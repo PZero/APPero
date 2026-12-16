@@ -9,6 +9,8 @@ export function unsafeUrlReason(value) {
   let u;
   try { u = new URL(value); } catch { return 'not a valid URL'; }
   if (u.protocol !== 'https:') return 'not HTTPS';
+  if (u.username || u.password) return 'credentials in the URL';
+  if (u.port && u.port !== '443') return 'non-standard port';
   const h = u.hostname.toLowerCase();
   if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return 'local host name';
   if (/^\[.*\]$/.test(h)) return 'IPv6 literal';
