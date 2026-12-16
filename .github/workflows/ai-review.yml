@@ -1,0 +1,144 @@
+name: AI review
+
+# One review round of one app: a real browser looks at the app, Claude proposes an outcome for every judgment
+# control of docs/qualita/CHECKLIST.md, and the proposals are stored in Firestore (apps/{appId}/reviews/{roundId}).
+# A person (the admin) still takes the final decision. Started by the Cloud Functions (submit_app, approval of a round,
+# nightly run) or by the discovery workflow. Setup: docs/SETUP.md (secrets ANTHROPIC_API_KEY, FIREBASE_SERVICE_ACCOUNT).
+#
+# Three jobs, so that untrusted app content never meets a Firebase key:
+#   prepare  (FIREBASE_SERVICE_ACCOUNT)  reads the round, marks it running, writes context.json
+#   review   (ANTHROPIC_API_KEY only)    browser + model, writes result.json and the screenshots
+#   publish  (FIREBASE_SERVICE_ACCOUNT)  validates result.json, uploads the screenshots, writes the review document
+
+on:
+  workflow_dispatch:
+    inputs:
+      appId:
+        description: App id (owner--repo or web--host--path)
+        type: string
+        required: true
+      roundId:
+        description: Round id (r0001, r0002, ...)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: write   # publish job: start the site build
+
+concurrency:
+  group: ai-review-${{ inputs.appId }}
+  cancel-in-progress: false
+
+env:
+  APP_ID: ${{ inputs.appId }}
+  ROUND_ID: ${{ inputs.roundId }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      skip: ${{ steps.prep.outputs.skip }}
+    steps:
+      - name: Check the inputs
+        run: |
+          [[ "$APP_ID" =~ ^[a-z0-9][a-z0-9-]{0,200}$ ]] || { echo "::error::bad appId"; exit 1; }
+          [[ "$ROUND_ID" =~ ^r[0-9]{4}$ ]] || { echo "::error::bad roundId"; exit 1; }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Prepare Firebase credentials
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT" ]; then echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is missing (see docs/SETUP.md)"; exit 1; fi
+          umask 077
+          printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
+      - name: Read the round and mark it running
+        id: prep
+        run: node tools/review/prepare.mjs --app-id "$APP_ID" --round-id "$ROUND_ID" --out review-in
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-sa.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-context
+          path: review-in/context.json
+          retention-days: 1
+
+  review:
+    needs: prepare
+    if: needs.prepare.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: review-context
+          path: review-in
+      - name: Install Chromium
+        run: npx playwright install chromium --with-deps
+      # No secret in this step: the browser opens an app we do not control.
+      - name: Look at the app (browser)
+        run: node tools/review/run.mjs capture --context review-in/context.json --out review-out
+      # The model key only exists in this step. If it is missing the round ends cleanly as "failed", no red CI.
+      - name: Judge the controls (Claude)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node tools/review/run.mjs judge --context review-in/context.json --out review-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-result
+          path: |
+            review-out/result.json
+            review-out/*.jpg
+          retention-days: 1
+
+  publish:
+    needs: [prepare, review]
+    if: ${{ always() && needs.prepare.result == 'success' && needs.prepare.outputs.skip == 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # missing when the review job crashed: publish-cli then records a technical failure
+        with:
+          name: review-result
+          path: review-out
+      - name: Prepare Firebase credentials
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          umask 077
+          printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
+      - name: Validate and store the review
+        run: |
+          mkdir -p review-out
+          node tools/review/publish-cli.mjs --app-id "$APP_ID" --round-id "$ROUND_ID" --dir review-out
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-sa.json"
+      - name: Rebuild the site (the public report changed)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || echo "pages.yml not started (the store clock rebuilds within 30 minutes)"

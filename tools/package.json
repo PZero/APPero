@@ -2,18 +2,23 @@
   "name": "@appero/tools",
   "private": true,
   "type": "module",
-  "description": "APPerò automation: discovery, basic checks, admin scripts",
+  "description": "APPer\u00f2 automation: discovery, basic checks, admin scripts",
   "scripts": {
     "test": "node --test",
     "admin:seed": "node admin/seed.mjs",
     "admin:set-role": "node admin/set-role.mjs",
     "discover": "node discover/index.js",
     "check": "node check/index.js",
-    "starter:assets": "node scripts/make-starter-assets.mjs"
+    "starter:assets": "node scripts/make-starter-assets.mjs",
+    "review:controls": "node review/controls.js",
+    "review:run": "node review/run.mjs",
+    "review:enqueue": "node review/enqueue.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "firebase-admin": "^13.5.1"
+    "firebase-admin": "^13.5.1",
+    "playwright": "^1.63.0"
   }
 }

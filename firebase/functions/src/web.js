@@ -6,6 +6,9 @@ import { buildListing, decideStatus, isPublicChange, same } from '../../../tools
 import { webIds, parseAppUrl, sameAppUrl, chooseWebSlug } from './ids.js';
 import { checkToken, startVerification } from './verification.js';
 import { MAX_REDIRECTS } from './ssrf.js';
+import { roundsSummary } from '../../../tools/lib/reviewRounds.js';
+
+const SITE = 'https://pzero.github.io/APPero/';
 
 const ACTIVE = ['checking', 'in_review', 'published'];
 const WELL_KNOWN = '/.well-known/appero.json';
@@ -185,6 +188,14 @@ export async function getAppStatus(store, appId) {
   const app = await store.getApp(appId);
   if (!app) return null;
   const last = await store.lastCheck(appId);
+  const cfg = await store.getConfig();
+  const rounds = roundsSummary(app, cfg);
+  let latestReview = null;
+  if (rounds.latest?.roundId && rounds.latest.status === 'done') {
+    const rs = await store.db.doc(`apps/${appId}/reviews/${rounds.latest.roundId}`).get();
+    const r = rs.exists ? rs.data() : null;
+    if (r) latestReview = { roundId: rounds.latest.roundId, number: r.number, overall: r.overall ?? null, counts: r.counts ?? null, summary: r.summary ?? null, areaScores: r.areaScores ?? null };
+  }
   return {
     appId, status: app.status, slug: app.slug,
     name: app.listing?.name ?? null,
@@ -192,6 +203,9 @@ export async function getAppStatus(store, appId) {
     version: app.release?.tag ?? null,
     reviewDecision: app.review?.decision ?? null,
     pendingRelease: app.pendingRelease ? { tag: app.pendingRelease.tag, result: app.pendingRelease.result } : null,
+    reviewRounds: { used: rounds.used, freeLimit: rounds.freeLimit, freeLeft: rounds.freeLeft, awaitingApproval: rounds.awaitingApproval, latestStatus: rounds.latest?.status ?? null },
+    latestReview,
+    reportUrl: { it: `${SITE}it/report/${appId}/`, en: `${SITE}en/report/${appId}/` },
     publicNote: Object.fromEntries(PUBLIC_NOTE_FIELDS.filter((l) => app.review?.publicNote?.[l]).map((l) => [l, app.review.publicNote[l]])),
     lastCheck: last ? summarizeResult({ result: last.result, score: last.score, blocking: (last.findings || []).filter((f) => f.level === 'blocking').length, rulesVersion: last.rulesVersion, areas: last.areas || {}, findings: last.findings || [] }, { maxFindings: 15 }) : null,
   };

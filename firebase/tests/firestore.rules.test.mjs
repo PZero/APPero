@@ -1,6 +1,6 @@
 import { describe, it, before, after, beforeEach } from 'node:test';
 import { assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, serverTimestamp } from 'firebase/firestore';
 import { makeEnv, ctx } from './helpers.mjs';
 
 let env;
@@ -19,6 +19,9 @@ beforeEach(async () => {
     await setDoc(doc(db, 'apps/acme--rev'), { orgId: 'acme', status: 'in_review', listing: { name: 'Rev' }, contentVersion: 1 });
     await setDoc(doc(db, 'apps/acme--pub/checks/c1'), { result: 'pass' });
     await setDoc(doc(db, 'apps/acme--rev/checks/c2'), { result: 'pass' });
+    await setDoc(doc(db, 'apps/acme--rev/reviews/r0001'), { number: 1, status: 'done', overall: 80, results: [], summary: { it: 'ok', en: 'ok' } });
+    await setDoc(doc(db, 'apps/acme--rev/reviews/r0003'), { number: 3, status: 'awaiting_approval', trigger: 'resubmit' });
+    await setDoc(doc(db, 'apps/acme--rev/reviews/r0001/private/admin'), { injectionSuspected: false });
     await setDoc(doc(db, 'users/u1'), { displayName: 'U1', lang: 'it' });
     await setDoc(doc(db, 'discoveryRuns/r1'), { found: 1 });
   });
@@ -127,6 +130,48 @@ describe('apps write', () => {
     await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev'), { status: 'bogus' }));
     await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev'), { 'listing.name': 'X' }));
   });
+});
+
+describe('apps/{appId}/reviews (AI review rounds)', () => {
+  const APPROVAL = (by) => ({ approval: { by, at: serverTimestamp() } });
+  it('anyone reads a round, even of a non-published app (public data, same policy as get_status)', async () => {
+    await assertSucceeds(getDoc(doc(ctx.anon(env), 'apps/acme--rev/reviews/r0001')));
+    await assertSucceeds(getDoc(doc(ctx.user(env, 'stranger'), 'apps/acme--rev/reviews/r0001')));
+    await assertSucceeds(getDocs(collection(ctx.anon(env), 'apps/acme--rev/reviews')));
+  });
+  it('private part is staff only', async () => {
+    await assertFails(getDoc(doc(ctx.anon(env), 'apps/acme--rev/reviews/r0001/private/admin')));
+    await assertFails(getDoc(doc(member(), 'apps/acme--rev/reviews/r0001/private/admin')));
+    await assertSucceeds(getDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0001/private/admin')));
+    await assertSucceeds(getDoc(doc(ctx.reviewer(env), 'apps/acme--rev/reviews/r0001/private/admin')));
+  });
+  it('nobody creates, deletes or writes private from the client, admin included', async () => {
+    for (const db of [ctx.anon(env), ctx.user(env), member(), ctx.reviewer(env), ctx.admin(env)]) {
+      await assertFails(setDoc(doc(db, 'apps/acme--rev/reviews/r0009'), { status: 'queued' }));
+      await assertFails(deleteDoc(doc(db, 'apps/acme--rev/reviews/r0001')));
+      await assertFails(setDoc(doc(db, 'apps/acme--rev/reviews/r0001/private/admin'), { x: 1 }));
+    }
+  });
+  it('admin approves a round that awaits approval (own uid, server timestamp)', () =>
+    assertSucceeds(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), APPROVAL('adm'))));
+  it('approval cannot be forged for someone else, or by non-admins', async () => {
+    await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), APPROVAL('someone-else')));
+    await assertFails(updateDoc(doc(ctx.reviewer(env), 'apps/acme--rev/reviews/r0003'), APPROVAL('rev')));
+    await assertFails(updateDoc(doc(member(), 'apps/acme--rev/reviews/r0003'), APPROVAL('member1')));
+    await assertFails(updateDoc(doc(ctx.anon(env), 'apps/acme--rev/reviews/r0003'), APPROVAL('x')));
+  });
+  it('approval only on awaiting rounds and only once', async () => {
+    await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0001'), APPROVAL('adm')));
+    await assertSucceeds(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), APPROVAL('adm')));
+    await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), APPROVAL('adm')));
+  });
+  it('admin cannot change anything else of a round (status, results) nor extra approval keys', async () => {
+    await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), { status: 'queued' }));
+    await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), { overall: 100 }));
+    await assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev/reviews/r0003'), { approval: { by: 'adm', at: serverTimestamp(), note: 'x' } }));
+  });
+  it('admin cannot touch the round counters on the app', () =>
+    assertFails(updateDoc(doc(ctx.admin(env), 'apps/acme--rev'), { 'reviewRounds.used': 0 })));
 });
 
 describe('apps/{appId}/checks', () => {

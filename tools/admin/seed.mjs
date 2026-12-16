@@ -8,6 +8,7 @@ const CATEGORIES_FILE = new URL('../../kit/categories.json', import.meta.url);
 
 export const DEFAULT_CONFIG = {
   freeAppsDefault: 1,
+  freeReviewRounds: 2,
   rulesVersion: '2027.1',
   languages: ['it', 'en'],
   contentVersion: 1,

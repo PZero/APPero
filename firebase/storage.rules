@@ -1,9 +1,14 @@
 rules_version = '2';
 
-// Phase 0: Storage is not used by the contract (docs/MODELLO-DATI.md).
-// Everything is denied until a path is added to the contract first.
+// Contract: docs/MODELLO-DATI.md.
+// The only public path is the screenshots of the AI review rounds: readable by anyone, written only by the system
+// (Admin SDK, which bypasses these rules). Everything else is denied.
 service firebase.storage {
   match /b/{bucket}/o {
+    match /reviews/{appId}/{roundId}/{file} {
+      allow read: if true;
+      allow write: if false;
+    }
     match /{allPaths=**} {
       allow read, write: if false;
     }
