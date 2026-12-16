@@ -5,16 +5,14 @@ import Button from './Button.astro';
 import { getData } from '../data/store';
 import { t } from '../i18n';
 import controlsFile from '../../../kit/review/controls.json';
-import titlesEn from '../data/controls-en.json';
 import type { Lang } from '../data/types';
 import '../styles/report.css';
 
 interface Props { lang: Lang; appId?: string }
 const { lang, appId = '' } = Astro.props;
 const { apps } = await getData();
-// Only the controls the AI reviewer judges (kind ai/device): titles IT/EN and the rule text (IT).
-const en = titlesEn as Record<string, string>;
-const controls = Object.fromEntries(controlsFile.controls.filter((c) => c.kind !== 'auto').map((c) => [c.id, { a: c.area, t: c.title, e: en[c.id] ?? '', w: c.what }]));
+// Only the controls the AI reviewer judges (kind ai/device): titles and rule text, IT/EN.
+const controls = Object.fromEntries(controlsFile.controls.filter((c) => c.kind !== 'auto').map((c) => [c.id, { a: c.area, t: c.title, e: c.titleEn, w: c.what, we: c.whatEn ?? '' }]));
 // Public fields of the published apps (Firestore hides unpublished apps from anonymous readers).
 const known = Object.fromEntries(apps.map((a) => [a.id, { name: a.listing.name, icon: a.listing.iconUrl, slug: a.slug, maskable: a.listing.iconMaskable !== false, bg: a.listing.backgroundColor ?? '', tint: a.listing.themeColor ?? '' }]));
 ---

@@ -18,7 +18,7 @@ before(() => { db = testDb(); });
 beforeEach(async () => {
   await clearDb();
   await db.doc('config/store').set({ freeAppsDefault: 1, freeReviewRounds: 2, contentVersion: 1 });
-  await db.doc('apps/acme--rev').set({ orgId: 'acme', status: 'in_review', url: 'https://x.example.com/', release: { tag: '1.0.0' }, listing: { name: 'Rev' } });
+  await db.doc('apps/acme--rev').set({ orgId: 'acme', status: 'in_review', url: 'https://x.example.com/', release: { tag: '1.0.0' }, listing: { name: 'Rev', iconUrl: 'https://x.example.com/icon.png' } });
 });
 
 const dispatcher = () => { const calls = []; const fn = async (workflow, inputs) => { calls.push({ workflow, inputs }); }; fn.calls = calls; return fn; };
@@ -32,6 +32,7 @@ describe('rounds: free allowance, approval, reset', () => {
     assert.deepEqual([a.created, a.status, a.roundId], [true, 'queued', 'r0001']);
     assert.deepEqual(d.calls, [{ workflow: 'ai-review.yml', inputs: { appId: 'acme--rev', roundId: 'r0001' } }]);
     assert.ok((await round('r0001')).dispatchedAt);
+    assert.deepEqual((await round('r0001')).app, { name: 'Rev', iconUrl: 'https://x.example.com/icon.png' }, 'public listing snapshot on the round');
     assert.equal((await requestRound(db, 'acme--rev', { trigger: 'resubmit', changed: true })).reason, 'active');
     await db.doc('apps/acme--rev/reviews/r0001').update({ status: 'done' }); await db.doc('apps/acme--rev').update({ 'reviewRounds.latest.status': 'done', 'reviewRounds.latest.appVersion': '1.0.0' });
     await db.doc('apps/acme--rev').update({ 'release.tag': '1.0.1' });
@@ -138,6 +139,7 @@ describe('publishRound (job 2)', () => {
     assert.deepEqual([...bucket.files.keys()], [storagePath('acme--rev', 'r0001', '01-home-mobile.jpg')]);
     assert.equal([...bucket.files.values()][0].opts.contentType, 'image/jpeg');
     const d = await round('r0001');
+    assert.deepEqual(d.app, { name: 'Rev', iconUrl: 'https://x.example.com/icon.png' });
     assert.equal(d.status, 'done'); assert.equal(d.model, 'claude-sonnet-5-5'); assert.equal(d.usage.calls, 3);
     assert.equal(d.overall, 93, 'overall recomputed from the results, not trusted from the file');
     assert.deepEqual(d.counts, { pass: 1, improve: 1, blocking: 0, tip: 0, not_applicable: 0, needs_human: 0 });

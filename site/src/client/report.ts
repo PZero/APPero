@@ -10,7 +10,7 @@ import type { Key } from '../i18n';
 import type { Outcome, ReviewEvidence, ReviewResult, ReviewRound, ReviewShot } from '../data/types';
 
 const root = $('#report-root')!;
-const controls = JSON.parse($('#rp-controls')?.textContent ?? '{}') as Record<string, { a: string; t: string; e: string; w: string }>;
+const controls = JSON.parse($('#rp-controls')?.textContent ?? '{}') as Record<string, { a: string; t: string; e: string; w: string; we: string }>;
 const known = JSON.parse($('#rp-known')?.textContent ?? '{}') as Record<string, ReportApp>;
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,200}$/;
 const FIX: Outcome[] = ['blocking', 'improve', 'tip', 'needs_human'];
@@ -134,7 +134,8 @@ function evidenceHtml(r: ReviewRound, evs: ReviewEvidence[]) {
 
 function itemHtml(r: ReviewRound, x: ReviewResult) {
   const c = controls[x.id];
-  const rule = lang() === 'it' && c?.w ? `<div><h4 class="rp-item__h">${esc(T('report.item.rule'))}</h4><div class="rp-item__rule">${miniMarkdown(c.w)}</div></div>` : '';
+  const ruleText = lang() === 'en' && c?.we ? c.we : c?.w;
+  const rule = ruleText ? `<div><h4 class="rp-item__h">${esc(T('report.item.rule'))}</h4><div class="rp-item__rule">${miniMarkdown(ruleText)}</div></div>` : '';
   const conf = x.outcome === 'needs_human' ? '' : `<span class="rp-conf rp-conf--${confidenceLevel(x.confidence)}" title="${Math.round(x.confidence * 100)}%"><span class="rp-conf__dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(T('report.item.conf', { level: T(`report.item.conf.${confidenceLevel(x.confidence)}` as Key) }))}</span>`;
   return `<li><details class="rp-item finding finding--${x.outcome === 'needs_human' ? 'human' : x.outcome}" data-area="${esc(x.area)}" data-outcome="${x.outcome}"${x.outcome === 'blocking' ? ' open' : ''}>
     <summary><span class="i finding__ico">${icon(OUTCOME_ICON[x.outcome], 20)}</span><span class="rp-item__t"><span class="finding__title">${esc(titleOf(x.id))}</span><span class="rp-item__tags">${badge(OUTCOME_BADGE[x.outcome], esc(outcomeName(x.outcome)))}<span class="caption">${esc(areaName(x.area))}</span></span></span><span class="i rp-item__chev">${icon('chevron-down', 20)}</span></summary>

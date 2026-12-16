@@ -7,6 +7,8 @@ import { ROOT } from '../lib/paths.js';
 
 export const CHECKLIST = path.join(ROOT, 'docs', 'qualita', 'CHECKLIST.md');
 export const CONTROLS_JSON = path.join(ROOT, 'kit', 'review', 'controls.json');
+// English strings, keyed by control id: { title, what? }. `what` is required for the controls the AI/human judge (kind != auto).
+export const CONTROLS_EN = path.join(ROOT, 'kit', 'review', 'controls.en.json');
 
 const ROW = /^\| ([A-Z]+(?:-[A-Z]+)?-\d+) \|(.*)\|\s*$/;
 // Needs a physical device or a long real-world session: the AI cannot verify it from a headless browser.
@@ -44,8 +46,17 @@ export function parseChecklist(markdown) {
   return controls;
 }
 
-export function buildControls(markdown = readFileSync(CHECKLIST, 'utf8')) {
+export function buildControls(markdown = readFileSync(CHECKLIST, 'utf8'), en = JSON.parse(readFileSync(CONTROLS_EN, 'utf8'))) {
   const controls = parseChecklist(markdown);
+  for (const c of controls) {
+    const e = en[c.id];
+    if (!e?.title) throw new Error(`missing English title for ${c.id} in kit/review/controls.en.json`);
+    c.titleEn = e.title;
+    if (c.kind !== 'auto') {
+      if (!e.what) throw new Error(`missing English rule text for ${c.id} in kit/review/controls.en.json`);
+      c.whatEn = e.what;
+    }
+  }
   const ids = new Set();
   for (const c of controls) { if (ids.has(c.id)) throw new Error(`duplicate control id ${c.id}`); ids.add(c.id); }
   return { version: 1, source: 'docs/qualita/CHECKLIST.md', generatedBy: 'tools/review/controls.js', count: controls.length, controls };

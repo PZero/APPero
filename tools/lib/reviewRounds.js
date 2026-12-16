@@ -49,6 +49,13 @@ export function roundsSummary(app, cfg) {
   };
 }
 
+/** Public listing data copied onto a round (`app` field) so the report can show name and icon of an app that is not published yet. */
+export function appSnapshot(app) {
+  const name = String(app?.listing?.name ?? '').trim().slice(0, 100);
+  const icon = String(app?.listing?.iconUrl ?? '');
+  return name ? { name, iconUrl: /^https:\/\//.test(icon) ? icon : '' } : null;
+}
+
 /**
  * Creates the next round of an app in one transaction (review doc + counters on the app doc).
  * Returns { created, reason?, roundId, status, free, number }.
@@ -65,6 +72,7 @@ export async function requestRound(db, appId, { trigger, now = new Date(), appVe
     tx.set(db.doc(`apps/${appId}/reviews/${d.roundId}`), {
       number: d.number, cycleNumber: d.cycleNumber, free: d.free, trigger, status: d.status,
       appVersion: version, createdAt: now, startedAt: null, finishedAt: null, model: null,
+      ...(appSnapshot(app) ? { app: appSnapshot(app) } : {}),
     });
     tx.update(appRef, {
       reviewRounds: {

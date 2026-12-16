@@ -119,6 +119,7 @@ free,                              // false se serve l'approvazione
 trigger,                           // submit | resubmit | nightly | admin
 status,                            // queued | awaiting_approval | running | done | failed
 appVersion, model,
+app?: { name, iconUrl },           // copia dei soli dati pubblici della scheda (nome dal manifest, URL https assoluto dell'icona, '' se assente), scritta alla creazione e aggiornata alla pubblicazione: la pagina del report mostra nome e icona anche di un'app non ancora pubblicata
 createdAt, dispatchedAt?, startedAt, finishedAt,
 approval?: { by, at },             // scritto dal pannello admin (solo se status = awaiting_approval); una Cloud Function mette il giro in `queued` e lo avvia
 failReason?,                       // es. "revisore AI non configurato"

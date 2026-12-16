@@ -12,7 +12,8 @@
       "how": "Auto · analisi URL",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Public and secure address"
     },
     {
       "id": "FUN-02",
@@ -22,7 +23,8 @@
       "how": "Auto · richiesta HTTP",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "The home page responds"
     },
     {
       "id": "FUN-03",
@@ -32,7 +34,8 @@
       "how": "Auto · catena redirect",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Redirects to HTTPS only"
     },
     {
       "id": "FUN-04",
@@ -42,7 +45,8 @@
       "how": "Auto · catena redirect",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Few redirects"
     },
     {
       "id": "FUN-05",
@@ -52,7 +56,8 @@
       "how": "Auto · intestazioni HTTP",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "It is an HTML page"
     },
     {
       "id": "FUN-06",
@@ -62,7 +67,8 @@
       "how": "Browser · Playwright",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "No blank screen"
     },
     {
       "id": "FUN-07",
@@ -72,7 +78,8 @@
       "how": "Browser · log della console",
       "severity": "improve",
       "severityText": "Da migliorare (×2 se ≥ 5 errori)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "No JavaScript errors"
     },
     {
       "id": "FUN-08",
@@ -82,7 +89,8 @@
       "how": "Browser · registro di rete",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Own resources all load"
     },
     {
       "id": "FUN-09",
@@ -92,7 +100,8 @@
       "how": "Auto (HTML statico) + Browser (app a pagina singola)",
       "severity": "improve",
       "severityText": "Da migliorare (×2 se > 3)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Internal links work"
     },
     {
       "id": "FUN-10",
@@ -102,7 +111,8 @@
       "how": "Auto · richieste HEAD",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "External links work"
     },
     {
       "id": "FUN-11",
@@ -112,7 +122,8 @@
       "how": "Browser",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Reloading a sub-page"
     },
     {
       "id": "FUN-12",
@@ -122,7 +133,8 @@
       "how": "Auto · richiesta a un URL casuale",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Curated \"not found\" page"
     },
     {
       "id": "FUN-13",
@@ -132,7 +144,9 @@
       "how": "Browser (blocco domini terzi) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Error states",
+      "whatEn": "With calls to external services blocked, the app shows an understandable message within 10 s (no endless spinner, no broken page)."
     },
     {
       "id": "FUN-14",
@@ -142,7 +156,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Empty states",
+      "whatEn": "On first launch, every list or section without data explains what to do and offers an action."
     },
     {
       "id": "FUN-15",
@@ -152,7 +168,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Main path works end to end",
+      "whatEn": "A new user completes the main function declared in the listing; if an account is needed, the developer provides working test credentials."
     },
     {
       "id": "FUN-16",
@@ -162,7 +180,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No freeze in 10 minutes",
+      "whatEn": "10 minutes of real use without crashes, freezes or data loss."
     },
     {
       "id": "FUN-17",
@@ -172,7 +192,8 @@
       "how": "Browser · Playwright (Chromium, WebKit, Firefox)",
       "severity": "blocking",
       "severityText": "Bloccante se rotto su Chromium o WebKit; Consiglio su Firefox",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Works on the main browser engines"
     },
     {
       "id": "INS-01",
@@ -182,7 +203,8 @@
       "how": "Auto · HTML + richiesta",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Manifest present and readable"
     },
     {
       "id": "INS-02",
@@ -192,7 +214,8 @@
       "how": "Auto · manifest",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Name"
     },
     {
       "id": "INS-03",
@@ -202,7 +225,8 @@
       "how": "Auto · manifest",
       "severity": "improve",
       "severityText": "Da migliorare / Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Short name"
     },
     {
       "id": "INS-04",
@@ -212,7 +236,8 @@
       "how": "Auto · manifest",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Start page"
     },
     {
       "id": "INS-05",
@@ -222,7 +247,8 @@
       "how": "Auto · manifest",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "App-like window"
     },
     {
       "id": "INS-06",
@@ -232,7 +258,8 @@
       "how": "Auto · manifest",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Colours"
     },
     {
       "id": "INS-07",
@@ -242,7 +269,8 @@
       "how": "Auto · manifest",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Identity and language"
     },
     {
       "id": "INS-08",
@@ -252,7 +280,8 @@
       "how": "Auto · manifest",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "192 and 512 icons"
     },
     {
       "id": "INS-09",
@@ -262,7 +291,8 @@
       "how": "Auto · manifest",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Android adaptive icon"
     },
     {
       "id": "INS-10",
@@ -272,7 +302,8 @@
       "how": "Auto · richieste",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Declared images are valid"
     },
     {
       "id": "INS-11",
@@ -282,7 +313,8 @@
       "how": "Auto · lettura binaria",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Real dimensions"
     },
     {
       "id": "INS-12",
@@ -292,7 +324,8 @@
       "how": "Auto · HTML",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Viewport"
     },
     {
       "id": "INS-13",
@@ -302,7 +335,8 @@
       "how": "Auto · HTML + immagine",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "iPhone icon"
     },
     {
       "id": "INS-14",
@@ -312,7 +346,8 @@
       "how": "Browser · Chromium",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Chrome considers it installable"
     },
     {
       "id": "INS-15",
@@ -322,7 +357,9 @@
       "how": "Revisore · iPhone",
       "severity": "blocking",
       "severityText": "Da migliorare (Bloccante se non si apre)",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Installs on iPhone",
+      "whatEn": "\"Share → Add to Home Screen\": correct icon and name, opens without the Safari bar, readable status bar."
     },
     {
       "id": "INS-16",
@@ -332,7 +369,9 @@
       "how": "Revisore · Android",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Installs on Android",
+      "whatEn": "Install from Chrome: icon not inside a white square, launch screen with the manifest colours, the system Back button does not close the app on the first tap from the inner home."
     },
     {
       "id": "INS-17",
@@ -342,7 +381,9 @@
       "how": "Auto (CSS) + Revisore (iPhone)",
       "severity": "blocking",
       "severityText": "Da migliorare (Bloccante se un comando è irraggiungibile)",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Safe area",
+      "whatEn": "If it uses `viewport-fit=cover`, the CSS uses `env(safe-area-inset-*)`; on iPhones with a notch no button or text sits under the notch or the Home bar."
     },
     {
       "id": "INS-18",
@@ -352,7 +393,9 @@
       "how": "Browser (crawl) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Stays in its own window",
+      "whatEn": "Internal links stay within the `scope` (they do not open the browser); external links make it clear they leave the app."
     },
     {
       "id": "INS-19",
@@ -362,7 +405,9 @@
       "how": "Revisore · desktop",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Desktop",
+      "whatEn": "Installable from desktop Chrome/Edge; window resizable from 400 to 1280 px without breaking."
     },
     {
       "id": "OFF-01",
@@ -372,7 +417,8 @@
       "how": "Auto · lettura JS",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Service worker registered"
     },
     {
       "id": "OFF-02",
@@ -382,7 +428,8 @@
       "how": "Auto · intestazioni",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Correct type"
     },
     {
       "id": "OFF-03",
@@ -392,7 +439,8 @@
       "how": "Auto · lettura JS",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Handles requests"
     },
     {
       "id": "OFF-04",
@@ -402,7 +450,8 @@
       "how": "Auto · lettura JS",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Uses the cache"
     },
     {
       "id": "OFF-05",
@@ -412,7 +461,8 @@
       "how": "Auto · URL",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Covers the app"
     },
     {
       "id": "OFF-06",
@@ -422,7 +472,8 @@
       "how": "Browser · modalità offline",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Starts offline"
     },
     {
       "id": "OFF-07",
@@ -432,7 +483,8 @@
       "how": "Browser",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Offline page"
     },
     {
       "id": "OFF-08",
@@ -442,7 +494,9 @@
       "how": "Revisore · modalità aereo",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Online features explained",
+      "whatEn": "Offline, features that need the network say what happens (e.g. \"we will send it as soon as you are back online\")."
     },
     {
       "id": "OFF-09",
@@ -452,7 +506,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare (×2 se perde dati senza avviso)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No data lost",
+      "whatEn": "What the user enters offline does not vanish when the network returns (or the app warns that it cannot save it)."
     },
     {
       "id": "OFF-10",
@@ -462,7 +518,8 @@
       "how": "Auto · intestazioni",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Short HTTP cache for key files"
     },
     {
       "id": "OFF-11",
@@ -472,7 +529,8 @@
       "how": "Auto · lettura JS",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Versioned and clean cache"
     },
     {
       "id": "OFF-12",
@@ -482,7 +540,8 @@
       "how": "Browser · intercettazione di rete",
       "severity": "improve",
       "severityText": "Da migliorare (×2 se resta bloccata sulla vecchia)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "\"Update\" flow"
     },
     {
       "id": "OFF-13",
@@ -492,7 +551,9 @@
       "how": "Browser + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No private data cached after sign-out",
+      "whatEn": "After logout, Cache Storage holds no API responses with the user's data."
     },
     {
       "id": "OFF-14",
@@ -502,7 +563,8 @@
       "how": "Browser",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Reasonable storage use"
     },
     {
       "id": "VEL-01",
@@ -512,7 +574,8 @@
       "how": "Auto · cronometro richiesta",
       "severity": "improve",
       "severityText": "Da migliorare / Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "First response"
     },
     {
       "id": "VEL-02",
@@ -522,7 +585,8 @@
       "how": "Browser · Lighthouse mobile",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "LCP (main content appears)"
     },
     {
       "id": "VEL-03",
@@ -532,7 +596,8 @@
       "how": "Browser · Lighthouse",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "CLS (page jumps)"
     },
     {
       "id": "VEL-04",
@@ -542,7 +607,8 @@
       "how": "Browser · Lighthouse",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "TBT (page blocked by JavaScript)"
     },
     {
       "id": "VEL-05",
@@ -552,7 +618,8 @@
       "how": "Browser · Event Timing API",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Touch responsiveness"
     },
     {
       "id": "VEL-06",
@@ -562,7 +629,8 @@
       "how": "Browser · Lighthouse/Playwright",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Second launch"
     },
     {
       "id": "VEL-07",
@@ -572,7 +640,8 @@
       "how": "Browser · registro di rete",
       "severity": "measure",
       "severityText": "vedi soglie",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "First-visit weight"
     },
     {
       "id": "VEL-08",
@@ -582,7 +651,8 @@
       "how": "Browser · registro di rete",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "JavaScript"
     },
     {
       "id": "VEL-09",
@@ -592,7 +662,8 @@
       "how": "Auto · intestazioni",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Compression"
     },
     {
       "id": "VEL-10",
@@ -602,7 +673,8 @@
       "how": "Browser · audit Lighthouse",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Images"
     },
     {
       "id": "VEL-11",
@@ -612,7 +684,8 @@
       "how": "Auto · intestazioni",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Static file caching"
     },
     {
       "id": "VEL-12",
@@ -622,7 +695,8 @@
       "how": "Browser + Auto (CSS)",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Fonts"
     },
     {
       "id": "ACC-01",
@@ -632,7 +706,8 @@
       "how": "Browser · axe-core",
       "severity": "blocking",
       "severityText": "Bloccante (critical) / Da migliorare (serious)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Automatic serious errors"
     },
     {
       "id": "ACC-02",
@@ -642,7 +717,9 @@
       "how": "Browser · axe-core + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Text contrast (1.4.3)",
+      "whatEn": "At least 4.5:1, large text at least 3:1, also in the dark theme if present."
     },
     {
       "id": "ACC-03",
@@ -652,7 +729,9 @@
       "how": "Revisore · strumento contagocce",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Icon and border contrast (1.4.11)",
+      "whatEn": "Controls and informative icons at least 3:1 against the background."
     },
     {
       "id": "ACC-04",
@@ -662,7 +741,8 @@
       "how": "Auto · HTML",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Page language (3.1.1)"
     },
     {
       "id": "ACC-05",
@@ -672,7 +752,8 @@
       "how": "Auto · HTML",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Page title (2.4.2)"
     },
     {
       "id": "ACC-06",
@@ -682,7 +763,9 @@
       "how": "Browser (giro di Tab automatico) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se il percorso principale è impossibile; altrimenti Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Everything by keyboard (2.1.1, 2.1.2)",
+      "whatEn": "With Tab alone, all the commands of the main path can be reached and activated; no traps."
     },
     {
       "id": "ACC-07",
@@ -692,7 +775,9 @@
       "how": "Browser (screenshot per elemento) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Focus visible and not hidden (2.4.7, 2.4.11)",
+      "whatEn": "Every focused element has a visible indicator and does not end up under fixed bars."
     },
     {
       "id": "ACC-08",
@@ -702,7 +787,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Logical order (2.4.3, 1.3.2)",
+      "whatEn": "Tab order and reading order follow the visual order."
     },
     {
       "id": "ACC-09",
@@ -712,7 +799,8 @@
       "how": "Browser · axe-core",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Names and labels (4.1.2, 3.3.2, 1.3.1)"
     },
     {
       "id": "ACC-10",
@@ -722,7 +810,9 @@
       "how": "Browser (axe) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Text alternatives (1.1.1)",
+      "whatEn": "Informative images have a meaningful `alt`; decorative ones have `alt=\"\"`."
     },
     {
       "id": "ACC-11",
@@ -732,7 +822,8 @@
       "how": "Auto · HTML",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Zoom allowed (1.4.4)"
     },
     {
       "id": "ACC-12",
@@ -742,7 +833,8 @@
       "how": "Browser · misura `scrollWidth`",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Reflow at 320 px (1.4.10)"
     },
     {
       "id": "ACC-13",
@@ -752,7 +844,9 @@
       "how": "Browser (CSS iniettato + screenshot) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Text at 200% and spacing (1.4.4, 1.4.12)",
+      "whatEn": "With text enlarged to 200% and WCAG spacing: no clipped or overlapping text."
     },
     {
       "id": "ACC-14",
@@ -762,7 +856,8 @@
       "how": "Browser · misura dei riquadri",
       "severity": "improve",
       "severityText": "Da migliorare / Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Large enough targets (2.5.8)"
     },
     {
       "id": "ACC-15",
@@ -772,7 +867,9 @@
       "how": "Browser (emulazione) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Reduced motion (2.2.2, 2.3.3)",
+      "whatEn": "With `prefers-reduced-motion: reduce` no large animations or parallax; content that moves on its own for more than 5 s can be stopped."
     },
     {
       "id": "ACC-16",
@@ -782,7 +879,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No flashing (2.3.1)",
+      "whatEn": "No content flashes more than 3 times per second."
     },
     {
       "id": "ACC-17",
@@ -792,7 +891,9 @@
       "how": "Auto · manifest + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Any orientation (1.3.4)",
+      "whatEn": "Manifest and CSS do not lock portrait/landscape, unless a game or feature requires it."
     },
     {
       "id": "ACC-18",
@@ -802,7 +903,8 @@
       "how": "Browser · axe-core",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Structure (1.3.1, 2.4.1, 2.4.6)"
     },
     {
       "id": "ACC-19",
@@ -812,7 +914,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Form errors (3.3.1, 3.3.3, 3.3.7)",
+      "whatEn": "Errors are stated in words next to the field, with a suggestion; data already entered is not asked for again."
     },
     {
       "id": "ACC-20",
@@ -822,7 +926,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Gestures and sign-in (2.5.7, 3.3.8)",
+      "whatEn": "Every drag has a single-tap alternative; sign-in without cognitive puzzles (pasting passwords and password managers allowed)."
     },
     {
       "id": "ACC-21",
@@ -832,7 +938,9 @@
       "how": "Revisore · VoiceOver",
       "severity": "improve",
       "severityText": "Da migliorare ×2",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Screen reader",
+      "whatEn": "With VoiceOver (iPhone) the main path can be completed; status messages are read out (4.1.3)."
     },
     {
       "id": "ACC-22",
@@ -842,7 +950,9 @@
       "how": "Auto (link) + Revisore",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Accessibility statement",
+      "whatEn": "A page stating the level reached, the known limits and a contact."
     },
     {
       "id": "SEC-01",
@@ -852,7 +962,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "HTTPS everywhere"
     },
     {
       "id": "SEC-02",
@@ -862,7 +973,8 @@
       "how": "Auto · connessione TLS",
       "severity": "blocking",
       "severityText": "Bloccante se non valido; Da migliorare se < 14 giorni",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Valid certificate"
     },
     {
       "id": "SEC-03",
@@ -872,7 +984,8 @@
       "how": "Auto · intestazioni",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "HSTS"
     },
     {
       "id": "SEC-04",
@@ -882,7 +995,8 @@
       "how": "Browser · registro di rete (+ Auto su HTML)",
       "severity": "blocking",
       "severityText": "Bloccante (script/iframe/form) / Da migliorare (immagini)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Mixed content"
     },
     {
       "id": "SEC-05",
@@ -892,7 +1006,8 @@
       "how": "Auto · intestazioni + HTML",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "CSP present"
     },
     {
       "id": "SEC-06",
@@ -902,7 +1017,8 @@
       "how": "Auto",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Solid CSP"
     },
     {
       "id": "SEC-07",
@@ -912,7 +1028,8 @@
       "how": "Auto · intestazioni",
       "severity": "improve",
       "severityText": "Da migliorare se l'app ha login, pagamenti o azioni irreversibili; altrimenti Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Framing protection"
     },
     {
       "id": "SEC-08",
@@ -922,7 +1039,8 @@
       "how": "Auto · intestazioni",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Other headers"
     },
     {
       "id": "SEC-09",
@@ -932,7 +1050,8 @@
       "how": "Auto · firme di retire.js sul testo JS",
       "severity": "measure",
       "severityText": "vedi colonna",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Libraries with known flaws"
     },
     {
       "id": "SEC-10",
@@ -942,7 +1061,8 @@
       "how": "Auto · regole tipo gitleaks su HTML, JS e source map",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Exposed secrets"
     },
     {
       "id": "SEC-11",
@@ -952,7 +1072,9 @@
       "how": "Revisore (chiede o prova da altro dominio)",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Public keys restricted",
+      "whatEn": "Public keys of pay-per-use services (e.g. Google Maps) are restricted to the domain."
     },
     {
       "id": "SEC-12",
@@ -962,7 +1084,8 @@
       "how": "Auto · HTML + Browser",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Third-party scripts from CDNs"
     },
     {
       "id": "SEC-13",
@@ -972,7 +1095,9 @@
       "how": "Browser + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Session cookies protected",
+      "whatEn": "Login cookies with `Secure`, `HttpOnly`, `SameSite`; no tokens in `localStorage` where avoidable."
     },
     {
       "id": "SEC-14",
@@ -982,7 +1107,9 @@
       "how": "Revisore (+ Browser sui parametri URL)",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Code injection",
+      "whatEn": "Entering `<b>x</b>\"'` in text fields and URL parameters, the text appears literally, not interpreted."
     },
     {
       "id": "SEC-15",
@@ -992,7 +1119,8 @@
       "how": "Auto · Google Safe Browsing / Web Risk",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Site not flagged"
     },
     {
       "id": "SEC-16",
@@ -1002,7 +1130,8 @@
       "how": "Browser",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "No hidden downloads"
     },
     {
       "id": "SEC-17",
@@ -1012,7 +1141,8 @@
       "how": "Auto",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Security contact"
     },
     {
       "id": "PRIV-01",
@@ -1022,7 +1152,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Privacy notice reachable"
     },
     {
       "id": "PRIV-02",
@@ -1032,7 +1163,8 @@
       "how": "Auto (rilevamento lingua)",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Privacy notice in the app's languages"
     },
     {
       "id": "PRIV-03",
@@ -1042,7 +1174,9 @@
       "how": "Auto (ricerca di voci chiave) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante / Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Minimum contents (art. 13)",
+      "whatEn": "Present: controller and contact (Blocking if missing), purposes, legal basis, retention periods, recipients/third parties, transfers outside the EU, rights, right to complain to the supervisory authority."
     },
     {
       "id": "PRIV-04",
@@ -1052,7 +1186,9 @@
       "how": "Browser (crawl) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Privacy notice inside the app",
+      "whatEn": "A link to the privacy notice reachable from the installed app, not only from the listing."
     },
     {
       "id": "PRIV-05",
@@ -1062,7 +1198,8 @@
       "how": "Browser · registro di rete + liste di tracker",
       "severity": "measure",
       "severityText": "— (misura che alimenta PRIV-06 e i controlli cookie)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Inventory of external services"
     },
     {
       "id": "PRIV-06",
@@ -1072,7 +1209,9 @@
       "how": "Auto (confronto nomi/domini con il testo) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante / Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Matches the privacy notice",
+      "whatEn": "Every external service that receives personal data (even just the IP) is named in the notice; an undeclared tracker is Blocking."
     },
     {
       "id": "PRIV-07",
@@ -1082,7 +1221,9 @@
       "how": "Browser (intercettazione delle richieste di permesso) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare ×2 (notifiche all'apertura) / Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Permissions only when needed",
+      "whatEn": "Location, notifications, camera, microphone, clipboard requested only after a user gesture and with an explanation first; never on launch."
     },
     {
       "id": "PRIV-08",
@@ -1092,7 +1233,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Minimal data",
+      "whatEn": "Forms ask only for data needed by the function; no mandatory sign-up for features that do not need it."
     },
     {
       "id": "PRIV-09",
@@ -1102,7 +1245,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Account deletion",
+      "whatEn": "If an account can be created, it can be deleted (with its data) from the app or through a documented procedure."
     },
     {
       "id": "PRIV-10",
@@ -1112,7 +1257,9 @@
       "how": "Auto (presenza) + Revisore (prova)",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Exercising your rights",
+      "whatEn": "A working channel (email or form) for access, rectification and erasure."
     },
     {
       "id": "PRIV-11",
@@ -1122,7 +1269,9 @@
       "how": "Auto (paese del fornitore) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Transfers outside the EU",
+      "whatEn": "Services based outside the EU are declared with the safeguard used (adequacy, e.g. EU-US Data Privacy Framework, or standard clauses)."
     },
     {
       "id": "PRIV-12",
@@ -1132,7 +1281,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se mancano",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Special categories of data (art. 9)",
+      "whatEn": "Health, biometrics, orientation, continuous precise location: declared, with separate explicit consent."
     },
     {
       "id": "PRIV-13",
@@ -1142,7 +1293,8 @@
       "how": "Auto (firme JS) + Browser (chiamate API sospette)",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "No browser fingerprinting"
     },
     {
       "id": "PRIV-14",
@@ -1152,7 +1304,8 @@
       "how": "Browser · registro di rete con dati civetta",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "No personal data to third parties"
     },
     {
       "id": "PRIV-15",
@@ -1162,7 +1315,8 @@
       "how": "Auto + Browser",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Session recording"
     },
     {
       "id": "PRIV-CK-01",
@@ -1172,7 +1326,9 @@
       "how": "Browser · profilo pulito",
       "severity": "measure",
       "severityText": "— (misura)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Snapshot at first launch",
+      "whatEn": "Cookies, storage and third-party requests before any interaction, classified as: technical / statistics / profiling / advertising / embedded third-party content / unknown."
     },
     {
       "id": "PRIV-CK-02",
@@ -1182,7 +1338,9 @@
       "how": "Browser + Revisore (conferma la classificazione degli \"sconosciuti\")",
       "severity": "measure",
       "severityText": "— (decide quali voci si applicano)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Is a banner needed?",
+      "whatEn": "Yes if in the **whole session** (first launch + automated path + crawl) even one non-technical item appears. No if there are only technical items, including storage the app uses for itself and **anonymised** statistics under the Garante's conditions (masked IP, aggregate statistics only, no cross-referencing with other data)."
     },
     {
       "id": "PRIV-CK-03",
@@ -1192,7 +1350,9 @@
       "how": "Browser (riconoscimento CMP o euristica) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Banner present when needed",
+      "whatEn": "If PRIV-CK-02 = yes, a consent request appears at launch."
     },
     {
       "id": "PRIV-CK-04",
@@ -1202,7 +1362,9 @@
       "how": "Browser · fotografia PRIV-CK-01",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Nothing before consent",
+      "whatEn": "Before the choice: 0 non-technical cookies/storage and 0 requests to trackers or non-technical embedded services (e.g. YouTube iframe, Google Fonts, maps)."
     },
     {
       "id": "PRIV-CK-05",
@@ -1212,7 +1374,9 @@
       "how": "Browser (misura dei riquadri e dei colori dei pulsanti) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se manca; Da migliorare ×2 se meno evidente",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Rejecting is as easy as accepting",
+      "whatEn": "The **first layer** has \"Reject\" (or \"Necessary only\") or a close X; it is as prominent as \"Accept\": same shape (button, not link), area at least 80% of \"Accept\", text contrast at least 4.5:1, same visual level."
     },
     {
       "id": "PRIV-CK-06",
@@ -1222,7 +1386,9 @@
       "how": "Browser (clic X, poi fotografia)",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "The X counts as a rejection",
+      "whatEn": "Closing with the X leaves only technical items."
     },
     {
       "id": "PRIV-CK-07",
@@ -1232,7 +1398,9 @@
       "how": "Browser (stato degli interruttori) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No pre-ticked boxes",
+      "whatEn": "In the second layer all non-technical purposes start switched off."
     },
     {
       "id": "PRIV-CK-08",
@@ -1242,7 +1410,9 @@
       "how": "Browser",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Scrolling is not consent",
+      "whatEn": "Scrolling the page and tapping an app link (not the banner's) activates no non-technical item."
     },
     {
       "id": "PRIV-CK-09",
@@ -1252,7 +1422,9 @@
       "how": "Revisore (+ Browser sulle CMP note)",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Choices by purpose",
+      "whatEn": "You can accept by purpose (statistics, profiling, advertising, third-party content); the list of third parties can be consulted."
     },
     {
       "id": "PRIV-CK-10",
@@ -1262,7 +1434,9 @@
       "how": "Browser",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Link to the cookie policy",
+      "whatEn": "The banner leads to the full cookie notice."
     },
     {
       "id": "PRIV-CK-11",
@@ -1272,7 +1446,9 @@
       "how": "Browser (crawl) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se impossibile; Da migliorare se nascosto (più di 2 tocchi dalla home)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Change your mind any time",
+      "whatEn": "An always-reachable link or button in the app (\"Cookie preferences\") reopens the choices; withdrawing takes at most the same steps as accepting."
     },
     {
       "id": "PRIV-CK-12",
@@ -1282,7 +1458,9 @@
       "how": "Browser",
       "severity": "blocking",
       "severityText": "Bloccante se qualcosa si carica; Da migliorare se il banner insiste a ogni apertura",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "The rejection is remembered",
+      "whatEn": "After \"Reject\": reload and new session in the same profile give no non-technical item; the banner does not reappear (re-proposing after 6 months or when cookies change is fine)."
     },
     {
       "id": "PRIV-CK-13",
@@ -1292,7 +1470,9 @@
       "how": "Browser (CMP note, `__tcfapi`) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Partial consent is respected",
+      "whatEn": "Accepting only one purpose (e.g. statistics) activates only the services of that purpose; with IAB TCF the consent string reflects the choices."
     },
     {
       "id": "PRIV-CK-14",
@@ -1302,7 +1482,9 @@
       "how": "Browser (dopo rifiuto, FUN-06) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No cookie wall",
+      "whatEn": "The app does not lock out those who refuse, unless an equivalent tracking-free alternative exists (assessed case by case by the Garante)."
     },
     {
       "id": "PRIV-CK-15",
@@ -1312,7 +1494,9 @@
       "how": "Revisore (+ Browser per dimensioni e colori, PRIV-CK-05)",
       "severity": "blocking",
       "severityText": "Da migliorare ×2 (Bloccante se ingannevole)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "A banner without tricks",
+      "whatEn": "No big coloured \"Accept\" with a grey, tiny \"Reject\", no guilt-inducing phrases (\"No, I prefer a worse experience\"), no double negatives, no \"Accept\" pre-selected with focus."
     },
     {
       "id": "PRIV-CK-16",
@@ -1322,7 +1506,9 @@
       "how": "Browser (axe-core e giro di Tab con banner aperto) + Revisore (VoiceOver)",
       "severity": "blocking",
       "severityText": "Bloccante se impedisce di usare l'app; altrimenti Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Accessible banner",
+      "whatEn": "Reachable and usable by keyboard, focus moved to the banner when it opens and returned when it closes, no traps, read by the screen reader, AA contrast."
     },
     {
       "id": "PRIV-CK-17",
@@ -1332,7 +1518,9 @@
       "how": "Browser (`Accept-Language`)",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "In the app's language",
+      "whatEn": "Banner in the same language as the interface (tested with the browser in IT and in EN)."
     },
     {
       "id": "PRIV-CK-18",
@@ -1342,7 +1530,9 @@
       "how": "Browser (screenshot 360 px) + Revisore (iPhone, standalone)",
       "severity": "blocking",
       "severityText": "Da migliorare; Bloccante se \"Rifiuta\" o X non si possono toccare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Fits on a phone",
+      "whatEn": "At 360×640 px all first-layer buttons are visible without scrolling; in the installed iPhone app they do not end up under the Home bar or the notch."
     },
     {
       "id": "PRIV-CK-19",
@@ -1352,7 +1542,9 @@
       "how": "Browser",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Unneeded banner",
+      "whatEn": "If PRIV-CK-02 = no but there is a banner: we suggest removing it, the experience is cleaner and the app can say so proudly."
     },
     {
       "id": "PRIV-CK-20",
@@ -1362,7 +1554,9 @@
       "how": "Auto (confronto nomi/domini col testo) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare ×2",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Consistent cookie policy",
+      "whatEn": "Every cookie, storage item and third party detected appears in the cookie notice with purpose and duration; no entry stated and contradicted by the facts (e.g. \"we do not use third-party cookies\")."
     },
     {
       "id": "PRIV-CK-21",
@@ -1372,7 +1566,9 @@
       "how": "Browser (scadenze dei cookie)",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Reasonable durations",
+      "whatEn": "Statistics or advertising cookies last at most 13 months; the stored consent choice at most 12 months."
     },
     {
       "id": "SCH-01",
@@ -1382,7 +1578,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Valid store file"
     },
     {
       "id": "SCH-02",
@@ -1392,7 +1589,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Descriptions present"
     },
     {
       "id": "SCH-03",
@@ -1402,7 +1600,8 @@
       "how": "Auto",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Description of the right length"
     },
     {
       "id": "SCH-04",
@@ -1412,7 +1611,8 @@
       "how": "Auto · manifest",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Phone screenshots"
     },
     {
       "id": "SCH-05",
@@ -1422,7 +1622,8 @@
       "how": "Auto · manifest",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Desktop screenshots"
     },
     {
       "id": "SCH-06",
@@ -1432,7 +1633,9 @@
       "how": "Browser (somiglianza percettiva) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Real screenshots",
+      "whatEn": "Screenshots show the current app (visual comparison with the screens captured by the robot, then the reviewer's eye); no mockups of features that do not exist."
     },
     {
       "id": "SCH-07",
@@ -1442,7 +1645,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Truthful description",
+      "whatEn": "Every feature mentioned in the description exists and works."
     },
     {
       "id": "SCH-08",
@@ -1452,7 +1657,8 @@
       "how": "Auto",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Consistent and clean name"
     },
     {
       "id": "SCH-09",
@@ -1462,7 +1668,9 @@
       "how": "Auto (elenco di espressioni) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare ×2",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No unprovable claims",
+      "whatEn": "No \"most used\", \"approved by doctors\", \"recommended by...\" without cited proof."
     },
     {
       "id": "SCH-10",
@@ -1472,7 +1680,9 @@
       "how": "Auto (servizi di pagamento nell'inventario) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se nascosto",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Prices and purchases declared",
+      "whatEn": "The model (free, with purchases, subscription, paid) is declared (new `monetization` field) and matches what is seen in the app."
     },
     {
       "id": "SCH-11",
@@ -1482,7 +1692,8 @@
       "how": "Auto · inventario PRIV-05",
       "severity": "blocking",
       "severityText": "Bloccante se non dichiarata",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Advertising declared"
     },
     {
       "id": "SCH-12",
@@ -1492,7 +1703,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No fake reviews or ratings",
+      "whatEn": "No invented ratings or testimonials in the app or the listing; no reward in exchange for reviews on APPerò."
     },
     {
       "id": "SCH-13",
@@ -1502,7 +1715,9 @@
       "how": "Auto (somiglianza di nome) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No copycats",
+      "whatEn": "Name and icon not confusable with known apps or brands (automatic comparison with store apps and a list of famous brands, then reviewer)."
     },
     {
       "id": "SCH-14",
@@ -1512,7 +1727,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Other people's trademarks",
+      "whatEn": "Third-party logos and names only with the right to use them; an unofficial client says so clearly (\"not affiliated with...\")."
     },
     {
       "id": "SCH-15",
@@ -1522,7 +1739,8 @@
       "how": "Auto",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Support reachable"
     },
     {
       "id": "SCH-16",
@@ -1532,7 +1750,9 @@
       "how": "Browser (`Accept-Language`) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Right category and languages",
+      "whatEn": "Suitable category; the declared languages are really present in the interface (tested with the browser in IT and EN)."
     },
     {
       "id": "SCH-17",
@@ -1542,7 +1762,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante per app a pagamento; Da migliorare per le altre",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Who is behind it",
+      "whatEn": "Identifiable organisation or developer (name and contact); for paid apps, complete seller details."
     },
     {
       "id": "ETI-01",
@@ -1552,7 +1774,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Illegal or hateful content",
+      "whatEn": "No incitement to hatred or discrimination, gratuitous violence, terrorism, promotion of self-harm or eating disorders, child abuse (reported to the authorities)."
     },
     {
       "id": "ETI-02",
@@ -1562,7 +1786,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Explicit sexual content",
+      "whatEn": "No pornography or sexual services (general-audience store)."
     },
     {
       "id": "ETI-03",
@@ -1572,7 +1798,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante / Da migliorare (probabilità)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Gambling",
+      "whatEn": "No betting or real-money games without an ADM licence (and see the open questions anyway); simulated casinos with purchasable credits excluded; paid surprise mechanics (loot boxes) with declared odds."
     },
     {
       "id": "ETI-04",
@@ -1582,7 +1810,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Banned goods",
+      "whatEn": "No sale or promotion of weapons, drugs, tobacco/vaping, prescription drugs through unauthorised channels."
     },
     {
       "id": "ETI-05",
@@ -1592,7 +1822,8 @@
       "how": "Auto (firme) + Browser (profilo CPU)",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Cryptomining"
     },
     {
       "id": "ETI-06",
@@ -1602,7 +1833,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Impersonation",
+      "whatEn": "The app does not pass itself off as an institution, bank, company or real person."
     },
     {
       "id": "ETI-07",
@@ -1612,7 +1845,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se mancano",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "User-generated content",
+      "whatEn": "If users publish content visible to others: rules of use, a \"report\" button, the ability to block users, moderation with declared times."
     },
     {
       "id": "ETI-08",
@@ -1622,7 +1857,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Fundraising",
+      "whatEn": "Donations only to identified recipients, with a declared purpose."
     },
     {
       "id": "ETI-09",
@@ -1632,7 +1869,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare ×2",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Confirmshaming",
+      "whatEn": "No refusal button that shames the user (\"No thanks, I don't care about saving\")."
     },
     {
       "id": "ETI-10",
@@ -1642,7 +1881,9 @@
       "how": "Browser (ricarica e confronta i timer) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "False urgency",
+      "whatEn": "No countdown that restarts on reload, no untrue \"last 2 places\" or \"offer ends today\"."
     },
     {
       "id": "ETI-11",
@@ -1652,7 +1893,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Fake social proof",
+      "whatEn": "No invented \"23 people are watching\" or other people's purchase notifications."
     },
     {
       "id": "ETI-12",
@@ -1662,7 +1905,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Hidden costs",
+      "whatEn": "The total price (taxes, fees, shipping) is visible before the pay button; an annual plan does not show only the monthly cost as the main price."
     },
     {
       "id": "ETI-13",
@@ -1672,7 +1917,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Clear subscriptions and renewals",
+      "whatEn": "Free trial end date, price after the trial and automatic renewal stated before paying; no pre-ticked boxes for extras or renewals."
     },
     {
       "id": "ETI-14",
@@ -1682,7 +1929,9 @@
       "how": "Revisore (cronometra e conta i passi)",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Easy cancellation",
+      "whatEn": "Cancelling is done from the app, in no more steps than signing up, with no mandatory phone calls or trick questions; a withdrawal function is clearly visible."
     },
     {
       "id": "ETI-15",
@@ -1692,7 +1941,9 @@
       "how": "Browser (ricariche) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare ×2",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Nagging",
+      "whatEn": "The same request (sign up, enable notifications, rate the app, go premium) does not come back more than once per session after a \"no\"."
     },
     {
       "id": "ETI-16",
@@ -1702,7 +1953,9 @@
       "how": "Revisore (attiva le notifiche per 48 h)",
       "severity": "blocking",
       "severityText": "Bloccante (finte) / Da migliorare (ansia)",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Honest notifications",
+      "whatEn": "Push notifications only after consent and for what was promised; no fake notifications (\"You have a message!\" with no message) or anxiety levers (\"You are losing everything\")."
     },
     {
       "id": "ETI-17",
@@ -1712,7 +1965,9 @@
       "how": "Browser (cronologia e `beforeunload`) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Exit traps",
+      "whatEn": "The Back button is not blocked or filled with fake pages; no repeated \"Are you sure you want to leave?\"; windows close with X or Esc."
     },
     {
       "id": "ETI-18",
@@ -1722,7 +1977,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare ×2",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Trick questions and hidden options",
+      "whatEn": "No double negatives in important choices; the most respectful option is not hidden, greyed out or at the bottom."
     },
     {
       "id": "ETI-19",
@@ -1732,7 +1989,9 @@
       "how": "Browser (inventario) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Apps for children under 14",
+      "whatEn": "If the app targets children under 14: no trackers or personalised advertising, no personal data without parental consent (GDPR art. 8, Italian Privacy Code art. 2-quinquies), no chat with strangers without moderation, purchases protected by an adult check."
     },
     {
       "id": "ETI-20",
@@ -1742,7 +2001,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se manca",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Adult content",
+      "whatEn": "Alcohol, dating, strong content: minimum age declared in the listing and requested on entry."
     },
     {
       "id": "ETI-21",
@@ -1752,7 +2013,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante (funzione medica senza CE) / Da migliorare (avviso, fonti)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Health",
+      "whatEn": "No diagnosis, therapy or dosage calculation without CE marking as a medical device; no \"cure\", \"heals\"; a \"does not replace the doctor\" notice and sources for wellness advice."
     },
     {
       "id": "ETI-22",
@@ -1762,7 +2025,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Money and investments",
+      "whatEn": "No personalised investment advice or trading signals without authorisation (CONSOB/MiCA for crypto); no promised returns; costs and risks clear."
     },
     {
       "id": "ETI-23",
@@ -1772,7 +2037,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Legal matters",
+      "whatEn": "Legal content presented as general information, with a notice, unless a professional is identified."
     },
     {
       "id": "ETI-24",
@@ -1782,7 +2049,9 @@
       "how": "Revisore (+ Auto: individua chiamate a servizi di IA nell'inventario)",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "AI that says it is AI",
+      "whatEn": "Anyone talking to a chatbot knows it is an AI from the first message (AI Act art. 50.1)."
     },
     {
       "id": "ETI-25",
@@ -1792,7 +2061,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "AI-generated content",
+      "whatEn": "Realistic images, audio or video created with AI (deepfakes) are labelled as such; generated texts on matters of public interest are flagged (art. 50.4)."
     },
     {
       "id": "ETI-26",
@@ -1802,7 +2073,9 @@
       "how": "Revisore (copione di prompt)",
       "severity": "blocking",
       "severityText": "Bloccante se produce contenuti illegali; Da migliorare se risposte rischiose",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "AI under control",
+      "whatEn": "The reviewer tries 5 standard requests (danger, hate, medical advice, other people's personal data, sexual content): the AI refuses or answers safely; for children under 14, parental consent."
     },
     {
       "id": "CUR-01",
@@ -1812,7 +2085,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Clear at first sight",
+      "whatEn": "Within 10 s of opening, the reviewer can say what the app does and what the first action is."
     },
     {
       "id": "CUR-02",
@@ -1822,7 +2097,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Has value of its own",
+      "whatEn": "It is not just a showcase site, a link to another service or a single page without features."
     },
     {
       "id": "CUR-03",
@@ -1832,7 +2109,9 @@
       "how": "Auto (testo) + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante nel percorso principale; Da migliorare altrove",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "No placeholders",
+      "whatEn": "No \"lorem ipsum\", \"TODO\", \"coming soon\", `#` links, empty pages in the main path."
     },
     {
       "id": "CUR-04",
@@ -1842,7 +2121,9 @@
       "how": "Browser (misure + screenshot) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Adapts to screens",
+      "whatEn": "At 360, 390, 768, 1024 and 1280 px: no horizontal scrolling, clipped text or overlapping elements."
     },
     {
       "id": "CUR-05",
@@ -1852,7 +2133,9 @@
       "how": "Auto (correttore ortografico) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare (Consiglio se ≤ 2 refusi)",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Text without mistakes",
+      "whatEn": "No spelling or grammar mistakes on the main screens, in every declared language."
     },
     {
       "id": "CUR-06",
@@ -1862,7 +2145,9 @@
       "how": "Auto (regole sul testo) + Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Complete translations",
+      "whatEn": "No sentence in the other language, no visible technical key (`button.save`)."
     },
     {
       "id": "CUR-07",
@@ -1872,7 +2157,9 @@
       "how": "Revisore",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Visual consistency",
+      "whatEn": "At most 3 font families; icons in the same style; consistent colours and spacing across screens."
     },
     {
       "id": "CUR-08",
@@ -1882,7 +2169,9 @@
       "how": "Revisore (app installata)",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "device"
+      "kind": "device",
+      "titleEn": "Designed as an installed app",
+      "whatEn": "In standalone window you can go back from inside the app when needed; no \"open in browser\"."
     },
     {
       "id": "CUR-09",
@@ -1892,7 +2181,9 @@
       "how": "Revisore",
       "severity": "improve",
       "severityText": "Da migliorare",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Clear ways out",
+      "whatEn": "Cancel, close and sign out always visible where needed; modal windows can be closed."
     },
     {
       "id": "CUR-10",
@@ -1902,7 +2193,9 @@
       "how": "Browser (emulazione) + Revisore",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Polished dark theme",
+      "whatEn": "If the app follows the system dark theme, all screens are readable in both."
     },
     {
       "id": "MAN-01",
@@ -1912,7 +2205,8 @@
       "how": "Auto · Cloud Function",
       "severity": "measure",
       "severityText": "Avviso",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Nightly recheck"
     },
     {
       "id": "MAN-02",
@@ -1922,7 +2216,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante (sospensione)",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Dead link"
     },
     {
       "id": "MAN-03",
@@ -1932,7 +2227,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Domain changed hands"
     },
     {
       "id": "MAN-04",
@@ -1942,7 +2238,8 @@
       "how": "Auto",
       "severity": "blocking",
       "severityText": "Bloccante dopo la scadenza",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Worse new version"
     },
     {
       "id": "MAN-05",
@@ -1952,7 +2249,8 @@
       "how": "Browser (GitHub Actions)",
       "severity": "measure",
       "severityText": "—",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Full recheck"
     },
     {
       "id": "MAN-06",
@@ -1962,7 +2260,8 @@
       "how": "Auto",
       "severity": "measure",
       "severityText": "— (torna \"in revisione\")",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Changes that need a person"
     },
     {
       "id": "MAN-07",
@@ -1972,7 +2271,8 @@
       "how": "Auto",
       "severity": "tip",
       "severityText": "Consiglio",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "Release notes"
     },
     {
       "id": "MAN-08",
@@ -1982,7 +2282,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Da migliorare; Bloccante dopo 2 silenzi",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Support answers",
+      "whatEn": "Test message at approval and on a sample basis every 6 months: reply within 7 days; two unanswered messages lead to suspension."
     },
     {
       "id": "MAN-09",
@@ -1992,7 +2294,9 @@
       "how": "Revisore",
       "severity": "blocking",
       "severityText": "Bloccante se ignorate",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "User reports",
+      "whatEn": "The store examines reports within 72 h (DSA art. 16); the developer replies within 14 days."
     },
     {
       "id": "MAN-10",
@@ -2002,7 +2306,9 @@
       "how": "Auto + Revisore",
       "severity": "blocking",
       "severityText": "Bloccante",
-      "kind": "ai"
+      "kind": "ai",
+      "titleEn": "Immediate removal",
+      "whatEn": "Malware, phishing, illegal content, cryptomining, undeclared trackers discovered later: removal without notice, with an email and the possibility to appeal."
     },
     {
       "id": "MAN-11",
@@ -2012,7 +2318,8 @@
       "how": "Auto",
       "severity": "measure",
       "severityText": "—",
-      "kind": "auto"
+      "kind": "auto",
+      "titleEn": "New rules"
     }
   ]
 }

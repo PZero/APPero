@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { validateResult, MAX_SCREENSHOT_BYTES, NOT_CONFIGURED, cleanText, countOutcomes, scoreResults } from './schema.js';
 import { FieldValue } from 'firebase-admin/firestore';
-import { setLatestStatus } from '../lib/reviewRounds.js';
+import { setLatestStatus, appSnapshot } from '../lib/reviewRounds.js';
 
 export const storagePath = (appId, roundId, name) => `reviews/${appId}/${roundId}/${name}`;
 const isJpeg = (buf) => buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8;
@@ -58,7 +58,9 @@ export async function publishRound({ db, bucket, appId, roundId, resultPath, sho
   const { areaScores, overall } = scoreResults(result.results ?? []);
 
   const ref = db.doc(`apps/${appId}/reviews/${roundId}`);
+  const snap = appSnapshot((await db.doc(`apps/${appId}`).get()).data()); // refreshed: the listing may have changed since the round was created
   await ref.update({
+    ...(snap ? { app: snap } : {}),
     status: 'done', finishedAt: now, model: result.model ?? null, appVersion: result.appVersion ?? null,
     results: result.results ?? [], areaScores, overall, counts, summary: result.summary ?? { it: '', en: '' },
     usage: result.usage ?? null, screenshots: shots, inventory: result.inventory ?? null,

@@ -25,6 +25,8 @@ describe('controls.json is in sync with docs/qualita/CHECKLIST.md', () => {
     for (const c of stored.controls) {
       assert.match(c.id, /^[A-Z]+(-[A-Z]+)?-\d+$/);
       assert.ok(c.title && c.what && c.how, c.id);
+      assert.ok(c.titleEn, `${c.id} lacks an English title (kit/review/controls.en.json)`);
+      if (c.kind !== 'auto') assert.ok(c.whatEn, `${c.id} lacks an English rule text`);
       assert.ok(['blocking', 'improve', 'tip', 'measure'].includes(c.severity), `${c.id} ${c.severity}`);
       assert.ok(['ai', 'device', 'auto'].includes(c.kind));
     }
