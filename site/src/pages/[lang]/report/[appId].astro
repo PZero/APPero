@@ -1,0 +1,21 @@
+---
+// /{lang}/report/{appId}/ prebuilt for the apps known at build time (published ones): a real 200 page,
+// no redirect. Any other id goes through 404.html -> /{lang}/report/?app={appId}.
+import Layout from '../../../layouts/Layout.astro';
+import ReportShell from '../../../components/ReportShell.astro';
+import { getData } from '../../../data/store';
+import { t } from '../../../i18n';
+import type { Lang } from '../../../data/types';
+
+export async function getStaticPaths() {
+  const { apps } = await getData();
+  return ['it', 'en'].flatMap((lang) => apps.map((a) => ({ params: { lang, appId: a.id } })));
+}
+const lang = Astro.params.lang as Lang;
+const appId = Astro.params.appId as string;
+const { apps } = await getData();
+const app = apps.find((a) => a.id === appId)!;
+---
+<Layout lang={lang} path={`report/${appId}/`} title={t(lang, 'report.metaTitle', { name: app.listing.name })} description={t(lang, 'report.desc')} noindex cta={false}>
+  <ReportShell {lang} {appId} />
+</Layout>

@@ -1,11 +1,11 @@
 // Data layer of the review panel. Two backends with the same shape:
 //  - Firestore (real, per firebase/firestore.rules)
 //  - in-memory demo (PUBLIC_DEMO_ADMIN=true, for local preview only)
-import { collection, doc, getDoc, getDocs, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { db } from './firebase';
 
 const DEMO = import.meta.env.PUBLIC_DEMO_ADMIN === 'true';
-import type { AppDoc, AppStatus, Check, Localized } from '../data/types';
+import type { AppDoc, AppStatus, Check, Localized, ReviewRound, ReviewRounds } from '../data/types';
 
 export interface DecisionInput { decision: 'approved' | 'rejected'; notes: string; publicNote?: Localized; uid: string }
 
@@ -15,6 +15,10 @@ export interface AdminStore {
   orgName(orgId: string): string;
   decide(app: AppDoc, d: DecisionInput): Promise<void>;
   setStatus(app: AppDoc, status: AppStatus): Promise<void>;
+  /** Latest AI review rounds of the app, newest first (public collection `apps/{id}/reviews`). */
+  getRounds(app: AppDoc): Promise<ReviewRound[]>;
+  /** Approves a round waiting for approval: writes only `approval: { by, at }` (firestore.rules). */
+  approveRound(app: AppDoc, round: ReviewRound, uid: string): Promise<void>;
 }
 
 function iso(v: unknown): unknown {
@@ -59,12 +63,22 @@ function firestoreStore(): AdminStore {
     async setStatus(app, status) {
       await updateDoc(doc(db(), 'apps', app.id), { status, updatedAt: serverTimestamp() });
     },
+    async getRounds(app) {
+      if (!app.reviewRounds?.latest?.id) return [];
+      const s = await getDocs(query(collection(db(), 'apps', app.id, 'reviews'), orderBy('number', 'desc'), limit(4)));
+      return s.docs.map((d) => ({ id: d.id, ...(iso(d.data()) as object) }) as ReviewRound);
+    },
+    async approveRound(app, round, uid) {
+      await updateDoc(doc(db(), 'apps', app.id, 'reviews', round.id), { approval: { by: uid, at: serverTimestamp() } });
+    },
   };
 }
 
 async function demoStore(): Promise<AdminStore> {
-  const [pub, extra] = await Promise.all([import('../data/fixtures/store.json'), import('../data/fixtures/admin-demo.json')]);
+  const [pub, extra, rev] = await Promise.all([import('../data/fixtures/store.json'), import('../data/fixtures/admin-demo.json'), import('../data/fixtures/review-demo.json')]);
   const apps: AppDoc[] = structuredClone([...(extra.default.apps as unknown as AppDoc[]), ...(pub.default.apps as unknown as AppDoc[])]);
+  const rounds = structuredClone(rev.default.apps) as unknown as Record<string, { reviewRounds: ReviewRounds; reviews: ReviewRound[] }>;
+  for (const a of apps) if (rounds[a.id]) a.reviewRounds = rounds[a.id].reviewRounds;
   const orgNames = new Map<string, string>(Object.entries(pub.default.orgs as Record<string, { name: string }>).map(([k, v]) => [k, v.name]));
   for (const a of apps) if (a.orgName) orgNames.set(a.orgId, a.orgName);
   return {
@@ -78,6 +92,8 @@ async function demoStore(): Promise<AdminStore> {
       app.updatedAt = now;
     },
     async setStatus(app, status) { app.status = status; app.updatedAt = new Date().toISOString(); },
+    async getRounds(app) { return [...(rounds[app.id]?.reviews ?? [])].sort((x, y) => y.number - x.number); },
+    async approveRound(_app, round, uid) { round.approval = { by: uid, at: new Date().toISOString() }; },
   };
 }
 

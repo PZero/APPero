@@ -7,7 +7,7 @@ import { icon } from '../lib/icons';
 import { bandColor, bandLabel, bandOf, scoreAria } from '../lib/score';
 import { domainOf, miniMarkdown, pickLocalized, relativeDate, shortDate } from '../lib/format';
 import type { Key } from '../i18n';
-import type { AppDoc, AppStatus, Check, Finding, FindingLevel } from '../data/types';
+import type { AppDoc, AppStatus, Check, Finding, FindingLevel, ReviewRound } from '../data/types';
 
 const root = $('#admin-root')!;
 const DEMO = import.meta.env.PUBLIC_DEMO_ADMIN === 'true';
@@ -33,6 +33,8 @@ const counts = (a: AppDoc, c: Check | null) => {
 const blockingOf = (a: AppDoc, c: Check | null) => counts(a, c).blocking;
 const timeOf = (a: AppDoc) => a.release?.publishedAt ?? a.updatedAt ?? '';
 const checkCache = new Map<string, Check | null>();
+const roundCache = new Map<string, ReviewRound[]>();
+const awaiting = (a: AppDoc) => { const r = roundCache.get(a.id)?.[0]; return r?.status === 'awaiting_approval' && !r.approval; };
 
 function sortFor(status: AppStatus, list: AppDoc[]) {
   return [...list].sort((x, y) => (status === 'in_review' ? timeOf(x).localeCompare(timeOf(y)) : timeOf(y).localeCompare(timeOf(x))));
@@ -121,7 +123,7 @@ function rowHtml(a: AppDoc) {
   return `<li role="presentation"><a class="rrow link-plain" href="?${q}" data-id="${esc(a.id)}" role="option" aria-selected="${sel}" ${sel ? 'aria-current="true"' : ''}>
     ${iconImg(a, 40)}
     <span class="rrow__t"><span class="rrow__name">${esc(a.listing.name)}</span><span class="meta">${esc(store.orgName(a.orgId))} · ${esc(T('admin.release', { tag: a.release?.tag ?? '-', when: relativeDate(lang(), timeOf(a)) }))}</span>
-      <span class="rrow__tags">${scoreBadge(a.quality?.score)}${countsHtml(counts(a, c))}</span></span></a></li>`;
+      <span class="rrow__tags">${scoreBadge(a.quality?.score)}${countsHtml(counts(a, c))}${awaiting(a) ? badge('warning', T('admin.ai.needs')) : ''}</span></span></a></li>`;
 }
 
 function listHtml() {
@@ -195,6 +197,7 @@ function detailHtml(a: AppDoc) {
       ${c ? `<div style="display:flex;gap:var(--space-4);align-items:center">${ringHtml(c.score)}<div><p class="h4">${esc(bandLabel(lang(), c.score))}</p><p class="caption">${esc(T('admin.rules', { rules: c.rulesVersion, date: shortDate(lang(), c.finishedAt) }))}</p></div></div>
         <div style="display:grid;gap:var(--space-3)">${areas.map(([id, v]) => areaBar(id, v.score)).join('')}</div>` : `<p class="meta">${esc(T('admin.noScore'))}</p>`}
     </section>
+    ${aiHtml(a)}
     <section class="stack" aria-labelledby="fn-h"><h2 id="fn-h" class="h4">${esc(T('admin.findings'))}</h2>
       ${groups.length ? groups.map((g) => `<div class="stack" style="--stack:var(--space-2)"><h3 class="eyebrow">${esc(T(`level.${g.lv}` as Key))} · ${g.items.length}</h3>${g.items.map(findingCard).join('')}</div>`).join('') : `<p class="meta">${esc(T('finding.none'))}</p>`}
     </section>
@@ -215,6 +218,33 @@ function detailHtml(a: AppDoc) {
     ${canModerate ? `<section class="stack" aria-labelledby="mod-h"><h2 id="mod-h" class="h4">${esc(T('admin.moderation'))}</h2>
       ${a.status === 'published' ? `<button type="button" class="btn btn--danger" data-suspend>${esc(T('admin.suspend'))}</button>` : `<button type="button" class="btn btn--secondary" data-republish>${esc(T('admin.publishAgain'))}</button>`}</section>` : ''}
   </article>`;
+}
+
+// AI reviewer: latest round, free rounds used, approval of the paid rounds, link to the public report.
+function aiHtml(a: AppDoc) {
+  const rounds = roundCache.get(a.id) ?? [];
+  const latest = rounds[0];
+  const done = rounds.find((r) => r.status === 'done' && typeof r.overall === 'number');
+  const rr = a.reviewRounds;
+  const head = `<h2 id="ai-h" class="h4">${esc(T('admin.ai.h'))}</h2>`;
+  if (!latest) return `<section class="stack" aria-labelledby="ai-h">${head}<p class="meta">${esc(T('admin.ai.none'))}</p></section>`;
+  const n = latest.cycleNumber ?? latest.number;
+  const st = latest.status === 'awaiting_approval' ? (latest.approval ? ['info', 'report.st.approved'] : ['warning', 'report.st.awaiting_approval'])
+    : latest.status === 'failed' ? ['danger', 'report.st.failed'] : latest.status === 'done' ? ['success', 'status.done'] : ['info', latest.status === 'queued' ? 'report.st.queued' : 'report.st.running'];
+  const stText = st[1] === 'status.done' ? T('report.round', { n }) : `${T('report.round', { n })} · ${T(st[1] as Key)}`;
+  const canApprove = session.admin && latest.status === 'awaiting_approval' && !latest.approval;
+  const c = done?.counts ?? {};
+  const reportHref = route(`report/${encodeURIComponent(a.id)}/`);
+  return `<section class="stack ai" aria-labelledby="ai-h" style="--stack:var(--space-3)">${head}
+    <p class="cluster" style="--cluster:var(--space-2)">${badge(st[0], stText)}<span class="meta">${esc(T('admin.ai.round', { n, v: latest.appVersion ?? '-' }))}</span></p>
+    ${rr ? `<p class="meta">${esc(T('admin.ai.free', { used: rr.used ?? 0, max: rr.freeLimit ?? 2 }))}</p>` : ''}
+    ${latest.status === 'failed' && latest.failReason ? `<p class="meta">${esc(latest.failReason)}</p>` : ''}
+    ${canApprove ? `<div class="ai__approve stack" style="--stack:var(--space-2)"><p class="field__help" id="ai-help">${esc(T('admin.ai.approveHelp'))}</p><p><button type="button" class="btn btn--primary" data-approve-round aria-describedby="ai-help">${esc(T('admin.ai.approve'))}</button></p></div>` : ''}
+    ${done ? `<div style="display:flex;gap:var(--space-4);align-items:center">${ringHtml(done.overall!, 64)}<div><p class="h4" style="font-size:var(--text-lg)">${esc(bandLabel(lang(), done.overall!))} · ${esc(T('report.round', { n: done.cycleNumber ?? done.number }))}</p>
+      <p class="rcounts" style="flex-wrap:wrap">${(['blocking', 'improve', 'needs_human'] as const).map((o) => `<span class="rcount${o === 'blocking' && c.blocking ? ' rcount--blocking' : o === 'improve' && c.improve ? ' rcount--improve' : ''}">${c[o] ?? 0} ${esc(o === 'blocking' && (c[o] ?? 0) !== 1 ? T('level.blocking.n') : T(`outcome.${o}` as Key).toLowerCase())}</span>`).join('')}</p></div></div>
+      ${pickLocalized(lang(), done.summary).text ? `<p class="meta" lang="${pickLocalized(lang(), done.summary).lang}">${esc(pickLocalized(lang(), done.summary).text)}</p>` : ''}` : ''}
+    <p><a class="btn btn--secondary btn--sm" href="${reportHref}">${esc(T('admin.ai.report'))}</a></p>
+  </section>`;
 }
 
 // ---------- events ----------
@@ -267,6 +297,14 @@ function bind(app?: AppDoc) {
     try { await store.setStatus(app, 'suspended'); showToast({ message: T('admin.suspended', { name: app.listing.name }), variant: 'success' }); go({ app: null }, true); window.scrollTo({ top: 0 }); }
     catch { showToast({ message: T('admin.writeError'), variant: 'error' }); }
   }));
+  $('[data-approve-round]', root)?.addEventListener('click', () => {
+    const round = roundCache.get(app.id)?.[0];
+    if (!round) return;
+    confirmDialog(T('admin.ai.confirm', { n: round.cycleNumber ?? round.number, name: app.listing.name }), T('admin.ai.approve'), 'primary', async () => {
+      try { await store.approveRound(app, round, session.uid); round.approval = { by: session.uid, at: new Date().toISOString() }; showToast({ message: T('admin.ai.approved'), variant: 'success' }); render(); }
+      catch (e) { console.error(e); showToast({ message: T('admin.writeError'), variant: 'error' }); }
+    });
+  });
   $('[data-republish]', root)?.addEventListener('click', async () => {
     try { await store.setStatus(app, 'published'); showToast({ message: T('admin.republished', { name: app.listing.name }), variant: 'success' }); go({ app: null }, true); window.scrollTo({ top: 0 }); }
     catch { showToast({ message: T('admin.writeError'), variant: 'error' }); }
@@ -332,6 +370,7 @@ watchSession(async (s) => {
     store = await createStore();
     apps = await store.listApps();
     for (const a of apps) checkCache.set(a.id, await store.getCheck(a).catch(() => null));
+    await Promise.all(apps.filter((a) => a.reviewRounds?.latest?.id).map(async (a) => roundCache.set(a.id, await store.getRounds(a).catch(() => []))));
   } catch (e) {
     console.error(e);
     root.removeAttribute('aria-busy');

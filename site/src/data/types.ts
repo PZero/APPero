@@ -67,6 +67,50 @@ export interface AppDoc {
   publishedAt?: string;
   checks?: Check[];
   orgName?: string;
+  reviewRounds?: ReviewRounds;
+}
+
+// ---------- AI review rounds (docs/MODELLO-DATI.md, "Revisore AI") ----------
+export type RoundStatus = 'queued' | 'awaiting_approval' | 'running' | 'done' | 'failed';
+export type Outcome = 'pass' | 'improve' | 'blocking' | 'tip' | 'not_applicable' | 'needs_human';
+export interface ReviewRounds {
+  used: number;
+  freeLimit: number;
+  total?: number;
+  resetAt?: string | null;
+  latest?: { id: string; status: RoundStatus; appVersion?: string | null } | null;
+}
+export interface ReviewEvidence { type: 'screenshot' | 'network' | 'text' | 'dom'; ref: string; note: string }
+export interface ReviewResult { id: string; area: string; outcome: Outcome; confidence: number; rationale: Localized; evidence: ReviewEvidence[] }
+export interface ReviewShot { name: string; path: string; viewport?: string; caption?: string; width?: number; height?: number; bytes?: number }
+export interface ReviewInventory {
+  thirdPartyHosts?: { host: string; count: number; types?: string[] }[];
+  cookiesBeforeConsent?: { name: string; domain: string; days: number | null }[];
+  storageKeys?: { local?: string[]; session?: string[] };
+  cookieBanner?: { detected: boolean; vendor?: string | null; hasReject?: boolean; hasAccept?: boolean; bannerAfterReload?: boolean | null };
+  offline?: { works: boolean } | null;
+  consoleErrors?: number;
+}
+export interface ReviewRound {
+  id: string;
+  number: number;
+  cycleNumber?: number;
+  free?: boolean;
+  trigger?: string;
+  status: RoundStatus;
+  appVersion?: string | null;
+  createdAt?: string;
+  startedAt?: string | null;
+  finishedAt?: string | null;
+  approval?: { by: string; at: string };
+  failReason?: string | null;
+  results?: ReviewResult[];
+  areaScores?: Record<string, number>;
+  overall?: number | null;
+  counts?: Partial<Record<Outcome, number>>;
+  summary?: Localized;
+  screenshots?: ReviewShot[];
+  inventory?: ReviewInventory | null;
 }
 
 export interface Org {
