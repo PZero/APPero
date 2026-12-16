@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { SCHEMA_PATH } from './paths.js';
+import schema from '../../kit/schema/appero.v1.json' with { type: 'json' };
 import { finding } from './findings.js';
 
 let validator;
@@ -9,7 +8,7 @@ function getValidator() {
   if (!validator) {
     const ajv = new Ajv2020({ allErrors: true, strict: false });
     addFormats(ajv);
-    validator = ajv.compile(JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')));
+    validator = ajv.compile(schema);
   }
   return validator;
 }

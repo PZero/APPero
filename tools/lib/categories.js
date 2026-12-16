@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { CATEGORIES_PATH } from './paths.js';
+import defaultCategories from '../../kit/categories.json' with { type: 'json' };
 
-export function loadCategories(file = CATEGORIES_PATH) {
-  const { categories } = JSON.parse(readFileSync(file, 'utf8'));
+// The default list is imported (not read at run time) so bundlers can inline it (Cloud Functions).
+export function loadCategories(file) {
+  const { categories } = file ? JSON.parse(readFileSync(file, 'utf8')) : defaultCategories;
   return {
     all: categories,
     topLevel: categories.filter((c) => !c.parent).map((c) => c.id),

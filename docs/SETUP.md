@@ -1,6 +1,6 @@
 # Setup di APPerò: cosa devi fare tu (una volta sola)
 
-Tempo stimato: 30-40 minuti. Non serve la carta di credito: il progetto resta sul piano gratuito **Spark**.
+Tempo stimato: 30-40 minuti per le sezioni 1-8 (piano gratuito **Spark**, nessuna carta). La sezione 9 "Piano Blaze e connettore MCP" (dal 16/12/2026) richiede la carta di credito e altri 40 minuti circa.
 Se un nome di menu nella console è leggermente diverso, cerca la voce più simile: Google li sposta ogni tanto.
 
 Valori da usare (copiali così come sono):
@@ -17,7 +17,7 @@ Valori da usare (copiali così come sono):
 2. Clicca **Crea un progetto** (Add project).
 3. Nome del progetto: `appero-store`. Controlla che l'ID mostrato sotto sia `appero-store`.
 4. Google Analytics: **disattivalo** (non serve). Clicca **Crea progetto** e attendi.
-5. Il piano è **Spark** (gratuito) di default. Non fare l'upgrade a Blaze.
+5. Il piano è **Spark** (gratuito) di default. Resta su Spark finché non arrivi alla sezione 9 (Blaze serve solo per il connettore MCP).
 
 ## 2. Attiva Firestore
 1. Menu a sinistra: **Build > Firestore Database** (o **Compila > Firestore Database**).
@@ -85,6 +85,80 @@ Per pubblicare regole e indici l'account di servizio ha bisogno di due ruoli in 
 3. Esci e rientra nello store: i ruoli si leggono al nuovo accesso.
 4. Per un revisore: stessa cosa con `role` = `reviewer`. Per togliere i ruoli: `none`.
 
+## 9. Piano Blaze e connettore MCP
+
+Cosa si ottiene: un server MCP remoto su `https://appero-store.web.app/mcp`. Lo sviluppatore dice alla sua AI (Claude, ChatGPT, Cursor...) "proponi questa app ad APPerò" e l'AI legge le regole, controlla l'app, prepara la prova di proprietà e la candida. Con lo stesso passaggio a Blaze lo store ottiene un "orologio" affidabile (ogni 30 minuti ricostruisce le pagine se i dati pubblici sono cambiati; ogni notte lancia la scoperta e ricontrolla le app web), perché la pianificazione di GitHub Actions su questo repo non è mai partita.
+Costo atteso: zero (restano le quote gratuite di Firebase/Google Cloud). Un interruttore automatico stacca la fatturazione se la spesa raggiunge 1 €.
+Regione di tutte le funzioni: `europe-west1`. Sono tutte limitate a 2 istanze, 256 MiB, 60 secondi, con 0 istanze minime.
+
+### 9.1 Attiva Blaze
+1. Console Firebase > **Impostazioni (ingranaggio) > Utilizzo e fatturazione > Dettagli e impostazioni > Modifica piano > Blaze**.
+2. Collega (o crea) un account di fatturazione e inserisci la carta. Conferma. Annota il **nome dell'account di fatturazione** (serve ai punti 9.2 e 9.3).
+   *Se usi già Blaze per il progetto "rat lane", puoi collegare lo stesso account di fatturazione: il budget di 1 € del punto 9.2 vale solo per `appero-store`.*
+
+### 9.2 Abilita le API e crea il budget da 1 €
+1. Apri `https://console.cloud.google.com/apis/library?project=appero-store` e abilita queste API (cerca per nome, **Abilita**): Cloud Functions API, Cloud Build API, Artifact Registry API, Cloud Run Admin API, Eventarc API, Cloud Pub/Sub API, Cloud Scheduler API, Secret Manager API, Cloud Billing API.
+2. **Pub/Sub > Argomenti > Crea argomento**: ID `budget-alerts`, lascia le altre opzioni, **Crea**.
+3. Console Google Cloud > **Fatturazione > Budget e avvisi > Crea budget**.
+   - Nome `appero-store 1 EUR`. Ambito: **Progetti** > solo `appero-store`. Servizi: tutti.
+   - Importo: **Importo specificato**, `1 €`.
+   - Soglie: `50%`, `90%` e `100%` della spesa effettiva.
+   - Notifiche: spunta **Collega un argomento Pub/Sub a questo budget**, scegli il progetto `appero-store` e l'argomento `budget-alerts`. (Spunta anche l'invio email agli amministratori di fatturazione.) **Fine**.
+4. L'interruttore (funzione `budgetGuard`) scatta quando il costo arriva al 100 % del budget: scollega la fatturazione dal progetto e tutto ciò che è a pagamento si ferma (funzioni incluse). I dati di spesa arrivano con ritardo di ore: il budget non è un limite istantaneo ma una rete di sicurezza. Per ripartire: Fatturazione > Gestisci account di fatturazione > ricollega `appero-store` e fai un nuovo deploy se serve.
+
+### 9.3 Permesso per l'interruttore
+La funzione `budgetGuard` gira con l'account di servizio predefinito di runtime delle funzioni: `<NUMERO_PROGETTO>-compute@developer.gserviceaccount.com` (il numero del progetto è in Impostazioni progetto; dopo il primo deploy lo vedi anche in Cloud Run > `budgetguard` > Sicurezza).
+1. Console Google Cloud > **Fatturazione > Gestione account > Aggiungi entità** (sulla pagina dell'**account di fatturazione**, non del progetto).
+2. Nuova entità: l'account di servizio qui sopra. Ruolo: **Amministratore dell'account di fatturazione** (`roles/billing.admin`) *sull'account di fatturazione*. È il ruolo usato nella guida ufficiale di Google "Disable billing usage with notifications": serve per cambiare l'associazione fra progetto e fatturazione.
+3. Nessun altro ruolo serve per questa funzione.
+Se più avanti nel log di `budgetGuard` compare `403 PERMISSION_DENIED`, il ruolo non è sul posto giusto (deve essere sull'account di fatturazione).
+
+### 9.4 Permessi dell'account di servizio di deploy (GitHub Actions)
+Se fai il **primo deploy dal tuo computer** con il tuo account Google di proprietario (`npx firebase login`, poi dalla cartella `firebase/`: `npx firebase deploy --only functions,hosting`) questo punto non serve: salta a 9.5 e torna qui quando vuoi i deploy automatici.
+Per i deploy da GitHub apri `https://console.cloud.google.com/iam-admin/iam?project=appero-store`, matita sulla riga `firebase-adminsdk-...@appero-store.iam.gserviceaccount.com` (stesso passaggio di 5b) e aggiungi, oltre a `Firebase Admin` e `Service Usage Consumer` già dati:
+
+| Ruolo | A cosa serve |
+|---|---|
+| Amministratore Cloud Functions (`roles/cloudfunctions.admin`) | creare e aggiornare le funzioni |
+| Amministratore Cloud Run (`roles/run.admin`) | le funzioni v2 sono servizi Cloud Run |
+| Utente account di servizio (`roles/iam.serviceAccountUser`) | far girare le funzioni con l'account di runtime |
+| Amministratore Firebase Hosting (`roles/firebasehosting.admin`) | pubblicare `appero-store.web.app` (già incluso in Firebase Admin) |
+| Amministratore Cloud Scheduler (`roles/cloudscheduler.admin`) | creare le pianificazioni `clock` e `nightly` |
+| Amministratore Eventarc (`roles/eventarc.admin`) e Amministratore Pub/Sub (`roles/pubsub.admin`) | collegare `budgetGuard` all'argomento `budget-alerts` |
+| Amministratore Artifact Registry (`roles/artifactregistry.admin`) | il primo deploy crea il repository `gcf-artifacts` |
+| Editor Cloud Build (`roles/cloudbuild.builds.editor`) | costruire il pacchetto delle funzioni |
+| Amministratore Secret Manager (`roles/secretmanager.admin`) | collegare il segreto `GITHUB_DISPATCH_TOKEN` alle funzioni |
+
+Questa è la lista che Google chiede per i deploy da CI; il vero minimo non è verificabile da qui. Se un deploy fallisce con `permission denied`, il messaggio nomina il permesso mancante: aggiungi il ruolo che lo contiene e rilancia.
+
+### 9.5 Token GitHub per l'orologio (mai in chat)
+1. GitHub > **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**.
+2. Nome `appero-clock`. Scadenza: 1 anno (metti un promemoria). **Resource owner**: `PZero`. **Repository access**: *Only select repositories* > solo `PZero/APPero`.
+3. **Permissions > Repository permissions > Actions: Read and write** (Metadata resta in sola lettura, è automatico). Nessun altro permesso.
+4. **Generate token** e copia il valore (si vede una volta sola).
+5. Dal terminale del tuo computer, nella cartella `firebase/` del repo:
+   `npx firebase functions:secrets:set GITHUB_DISPATCH_TOKEN --project appero-store`
+   Incolla il token **nel terminale** quando lo chiede. In alternativa: console Google Cloud > **Secret Manager > Crea segreto**, nome `GITHUB_DISPATCH_TOKEN`, valore il token.
+6. Chiudi la pagina di GitHub e il terminale: il token non va incollato in chat, in un file, né committato.
+
+### 9.6 Abilita il deploy e lancialo
+1. GitHub > repo > **Settings > Secrets and variables > Actions > Variables > New repository variable**: nome `FUNCTIONS_ENABLED`, valore `true`. Da ora ogni push su `main` che tocca `firebase/functions/**`, `firebase/firebase.json`, `tools/lib/**`, `kit/schema/**` o `kit/categories.json` pubblica anche funzioni e hosting (i test girano sempre; senza la variabile non succede nulla).
+2. Primo deploy: **Actions > Firebase > Run workflow**, action `deploy-functions`. Deve essere verde. Altrimenti dal tuo computer: `npm ci && cd firebase && npx firebase deploy --only functions,hosting --project appero-store`.
+3. Controlla in console Firebase > **Build > Functions**: devono comparire `mcp`, `clock`, `nightly` e `budgetGuard`, tutte in `europe-west1`.
+4. Dopo il primo deploy e dopo aver messo il ruolo di 9.3, in **Cloud Scheduler** premi **Esegui ora** su `firebase-schedule-clock-europe-west1` e controlla in Actions che `Pages` parta.
+
+### 9.7 Prova il connettore
+1. Apri `https://appero-store.web.app/`: ti rimanda alla pagina sviluppatori dello store.
+2. In **Claude**: **Impostazioni > Connettori > Aggiungi connettore personalizzato**, URL `https://appero-store.web.app/mcp`, nome `APPerò`. Non richiede login.
+3. In una chat chiedi: "Elenca le categorie di APPerò" (usa `list_categories`), poi "Controlla https://pzero.github.io/APPero-starter/ con APPerò" (usa `check_app`).
+4. Per ChatGPT o Cursor aggiungi lo stesso URL come server MCP remoto (Streamable HTTP, senza autenticazione).
+
+### Cosa non va MAI incollato in chat né committato
+- Il **token GitHub** `appero-clock` (9.5) e il valore del segreto `GITHUB_DISPATCH_TOKEN`.
+- Il JSON dell'account di servizio (`FIREBASE_SERVICE_ACCOUNT`), il Client secret OAuth, i dati della carta o dell'account di fatturazione.
+- Se per errore succede: GitHub, elimina il token e creane uno nuovo (poi `functions:secrets:set` di nuovo); Google Cloud, elimina la chiave e creane una nuova.
+Si può invece condividere senza rischi: l'URL del connettore, i nomi delle funzioni, i messaggi di errore dei log (senza valori di segreti).
+
 ## Cosa mi devi mandare in chat
 Solo la configurazione **pubblica** dell'app web (punto 3), cioè questi valori:
 `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`.
@@ -100,4 +174,4 @@ Sono pubblici per progettazione: finiscono comunque nel sito. Conferma anche l'I
 Servono Node 22 e Java 21. Dalla cartella del repo: `npm install`, poi `npm run emulators` e, in un altro terminale, `npm run seed:emulator -w firebase`. Interfaccia su http://localhost:4000. Utente demo (solo emulatore): `admin@example.test` / `admin1234`. I test delle regole: `npm test -w firebase`.
 
 ## Nota sullo Storage
-Firebase Storage oggi può richiedere il piano Blaze per creare il bucket. In Fase 0 non lo usiamo (le regole negano tutto): non attivarlo adesso.
+Firebase Storage può richiedere il piano Blaze per creare il bucket. In Fase 0 non lo usiamo (le regole negano tutto): non attivarlo, anche dopo il passaggio a Blaze.

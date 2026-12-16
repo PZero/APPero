@@ -2,7 +2,7 @@
 
 Contratto condiviso fra store (`site/`), regole (`firebase/`) e automazioni (`tools/`). Nomi di campi e collezioni in inglese. Ogni modifica va fatta qui **prima** che nel codice.
 
-Firestore è l'unica fonte di verità. Le scritture "di sistema" (scoperta, verifiche, generazione pagine) le fa solo l'Admin SDK dalle GitHub Actions; il client scrive solo quanto indicato nelle regole.
+Firestore è l'unica fonte di verità. Le scritture "di sistema" (scoperta, verifiche, generazione pagine) le fa solo l'Admin SDK, dalle GitHub Actions o dalle Cloud Functions (piano Blaze, dal 16/12/2026: server MCP, orologio, ricontrolli notturni); il client scrive solo quanto indicato nelle regole.
 
 ## Ruoli
 - Ruoli di store: custom claim di Firebase Auth `admin: true`, `reviewer: true` (impostati con `npm run admin:set-role`).
@@ -20,17 +20,23 @@ Firestore è l'unica fonte di verità. Le scritture "di sistema" (scoperta, veri
 | `apps/{appId}/checks/{checkId}` | esito di una verifica, vedi sotto | come l'app | sistema |
 | `users/{uid}` | `displayName`, `photoURL`, `githubLogin?`, `lang`, `createdAt` | il proprietario | il proprietario (non può scrivere ruoli) |
 | `discoveryRuns/{runId}` | `startedAt`, `finishedAt`, `found`, `created`, `updated`, `errors[]` | admin | sistema |
+| `verifications/{siteKey}` | prova di proprietà dei siti web, vedi sotto | nessuno (solo server) | solo server |
+| `rateLimits/{key}` | contatori anti-abuso del server MCP, vedi sotto | nessuno (solo server) | solo server |
 
 Identificativi:
 - `orgId` = login GitHub del proprietario del repo, minuscolo (es. `pzero`).
 - `appId` = `{owner}--{repo}` minuscolo (es. `pzero--meteo`).
+- Ingresso web (sito https qualsiasi, senza GitHub): `orgId` = `web--{host}` (host minuscolo, i punti diventano `-`, es. `web--meteo-example-com`); `appId` = `{orgId}--{pathslug}` dove `pathslug` è il percorso dell'URL dell'app minuscolo con i segmenti uniti da `-` (caratteri non alfanumerici ridotti a `-`), oppure `root` se il percorso è `/` (es. `web--meteo-example-com--root`). Gli id GitHub restano invariati. Un sito con un solo file well-known ospita una sola app (quella indicata in `url`).
 - Rotte del sito: segmenti in inglese per entrambe le lingue (`/it/app/{slug}/`, `/en/app/{slug}/`, `/it/categories/{id}/`).
-- `slug` pubblico = nome del repo in minuscolo; in caso di conflitto `{repo}-{owner}`.
+- `slug` pubblico (ingresso GitHub) = nome del repo in minuscolo; in caso di conflitto `{repo}-{owner}`.
+- `slug` pubblico (ingresso web) = nome dell'app (dal manifest) trasformato in slug; in caso di conflitto si aggiunge `-2`, `-3`, ...
 
 ## `apps/{appId}`
 ```
 orgId, slug,
-repo: { owner, name, id, url, defaultBranch },
+source: { type: 'github', owner, repo }                  // ingresso GitHub (percorso esistente)
+      | { type: 'web', origin, startUrl, manifestUrl },   // ingresso web: origine https, URL dell'app, URL del manifest
+repo: { owner, name, id, url, defaultBranch },  // solo ingresso GitHub; assente per le app web
 url,                       // da appero.json
 status,                    // vedi stati
 listing: {
@@ -40,7 +46,7 @@ listing: {
   languages[], iconUrl, iconMaskable, screenshots[{url, width, height, formFactor}],
   privacyPolicy, support, themeColor, backgroundColor
 },
-release: { tag, name, publishedAt, notes: {it?, en?}, url },
+release: { tag, name, publishedAt, notes: {it?, en?}, url },   // app web: tag = `version` del file well-known, url = '' (nessuna release GitHub)
 quality: { score, blocking, rulesVersion, checkedAt, checkId },
 pendingRelease?: { tag, checkId, result: 'fail', at },  // new release that failed checks on a published app; listing/release stay as approved; cleared when a later release passes
 review: { decision, notes, publicNote?: {it?, en?}, by, at },   // decision: approved | rejected; notes interne, publicNote = nota del curatore "Perché è qui"
@@ -53,6 +59,7 @@ createdAt, updatedAt, publishedAt?
 - Link non funzionante o `appero.json` non valido = `rejected` automatico, con report.
 - Solo admin/revisore porta un'app da `in_review` a `published` o `rejected`.
 - Se cambiano solo versione e note, l'app pubblicata resta `published` (aggiornamento automatico); se cambiano nome, icona, URL o descrizione torna `in_review`.
+- App web: una `version` diversa nel file well-known di un'app pubblicata si comporta come una nuova Release GitHub (stessa logica di `pendingRelease`: se i controlli falliscono l'app resta pubblicata con la scheda approvata e si registra `pendingRelease`). Il ricontrollo avviene alla prossima richiesta `submit_app` o nel giro notturno.
 
 ## `apps/{appId}/checks/{checkId}`
 ```
@@ -65,3 +72,28 @@ findings: [{ id, area, level: blocking | improve | tip, title, why, evidence, fi
 File pesanti (icone, screenshot, report): fino al piano Blaze stanno in un repo GitHub servito da Pages, non in Cloud Storage (regole Storage: tutto negato).
 
 In Fase 0 le aree controllate sono raggiungibilità, `appero.json`, manifest e service worker di base; il motore completo arriva in Fase 1.
+
+## Ingresso web (senza GitHub)
+Seconda porta d'ingresso, usata dal server MCP (`firebase/functions/`). L'app deve comunque essere una PWA installabile sulla propria origine https (porta 443, niente credenziali nell'URL, niente IP).
+
+**Prova di proprietà**: il file `{origin}/.well-known/appero.json` ha lo stesso schema di `appero.json` (`kit/schema/appero.v1.json`) con due campi opzionali in più, `verification` (stringa `appero-<token>`) e `version` (stringa, es. `1.0.0`). Il percorso GitHub continua a funzionare senza questi campi. Per l'ingresso web:
+- `verification` è obbligatorio e deve coincidere con il token emesso da `start_verification`;
+- `url` deve avere la stessa origine del file e coincidere con l'URL inviato;
+- i file `description` (Markdown) sono percorsi relativi risolti rispetto a `url` (es. `https://sito/app/` + `store/description.it.md`);
+- `version` è consigliata: senza, il controllo emette un'indicazione "improve" e l'app non riceve aggiornamenti automatici.
+
+**`verifications/{siteKey}`** (`siteKey` = `orgId` web). Solo server, ai client è negato tutto.
+```
+origin, nonce, tokenHash,    // token = "appero-" + 32 esadecimali derivati da nonce+siteKey; si salva l'hash SHA-256
+createdAt, expiresAt,        // scadenza 14 giorni; start_verification è idempotente finché non scade
+verifiedAt?                  // impostato al primo invio riuscito; da allora il token non scade ma deve restare nel file
+```
+
+**`orgs/{orgId}` per le organizzazioni web**: `type: 'web'`, `name` (host), `origin`, `plan`, `bonuses[]`, `createdAt`; senza `githubLogin`/`githubId`.
+
+**`rateLimits/{key}`** (solo server): `{ count, windowStart, windowMs, updatedAt }`. Chiavi: `{azione}:ip:{hash}` (l'IP è salvato solo come hash SHA-256 troncato) e `{azione}:site:{siteKey}`.
+Limiti: `check_app` 30/ora per IP; `start_verification` 20/giorno per IP; `submit_app` 10/giorno per sito e 30/giorno per IP; `get_status` 120/ora per IP; tetto globale 3000 chiamate/ora.
+
+**Soglia gratuita**: un'org web (come quelle GitHub) non può avere più app attive (`checking`, `in_review`, `published`) di `config/store.freeAppsDefault` più i bonus validi; oltre il limite `submit_app` non crea la nuova app e lo dice.
+
+**Lettura dello stato**: `get_status` è leggibile da chiunque conosca l'URL dell'app. È a bassa sensibilità: restituisce solo stato, punteggio, esito dei controlli automatici (che descrivono un sito già pubblico) e la nota pubblica del revisore (`review.publicNote`); mai `review.notes`, `review.by` o altri campi privati.

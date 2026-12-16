@@ -6,15 +6,19 @@ on:
     paths:
       - 'firebase/**'
       - 'tools/admin/**'
+      - 'tools/lib/**'        # bundled into the functions
+      - 'tools/discover/**'   # bundled into the functions
+      - 'kit/schema/**'
+      - 'kit/categories.json'
       - '.github/workflows/firebase.yml'
   workflow_dispatch:
     inputs:
       action:
-        description: 'What to run'
+        description: 'What to run (deploy-functions: tests, then deploy Cloud Functions + Hosting)'
         type: choice
         required: true
         default: seed
-        options: [seed, set-role]
+        options: [seed, set-role, deploy-functions]
       email:
         description: 'set-role: user email (or use uid)'
         required: false
@@ -39,8 +43,9 @@ env:
   FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID || 'appero-store' }}
 
 jobs:
-  test-and-deploy:
-    if: github.event_name == 'push'
+  test:
+    # Always runs: rules tests, Cloud Functions tests (Firestore + Functions emulators).
+    if: github.event_name == 'push' || inputs.action == 'deploy-functions'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -53,8 +58,20 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm ci
-      - name: Rules tests (emulators)
+      - name: Tests (rules + functions, emulators)
         run: npm test -w firebase
+
+  deploy-rules:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - name: Deploy Firestore rules and indexes
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -70,8 +87,37 @@ jobs:
           cd firebase
           npx firebase deploy --only firestore:rules,firestore:indexes --project "$FIREBASE_PROJECT_ID" --non-interactive
 
+  deploy-functions:
+    # Needs the Blaze plan. On push it runs only when the repository variable FUNCTIONS_ENABLED is 'true';
+    # the manual action "deploy-functions" always runs. See docs/SETUP.md, "Piano Blaze e connettore MCP".
+    needs: test
+    if: (github.event_name == 'push' && vars.FUNCTIONS_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.action == 'deploy-functions')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Deploy Cloud Functions and Hosting
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIREBASE_SERVICE_ACCOUNT:-}" ]; then
+            echo "::error::Secret FIREBASE_SERVICE_ACCOUNT is missing (see docs/SETUP.md)"; exit 1
+          fi
+          KEY_FILE="$(mktemp)"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$KEY_FILE"
+          export GOOGLE_APPLICATION_CREDENTIALS="$KEY_FILE"
+          cd firebase
+          # the predeploy hook in firebase.json bundles functions/src into functions/dist
+          npx firebase deploy --only functions,hosting --project "$FIREBASE_PROJECT_ID" --non-interactive --force
+
   admin-task:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.action != 'deploy-functions'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

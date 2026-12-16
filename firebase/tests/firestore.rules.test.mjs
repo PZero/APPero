@@ -186,3 +186,36 @@ describe('default deny', () => {
     await assertFails(setDoc(doc(ctx.admin(env), 'secrets/x'), { a: 1 }));
   });
 });
+
+describe('verifications and rateLimits (server only)', () => {
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (c) => {
+      const db = c.firestore();
+      await setDoc(doc(db, 'verifications/web--example-com'), { origin: 'https://example.com', tokenHash: 'x' });
+      await setDoc(doc(db, 'rateLimits/check_app:ip:abc'), { count: 1 });
+    });
+  });
+  const targets = ['verifications/web--example-com', 'rateLimits/check_app:ip:abc'];
+  for (const [label, get] of [['anon', () => ctx.anon(env)], ['user', () => ctx.user(env)], ['member', () => member()], ['reviewer', () => ctx.reviewer(env)], ['admin', () => ctx.admin(env)]]) {
+    it(`${label} cannot read, create, update or delete`, async () => {
+      for (const p of targets) {
+        await assertFails(getDoc(doc(get(), p)));
+        await assertFails(setDoc(doc(get(), p), { count: 0 }));
+        await assertFails(updateDoc(doc(get(), p), { count: 0 }));
+        await assertFails(deleteDoc(doc(get(), p)));
+      }
+      await assertFails(getDocs(collection(get(), 'verifications')));
+      await assertFails(getDocs(collection(get(), 'rateLimits')));
+    });
+  }
+  it('web apps and web orgs follow the same read rules as GitHub ones', async () => {
+    await env.withSecurityRulesDisabled(async (c) => {
+      await setDoc(doc(c.firestore(), 'apps/web--x-com--root'), { orgId: 'web--x-com', status: 'in_review', source: { type: 'web' }, listing: { name: 'W' } });
+      await setDoc(doc(c.firestore(), 'orgs/web--x-com'), { type: 'web', name: 'x.com', plan: 'free', bonuses: [] });
+    });
+    await assertFails(getDoc(doc(ctx.anon(env), 'apps/web--x-com--root')));
+    await assertSucceeds(getDoc(doc(ctx.reviewer(env), 'apps/web--x-com--root')));
+    await assertSucceeds(getDoc(doc(ctx.anon(env), 'orgs/web--x-com')));
+    await assertFails(updateDoc(doc(ctx.user(env), 'apps/web--x-com--root'), { status: 'published' }));
+  });
+});

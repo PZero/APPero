@@ -170,6 +170,16 @@
       "format": "uri",
       "pattern": "^https://",
       "description": "Where users can ask for help"
+    },
+    "verification": {
+      "type": "string",
+      "pattern": "^appero-[A-Za-z0-9_-]{16,64}$",
+      "description": "Ownership proof for the web entrance: the token returned by the APPerò MCP tool start_verification. Only used in /.well-known/appero.json"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,39}$",
+      "description": "Version of the app (web entrance). Changing it on a published app asks the store to re-check it, like a new GitHub Release"
     }
   },
   "allOf": [

@@ -1,13 +1,14 @@
 {
   "name": "appero",
   "private": true,
-  "description": "APPerò, a boutique store of Progressive Web Apps",
+  "description": "APPer\u00f2, a boutique store of Progressive Web Apps",
   "engines": {
     "node": ">=22"
   },
   "workspaces": [
     "site",
     "firebase",
+    "firebase/functions",
     "tools"
   ],
   "scripts": {
