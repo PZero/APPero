@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test:unit": "node --test tests/ssrf.test.mjs tests/budget.test.mjs"
+    "test:unit": "node --test tests/ssrf.test.mjs tests/budget.test.mjs",
+    "test": "echo 'Functions tests run with the emulators from the firebase workspace (npm test -w firebase).'"
   },
   "dependencies": {
     "firebase-admin": "^13.5.1",
