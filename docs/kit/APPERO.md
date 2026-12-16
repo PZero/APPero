@@ -10,6 +10,50 @@ APPerò is a curated store of Progressive Web Apps. It **finds ready apps on its
 
 Everything below is written so that a person or an AI agent can follow it step by step.
 
+There are **two entrances**. GitHub is not required.
+
+| Entrance | Use it when | Where it is explained |
+|---|---|---|
+| **From your AI assistant** (web entrance) | Your app is an installable PWA on its own https domain, with or without GitHub | "The web entrance" below |
+| **From GitHub** | Your project already lives in a public repository | Sections 1 to 8 |
+
+---
+
+## The web entrance: from your AI assistant, no GitHub
+
+> **Coming soon.** The connector is being switched on. Until it is live, prepare the app and the file below; you can submit as soon as it opens.
+
+1. **Add the APPerò connector once** to your assistant: `https://appero-store.web.app/mcp`. In Claude: Settings → Connectors → Add custom connector. ChatGPT, Cursor and other assistants that support remote MCP servers work the same way.
+2. In the conversation about your app, say: **"Propose this app to APPerò"**. The assistant reads the store guide and does the rest: it checks the live app, tells you what to fix, and asks before anything that publishes.
+3. It gives you a small file to publish at **`https://<your-domain>/.well-known/appero.json`** (the site root, even if the app lives in a sub-folder). It proves the site is yours: nothing in it is secret and the assistant never asks for passwords or keys.
+4. The assistant submits the app. A person reviews it, then it is in the showcase.
+
+The app must be an **installable PWA served from its own https origin**: a Claude artifact, or a page on somebody else's domain, cannot be submitted as is. Turn it into a PWA first (manifest, service worker, icons, offline page), deploy it on a host you control (Firebase Hosting, GitHub Pages, Netlify, Cloudflare Pages…), then propose it. Your assistant can do all of this with you.
+
+`/.well-known/appero.json` uses the same fields as `appero.json` (section 6), plus two:
+
+| Field | Meaning |
+|---|---|
+| `verification` | The token the assistant gets from the connector. It proves ownership: keep it in the file. |
+| `version` | Your release number. Change it at every release: the store re-checks nightly and uses it as the version shown on the app page. |
+
+```json
+{
+  "url": "https://example.com/weather/",
+  "category": "weather",
+  "subtitle": { "it": "Previsioni semplici e offline", "en": "Simple offline forecasts" },
+  "description": { "it": "store/description.it.md", "en": "store/description.en.md" },
+  "languages": ["it", "en"],
+  "privacyPolicy": "https://example.com/weather/privacy.html",
+  "version": "1.0.0",
+  "verification": "appero-<token from the connector>"
+}
+```
+
+One site hosts one app (the one in `url`). Description paths are relative to the app `url`.
+
+> **AI agents:** use the connector tools (`get_guide`, `check_app`, `start_verification`, `submit_app`, `get_status`) and follow the guide the connector returns. Ask the developer before deploying, pushing or calling `submit_app`.
+
 ---
 
 ## 1. What "ready" means

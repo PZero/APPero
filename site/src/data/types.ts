@@ -38,7 +38,9 @@ export interface AppDoc {
   id: string;
   orgId: string;
   slug: string;
-  repo: { owner: string; name: string; id: number; url: string; defaultBranch: string };
+  /** GitHub entrance only. Web-entrance apps have no `repo`. */
+  repo?: { owner: string; name: string; id: number; url: string; defaultBranch: string };
+  source?: { type: 'github'; owner: string; repo: string } | { type: 'web'; origin: string; startUrl: string; manifestUrl: string };
   url: string;
   status: AppStatus;
   listing: {
@@ -68,7 +70,7 @@ export interface AppDoc {
 }
 
 export interface Org {
-  githubLogin: string;
+  githubLogin?: string;
   name: string;
   type?: string;
   avatarUrl?: string;

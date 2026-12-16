@@ -4,7 +4,9 @@ import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import { t, type Key } from '../../i18n';
 import { absolute, kitMdUrl, STARTER_URL } from '../../lib/routes';
+import StepCard from '../../components/StepCard.astro';
 import { getGuide } from '../../lib/guide';
+import { CONNECTOR_LIVE, CONNECTOR_URL, CONNECTOR_PHRASE } from '../../lib/connector';
 import type { Lang } from '../../data/types';
 
 export function getStaticPaths() {
@@ -44,8 +46,8 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
       <h1 class="display hero__title">{k('dev.title1')} <em>{k('dev.title2')}</em></h1>
       <p class="lead hero__lead">{k('dev.lead')}</p>
       <div class="cluster hero__actions">
-        <Button size="lg" href="#steps" {lang}>{k('dev.cta')}</Button>
-        <a class="hero__link" href="#how-we-score">{k('dev.cta2')}</a>
+        <Button size="lg" href="#assistant" {lang}>{k('dev.cta.ai')}</Button>
+        <a class="hero__link" href="#steps">{k('dev.cta.gh')}</a>
       </div>
     </section>
 
@@ -59,10 +61,41 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
       ))}
     </ul>
 
+    <section id="assistant" class="section conn" aria-labelledby="conn-h">
+      <header class="conn__head">
+        <h2 id="conn-h" class="conn__h">{k('dev.conn.h')}{!CONNECTOR_LIVE && <span class="sticker conn__soon">{k('dev.soon')}</span>}</h2>
+        <p class="conn__lead">{k('dev.conn.lead')}</p>
+        {!CONNECTOR_LIVE && <p class="conn__note"><Icon name="lightbulb" size={18} /> <span>{k('dev.conn.soon')}</span></p>}
+      </header>
+      <div class="conn__box" data-copy-root>
+        <p class="conn__label" id="conn-url-l">{k('dev.conn.url')}</p>
+        <p class="conn__url" lang="en" data-copy-text aria-labelledby="conn-url-l">{CONNECTOR_URL}</p>
+        <button type="button" class="btn btn--sm btn--on-dark conn__copy" data-copy aria-describedby="conn-url-l">
+          <Icon name="copy" size={18} /><span>{k('dev.copy')}</span>
+        </button>
+      </div>
+      <ol role="list" class="steps conn__steps">
+        {[1, 2, 3].map((i) => <StepCard n={i} title={k(`dev.conn.step${i}.t`)}>{k(`dev.conn.step${i}.d`)}</StepCard>)}
+      </ol>
+      <div class="conn__say" data-copy-root>
+        <p class="conn__label">{k('dev.conn.say')}</p>
+        <p class="conn__phrase" data-copy-text>{CONNECTOR_PHRASE[lang]}</p>
+        <button type="button" class="btn btn--sm btn--secondary" data-copy><Icon name="copy" size={16} /><span>{k('dev.copy')}</span></button>
+      </div>
+      <div class="conn__where">
+        <h3 class="sub-h">{k('dev.conn.where')}</h3>
+        <ul role="list" class="where">
+          {['claude', 'chatgpt', 'other'].map((a) => <li>{k(`dev.conn.${a}`)}</li>)}
+        </ul>
+        <p class="meta"><Icon name="shield-check" size={16} /> {k('dev.conn.nokey')}</p>
+      </div>
+    </section>
+
     <section id="steps" class="section split" aria-labelledby="steps-h">
       <header class="split__head">
-        <h2 id="steps-h" class="sec-h">{k('dev.steps.h')}</h2>
-        <p class="lead">{k('dev.steps.lead')}</p>
+        <h2 id="steps-h" class="sec-h">{k('dev.gh.h')}</h2>
+        <p class="lead">{k('dev.gh.lead')}</p>
+        <p class="meta">{k('dev.steps.h')}. {k('dev.steps.lead')}</p>
       </header>
       <div>
         <ol role="list" class="steps">
@@ -108,6 +141,20 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
           <Button variant="secondary" href={`#${guide.pathB}`} {lang}>{k('dev.path2.cta')}</Button>
         </article>
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="req-h">
+      <h2 id="req-h" class="sec-h">{k('dev.req.h')}</h2>
+      <p class="lead req__lead">{k('dev.req.lead')}</p>
+      <ul role="list" class="offers req">
+        {[['smartphone', 'lilac'], ['globe', 'lemon'], ['plus', 'mint']].map(([ic, c], i) => (
+          <li class="offer soft-card">
+            <span class="offer__ico" style={`background: var(--pastel-${c})`}><Icon name={ic} size={22} /></span>
+            <h3 class="offer__t">{k(`dev.req${i + 1}.t`)}</h3>
+            <p class="meta">{k(`dev.req${i + 1}.d`)}</p>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section id="how-we-score" class="section split" aria-labelledby="score-h">
@@ -245,6 +292,35 @@ const areasSoon = ['offline', 'performance', 'accessibility', 'security', 'priva
   .md-link__url { font-family: var(--font-mono); font-size: var(--text-xs); overflow-wrap: anywhere; user-select: all; }
   :global(html:not(.js)) [data-copy] { display: none; }
   [data-copy].is-done { background: #c9f0d8; }
+
+
+  /* Connector: the lead entrance. */
+  .conn { display: grid; gap: var(--space-5); }
+  .conn__head { display: grid; gap: var(--space-3); max-inline-size: 40rem; }
+  .conn__h { font-size: var(--text-3xl); line-height: var(--leading-3xl); letter-spacing: var(--tracking-tight); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .conn__soon { font-size: var(--text-sm); }
+  .conn__lead { font-size: var(--text-lg); line-height: var(--leading-lg); color: var(--color-text-2); }
+  .conn__note { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-warning-soft); color: var(--color-warning); font-weight: var(--weight-medium); }
+  .conn__note :global(.i) { flex: none; margin-block-start: 0.125rem; }
+  .conn__box { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--brand-night); color: #f5f1ea; box-shadow: var(--shadow-2), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+  .conn__label { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-2); }
+  .conn__box .conn__label { color: #cfcae3; }
+  .conn__url { font-family: var(--font-mono); font-size: var(--text-md); overflow-wrap: anywhere; user-select: all; }
+  .conn__copy { justify-self: start; margin-block-start: var(--space-2); }
+  .conn__say { display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface-2); }
+  .conn__phrase { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-xl); line-height: var(--leading-xl); letter-spacing: -0.02em; }
+  .where { display: grid; gap: var(--space-2); margin-block-end: var(--space-3); }
+  .where li { padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--color-border-strong); }
+  .conn__where .meta { display: flex; gap: var(--space-2); align-items: flex-start; }
+  .conn__where .meta :global(.i) { flex: none; margin-block-start: 0.125rem; }
+  .req__lead { margin-block-end: var(--space-4); }
+  .req { margin-block-start: var(--space-4); }
+  @media (min-width: 48rem) {
+    .conn__box { grid-template-columns: 1fr auto; align-items: end; padding: var(--space-6); }
+    .conn__label { grid-column: 1 / -1; }
+    .conn__copy { margin: 0; }
+    .conn__h { font-size: var(--text-4xl, 2.25rem); }
+  }
 
   /* Two paths. */
   .paths { display: grid; gap: var(--space-4); }
